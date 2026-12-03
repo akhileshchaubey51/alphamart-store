@@ -1,0 +1,520 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ SITE_NAME }} — {{ SITE_TAGLINE }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Shop electronics, footwear, watches, skincare & home gear with AI recommendations, express delivery, and instant WhatsApp support.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ SITE_NAME }} — Smart Express Commerce{% endblock %}">
+  <meta property="og:description" content="Shop smarter with AI recommendations, secure Razorpay/Stripe checkout, and instant WhatsApp support.">
+  <meta property="og:type" content="website">
+  {% block extra_head %}{% endblock %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandGreen: '#166534',
+            darkGreen: '#14532D',
+            freshGreen: '#22C55E',
+            mintGreen: '#DDF7E8',
+            softGreen: '#F0FDF4',
+            lightGreen: '#DCFCE7',
+            brandOrange: '#F97316',
+            deepOrange: '#EA580C',
+            lightOrange: '#FFEDD5',
+            softOrange: '#FFF7ED',
+            brandNavy: '#0F172A',
+            navyMid: '#1E3A5F',
+            lightBlue: '#E0F2FE',
+            skyTech: '#38BDF8',
+            deepBlue: '#1D4ED8',
+            luxuryCream: '#FDFBF7',
+            luxuryBeige: '#F5EFE6',
+            luxuryGold: '#D97706',
+            luxuryCharcoal: '#1F2937',
+            aiLavender: '#F3E8FF',
+            aiPurple: '#9333EA',
+            aiDeepPurple: '#581C87',
+            skyBlue: '#1E3A5F',
+            deepSky: '#0F172A',
+            softSky: '#FFEDD5',
+          },
+          fontFamily: {
+            sans: ['Calibri', 'Carlito', 'Segoe UI', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="{% static 'css/design-system.css' %}">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script>window.VSK_IS_AUTH = {{ request.user.is_authenticated|yesno:"true,false" }};</script>
+  <script src="{% static 'js/motion.js' %}" defer></script>
+  <script src="{% static 'js/store.js' %}" defer></script>
+</head>
+<body class="bg-slate-50/40 text-slate-800 min-h-screen flex flex-col pb-16 lg:pb-0">
+
+  <!-- Branded Initial Loader (Once per session) -->
+  <div id="initial-brand-loader" class="fixed inset-0 z-[90] bg-verdant-mesh flex flex-col items-center justify-center transition-opacity duration-500">
+    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-600 to-sky-400 text-white flex items-center justify-center shadow-xl mb-4 animate-bounce">
+      <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+        <path d="M9 12.5C9 10.8 10.3 9.5 12 9.5H24C25.7 9.5 27 10.8 27 12.5V25.5C27 27.4 25.4 29 23.5 29H12.5C10.6 29 9 27.4 9 25.5V12.5Z" stroke="white" stroke-width="2.4"/>
+        <path d="M13.5 11V8.5C13.5 6 15.5 4 18 4C20.5 4 22.5 6 22.5 8.5V11" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M19.5 14L14.5 20H18.5L16.5 25L21.5 19H17.5L19.5 14Z" fill="white"/>
+      </svg>
+    </div>
+    <p class="text-xl font-extrabold tracking-tight text-slate-900">{{ SITE_NAME }}</p>
+    <p class="text-sm text-slate-500 mb-4">Preparing your personalized shopping experience...</p>
+    <div class="w-52 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+      <div id="loader-progress-bar" class="h-full w-0 bg-gradient-to-r from-green-600 to-sky-400 transition-all duration-500 rounded-full"></div>
+    </div>
+  </div>
+
+  <!-- Top Announcement Marquee Bar (Dark Green -> Navy with Light Orange highlights) -->
+  <div class="w-full bg-gradient-to-r from-[#14532D] via-[#166534] to-[#0F172A] text-white py-2.5 px-4">
+    <div class="w-full max-w-7xl mx-auto flex items-center justify-between gap-4 min-w-0">
+      <div class="flex-1 min-w-0 overflow-hidden">
+        <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();" class="w-full text-base sm:text-lg font-bold tracking-wide block text-[#FFEDD5]">
+          🚚 Free Delivery on Orders ₹999+ &nbsp;&nbsp;•&nbsp;&nbsp; Instant Code WELCOME15 for 15% OFF &nbsp;&nbsp;•&nbsp;&nbsp; Flat ₹500 OFF with Code GREEN500 on ₹2,999+ &nbsp;&nbsp;•&nbsp;&nbsp; 30-Day Easy Returns &amp; Instant Refunds
+        </marquee>
+      </div>
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-sm sm:text-base font-bold">
+        <a href="{% url 'faq' %}" class="hover:text-orange-300 transition whitespace-nowrap">Help &amp; FAQ</a>
+        <a href="{% url 'contact' %}" class="hover:text-orange-300 transition hidden md:inline whitespace-nowrap">24x7 Care</a>
+        <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hello%20Support!%20I%20would%20like%20assistance." target="_blank" rel="noopener" class="flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1 rounded-xl bg-orange-500 hover:bg-orange-600 text-white shadow-sm transition">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span class="hidden sm:inline">WhatsApp Support</span>
+          <span class="sm:hidden">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enlarged Main Store Header (Contained cleanly with zero right overflow) -->
+  <header id="main-navbar" class="w-full sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-shadow duration-300">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 min-h-[86px] py-2.5 flex items-center justify-between gap-2 sm:gap-3 lg:gap-4 min-w-0">
+      <!-- Brand Logo + Larger Delivery Location Picker -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <button type="button" onclick="document.getElementById('mobile-nav-drawer').classList.toggle('hidden')" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-green-50" aria-label="Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+        <a href="{% url 'home' %}" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#14532D] via-[#16A34A] to-[#F97316] text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+              <path d="M9 12.5C9 10.8 10.3 9.5 12 9.5H24C25.7 9.5 27 10.8 27 12.5V25.5C27 27.4 25.4 29 23.5 29H12.5C10.6 29 9 27.4 9 25.5V12.5Z" stroke="white" stroke-width="2.4"/>
+              <path d="M13.5 11V8.5C13.5 6 15.5 4 18 4C20.5 4 22.5 6 22.5 8.5V11" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M19.5 14L14.5 20H18.5L16.5 25L21.5 19H17.5L19.5 14Z" fill="white"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] block leading-none">{{ SITE_NAME }}</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#166534]">Smart • Fast</span>
+          </div>
+        </a>
+
+        <!-- Enlarged Delivery Location Selector -->
+        <button type="button" onclick="VSK.openLocationModal()" class="hidden lg:flex items-center gap-2 px-3 py-2 rounded-2xl bg-softGreen border border-green-200 hover:border-green-500 text-left transition shadow-xs shrink-0">
+          <i data-lucide="map-pin" class="w-5 h-5 text-green-600 shrink-0"></i>
+          <div class="leading-tight">
+            <span class="text-xs font-semibold text-slate-500 block">Delivering to</span>
+            <span id="nav-delivery-location" class="text-sm font-extrabold text-slate-900 whitespace-nowrap">Bengaluru 560038 ▾</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Wide Category + Voice Search Bar -->
+      <div class="hidden md:block relative flex-1 min-w-0 max-w-3xl">
+        <form action="{% url 'product_list' %}" method="get" class="flex items-center w-full min-w-0 rounded-2xl bg-slate-50 border-2 border-slate-200 focus-within:border-green-500 focus-within:bg-white overflow-hidden transition">
+          <select name="category" class="hidden xl:block shrink-0 pl-3 pr-2 py-2.5 bg-slate-100 border-r border-slate-200 text-sm font-bold text-slate-700 focus:outline-none">
+            <option value="">All</option>
+            {% for cat in NAV_CATEGORIES %}
+            <option value="{{ cat.slug }}" {% if request.GET.category == cat.slug %}selected{% endif %}>{{ cat.name|truncatechars:12 }}</option>
+            {% endfor %}
+          </select>
+          <input id="global-search-input" type="search" name="q" value="{{ request.GET.q|default:'' }}" autocomplete="off" placeholder="Search laptops, headphones, sneakers..." class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent focus:outline-none text-base text-slate-800">
+          <button type="button" onclick="VSK.startVoiceSearch()" title="Voice Search" class="shrink-0 px-2.5 py-2 text-slate-500 hover:text-sky-600 transition">
+            <i data-lucide="mic" class="w-5 h-5"></i>
+          </button>
+          <button type="submit" class="shrink-0 px-4 py-2.5 bg-orange-500 hover:bg-orange-600 text-white transition" title="Search">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+        </form>
+        <div id="global-search-dropdown" class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden z-50"></div>
+      </div>
+
+      <!-- Enlarged Right Action Buttons (Compare, Wishlist, Cart, Sign In) -->
+      <div class="flex items-center gap-2 shrink-0">
+        {% if user.is_staff %}
+        <a href="{% url 'admin_dashboard' %}" class="hidden xl:inline-flex px-3 py-2.5 rounded-2xl bg-green-50 text-green-700 border border-green-200 hover:bg-green-100 text-sm font-bold whitespace-nowrap">Admin</a>
+        {% endif %}
+
+        <a href="{% url 'compare' %}" class="hidden sm:flex relative p-2.5 rounded-2xl border border-slate-200 text-[#0F172A] hover:border-orange-400 hover:text-orange-600 transition" title="Compare">
+          <i data-lucide="git-compare" class="w-5 h-5"></i>
+          <span id="nav-compare-count" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-[#0F172A] text-white text-xs font-bold flex items-center justify-center">{{ COMPARE_COUNT }}</span>
+        </a>
+
+        <a href="{% url 'wishlist' %}" class="relative p-2.5 rounded-2xl border border-slate-200 text-[#0F172A] hover:border-orange-400 hover:text-orange-500 transition" title="Wishlist">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="nav-wishlist-count" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-orange-500 text-white text-xs font-bold flex items-center justify-center">{{ WISHLIST_COUNT }}</span>
+        </a>
+
+        <button type="button" onclick="VSK.openCartDrawer()" class="btn-3d relative inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-mintGreen border border-green-300 text-[#14532D] hover:bg-lightGreen font-bold text-base transition whitespace-nowrap" title="Shopping Cart">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-[#14532D]"></i>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="nav-cart-count" class="px-1.5 py-0.5 rounded-full bg-[#14532D] text-white text-xs font-extrabold">{{ CART_COUNT }}</span>
+        </button>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'account_dashboard' %}" class="btn-3d relative hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-base font-bold transition whitespace-nowrap">
+          <i data-lucide="user-check" class="w-5 h-5 text-sky-600"></i>
+          <span>{{ user.first_name|default:user.username }}</span>
+          {% if UNREAD_NOTIFICATIONS > 0 %}
+          <span class="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-xs">{{ UNREAD_NOTIFICATIONS }}</span>
+          {% endif %}
+        </a>
+        {% else %}
+        <a href="{% url 'account_login' %}" class="btn-3d inline-flex items-center gap-1.5 px-5 py-2.5 rounded-2xl btn-primary-green text-base font-extrabold whitespace-nowrap">
+          <i data-lucide="log-in" class="w-5 h-5"></i>
+          <span>Sign In</span>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Enlarged Secondary Department Bar (Pure Shopping Links — Clean & Uncluttered) -->
+    <div class="hidden lg:block w-full bg-white border-t border-slate-100">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4 text-base font-bold text-slate-700 min-w-0">
+        <div class="flex items-center gap-6 lg:gap-8 overflow-x-auto no-scrollbar py-1 flex-1 min-w-0">
+          <a href="{% url 'product_list' %}" class="nav-link-underline text-green-700 font-extrabold shrink-0 text-base whitespace-nowrap">All Products</a>
+          {% for cat in NAV_CATEGORIES|slice:":7" %}
+          <a href="{% url 'product_list' %}?category={{ cat.slug }}" class="nav-link-underline hover:text-green-600 shrink-0 text-base whitespace-nowrap transition">{{ cat.name }}</a>
+          {% endfor %}
+        </div>
+        <div class="flex items-center gap-3 shrink-0 text-sm font-bold whitespace-nowrap">
+          <a href="{% url 'product_list' %}?max_price=2000" class="px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 hover:bg-orange-100 transition">Under ₹2,000</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3">
+      <form action="{% url 'product_list' %}" method="get" class="relative">
+        <input type="search" name="q" placeholder="Search products..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-base">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3.5"></i>
+      </form>
+      <div class="grid grid-cols-2 gap-2 text-base font-semibold">
+        <a href="{% url 'home' %}" class="px-3 py-2.5 rounded-xl bg-slate-50">Home</a>
+        <a href="{% url 'product_list' %}" class="px-3 py-2.5 rounded-xl bg-slate-50">All Products</a>
+        <a href="{% url 'cart' %}" class="px-3 py-2.5 rounded-xl bg-slate-50">Cart ({{ CART_COUNT }})</a>
+        <a href="{% url 'wishlist' %}" class="px-3 py-2.5 rounded-xl bg-slate-50">Wishlist ({{ WISHLIST_COUNT }})</a>
+        <a href="{% url 'compare' %}" class="px-3 py-2.5 rounded-xl bg-slate-50">Compare</a>
+        <button type="button" onclick="VSK.openLocationModal()" class="text-left px-3 py-2.5 rounded-xl bg-softGreen text-green-800">Change Location</button>
+        {% if user.is_authenticated %}
+        <a href="{% url 'account_dashboard' %}" class="px-3 py-2.5 rounded-xl bg-green-50 text-green-700">My Account</a>
+        <a href="{% url 'loyalty_dashboard' %}" class="px-3 py-2.5 rounded-xl bg-sky-50 text-sky-700">Rewards</a>
+        {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}" class="px-3 py-2.5 rounded-xl bg-green-600 text-white">Admin Dashboard</a>{% endif %}
+        {% else %}
+        <a href="{% url 'account_login' %}" class="px-3 py-2.5 rounded-xl bg-green-600 text-white">Sign In</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+  <div class="max-w-7xl mx-auto w-full px-4 pt-4 space-y-2">
+    {% for message in messages %}
+    <div class="px-4 py-3 rounded-xl border text-base font-medium {% if message.tags == 'error' %}bg-red-50 border-red-200 text-red-800{% else %}bg-green-50 border-green-200 text-green-800{% endif %}">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Premium Light Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-600 to-sky-400 text-white flex items-center justify-center">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xl font-extrabold text-slate-900">{{ SITE_NAME }}</span>
+        </div>
+        <p class="text-base text-slate-600 leading-relaxed mb-4">
+          Curated lifestyle, tech, and wellness commerce engineered with personalized Python AI recommendations and transparent service.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-base font-bold text-slate-900 uppercase tracking-wider mb-4">Shop</h4>
+        <ul class="space-y-2.5 text-base text-slate-600">
+          <li><a href="{% url 'product_list' %}" class="hover:text-green-600">All Products</a></li>
+          {% for cat in NAV_CATEGORIES|slice:":5" %}
+          <li><a href="{% url 'product_list' %}?category={{ cat.slug }}" class="hover:text-green-600">{{ cat.name }}</a></li>
+          {% endfor %}
+          <li><a href="{% url 'compare' %}" class="hover:text-green-600">Compare Products</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-base font-bold text-slate-900 uppercase tracking-wider mb-4">Customer Care &amp; Rewards</h4>
+        <ul class="space-y-2.5 text-base text-slate-600">
+          <li><a href="{% url 'loyalty_dashboard' %}" class="hover:text-green-600 font-semibold text-green-700">Rewards Club &amp; Loyalty</a></li>
+          <li><a href="{% url 'about' %}" class="hover:text-green-600">About Us</a></li>
+          <li><a href="{% url 'contact' %}" class="hover:text-green-600">Contact Support</a></li>
+          <li><a href="{% url 'faq' %}" class="hover:text-green-600">Help &amp; FAQs</a></li>
+          <li><a href="{% url 'return_policy' %}" class="hover:text-green-600">Return &amp; Refund Policy</a></li>
+          <li><a href="{% url 'privacy_policy' %}" class="hover:text-green-600">Privacy &amp; AI Controls</a></li>
+          <li><a href="{% url 'terms' %}" class="hover:text-green-600">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-base font-bold text-slate-900 uppercase tracking-wider mb-4">Stay Ahead</h4>
+        <p class="text-base text-slate-600 mb-3">Get AI-picked drops, flash-sale alerts, and exclusive member coupons.</p>
+        <form id="footer-newsletter-form" class="flex gap-2">
+          <input type="email" name="email" required placeholder="you@example.com" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-green-500 focus:outline-none text-base">
+          <button type="submit" class="px-4 py-2.5 rounded-xl btn-primary-green text-base font-semibold">Join</button>
+        </form>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-slate-500">
+          <span class="text-base font-medium">WhatsApp: +{{ WHATSAPP_NUMBER }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-slate-200 py-5 px-4 text-center text-sm text-slate-500">
+      © 2026 {{ SITE_NAME }} Commerce Platform. Secure Payments • Real Photography • Real-Time Order Tracking.
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom App Navigation -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 grid grid-cols-5 h-16 text-xs font-bold text-slate-600 shadow-lg">
+    <a href="{% url 'home' %}" class="flex flex-col items-center justify-center gap-0.5 hover:text-green-600"><i data-lucide="home" class="w-5 h-5"></i><span>Home</span></a>
+    <a href="{% url 'product_list' %}" class="flex flex-col items-center justify-center gap-0.5 hover:text-green-600"><i data-lucide="layout-grid" class="w-5 h-5"></i><span>Shop</span></a>
+    <button type="button" onclick="VSK.toggleAssistant(true)" class="flex flex-col items-center justify-center gap-0.5 text-sky-600"><i data-lucide="sparkles" class="w-5 h-5"></i><span>AI Help</span></button>
+    <button type="button" onclick="VSK.openCartDrawer()" class="flex flex-col items-center justify-center gap-0.5 text-green-600"><i data-lucide="shopping-bag" class="w-5 h-5"></i><span>Cart</span></button>
+    <a href="{% if user.is_authenticated %}{% url 'account_dashboard' %}{% else %}{% url 'account_login' %}{% endif %}" class="flex flex-col items-center justify-center gap-0.5 hover:text-green-600"><i data-lucide="user" class="w-5 h-5"></i><span>Account</span></a>
+  </nav>
+
+  <!-- Location Pincode Modal -->
+  <div id="location-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold text-slate-900">Choose Delivery Location</h3>
+        <button type="button" onclick="VSK.closeLocationModal()" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-base text-slate-600">Select a city or enter your PIN code to see express delivery availability.</p>
+      <div class="grid grid-cols-2 gap-2 text-base">
+        <button type="button" onclick="VSK.setDeliveryLocation('Bengaluru', '560038')" class="p-3 rounded-xl border border-slate-200 hover:border-green-500 font-semibold">Bengaluru 560038</button>
+        <button type="button" onclick="VSK.setDeliveryLocation('Mumbai', '400001')" class="p-3 rounded-xl border border-slate-200 hover:border-green-500 font-semibold">Mumbai 400001</button>
+        <button type="button" onclick="VSK.setDeliveryLocation('New Delhi', '110001')" class="p-3 rounded-xl border border-slate-200 hover:border-green-500 font-semibold">New Delhi 110001</button>
+        <button type="button" onclick="VSK.setDeliveryLocation('Hyderabad', '500081')" class="p-3 rounded-xl border border-slate-200 hover:border-green-500 font-semibold">Hyderabad 500081</button>
+      </div>
+      <form onsubmit="event.preventDefault(); VSK.setDeliveryLocation(document.getElementById('loc-city-inp').value || 'India', document.getElementById('loc-pin-inp').value);" class="flex gap-2 pt-2">
+        <input id="loc-city-inp" type="text" placeholder="City" class="w-1/2 px-3 py-2.5 rounded-xl border border-slate-200 text-base">
+        <input id="loc-pin-inp" type="text" required pattern="[0-9]{6}" placeholder="6-digit PIN" class="w-1/2 px-3 py-2.5 rounded-xl border border-slate-200 text-base">
+        <button type="submit" class="px-4 py-2.5 rounded-xl btn-primary-green text-base font-bold">Apply</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cart-drawer-backdrop" onclick="VSK.closeCartDrawer()" class="hidden fixed inset-0 z-50 bg-slate-900/30 backdrop-blur-xs"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-softGreen">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-green-600"></i>
+        <h3 class="text-lg font-bold text-slate-900">Your Shopping Cart</h3>
+      </div>
+      <button type="button" onclick="VSK.closeCartDrawer()" class="p-1.5 rounded-lg hover:bg-white text-slate-500">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="cart-drawer-body" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+      <div class="flex items-center justify-between text-base">
+        <span class="text-slate-600 font-medium">Estimated Subtotal</span>
+        <span id="cart-drawer-subtotal" class="text-xl font-extrabold text-slate-900">₹0.00</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <a href="{% url 'cart' %}" class="btn-3d text-center px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-sky-400 text-slate-700 font-bold text-base">View Full Cart</a>
+        <a href="{% url 'checkout' %}" class="btn-3d text-center px-4 py-2.5 rounded-xl btn-primary-green font-bold text-base">Checkout</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Quick-View Modal -->
+  <div id="quick-view-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 relative overflow-hidden">
+      <button type="button" onclick="VSK.closeQuickView()" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="quick-view-content"></div>
+    </div>
+  </div>
+
+  <!-- Global Interactive 360° 3D Product Orbit Modal -->
+  <div id="viewer-3d-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-verdant-mesh rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-green-200 shadow-2xl relative space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-mintGreen text-green-800 text-xs font-extrabold uppercase">Interactive 360° Mode</span>
+          <h3 id="vsk-3d-title" class="text-2xl font-extrabold text-slate-900 mt-1.5">Product Showcase</h3>
+          <p id="vsk-3d-meta" class="text-sm text-slate-600">Drag to rotate 360° • Scroll to zoom</p>
+        </div>
+        <button type="button" onclick="VSK3D.closeModal()" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-red-50 hover:text-red-600 text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="vsk-3d-viewport" class="stage-3d-viewport h-80 sm:h-96 flex flex-col items-center justify-center relative">
+        <div id="vsk-3d-rig" class="stage-3d-rig is-auto-spin w-64 sm:w-72 h-64 sm:h-72">
+          <div class="showcase-card-3d w-full h-full">
+            <div class="showcase-card-3d-depth"></div>
+            <div class="showcase-card-3d-front w-full h-full border border-slate-200 p-2">
+              <img id="vsk-3d-front-img" src="/static/images/product-placeholder.svg" alt="Product 360° View" class="w-full h-full object-cover rounded-2xl pointer-events-none">
+            </div>
+            <div class="showcase-card-3d-back border border-sky-200 text-center space-y-2">
+              <span class="px-3 py-1 rounded-full bg-white text-green-700 text-xs font-extrabold">360° Verified Spec</span>
+              <p id="vsk-3d-back-title" class="text-lg font-extrabold text-slate-900"></p>
+              <p id="vsk-3d-back-price" class="text-base font-bold text-sky-700"></p>
+            </div>
+          </div>
+        </div>
+        <div class="pedestal-shadow-3d mt-5"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+        <div class="flex gap-2">
+          <button type="button" onclick="VSK3D.toggleSpin()" class="btn-3d px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-sm font-bold">⏯ Auto-Spin</button>
+          <button type="button" onclick="VSK3D.resetView()" class="btn-3d px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-sm font-bold">↺ Reset</button>
+        </div>
+        <div class="flex gap-2.5">
+          <a id="vsk-3d-detail-link" href="/products/" class="btn-3d px-4 py-2.5 rounded-xl btn-sky text-sm font-bold">Full Details</a>
+          <button id="vsk-3d-cart-btn" type="button" class="btn-3d btn-add-cart px-5 py-2.5 rounded-xl text-sm font-extrabold">+ Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign-In Required Display Modal (shown when guest clicks Add, Photo, Wishlist, Cart, etc.) -->
+  <div id="auth-required-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)VSK.closeLoginModal()">
+    <div class="dashboard-card bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 border border-green-200 shadow-2xl relative text-center space-y-5">
+      <button type="button" onclick="VSK.closeLoginModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-green-600 to-sky-500 text-white flex items-center justify-center shadow-lg">
+        <i data-lucide="lock" class="w-8 h-8"></i>
+      </div>
+      <div class="space-y-2">
+        <span class="px-3 py-1 rounded-full bg-mintGreen text-green-800 text-xs font-extrabold uppercase">Sign In Required</span>
+        <h3 class="text-2xl font-extrabold text-slate-900">Please Login First</h3>
+        <p id="auth-required-msg" class="text-base text-slate-600">Please login or create a new account to view product details, add items to cart, or save your favorites.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3 pt-1">
+        <a id="auth-required-login-link" href="{% url 'account_login' %}" class="btn-3d py-3 px-5 rounded-2xl btn-primary-green font-extrabold text-base flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Sign In Now</span>
+        </a>
+        <a id="auth-required-reg-link" href="{% url 'account_register' %}" class="btn-3d py-3 px-5 rounded-2xl btn-sky font-extrabold text-base flex items-center justify-center gap-2">
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <span>Create Account</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Shopping Assistant + WhatsApp Support -->
+  <div class="fixed bottom-20 lg:bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    {% if AI_ENABLED %}
+    <div id="ai-assistant-window" class="hidden w-[370px] max-w-[92vw] bg-white rounded-3xl border border-purple-200 shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-4 py-3.5 bg-gradient-to-r from-[#581C87] via-[#7E22CE] to-[#9333EA] text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-base font-bold leading-tight">{{ SITE_NAME }} AI Stylist</p>
+            <p class="text-xs text-purple-100">Live Inventory &amp; Smart Concierge</p>
+          </div>
+        </div>
+        <button type="button" onclick="VSK.toggleAssistant(false)" class="p-1 rounded-lg hover:bg-white/20">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="ai-chat-feed" class="h-80 overflow-y-auto p-4 space-y-3 bg-[#F3E8FF]/35">
+        <div class="px-4 py-2.5 rounded-2xl rounded-bl-sm bg-[#F3E8FF] border border-purple-200 text-[#581C87] text-sm font-medium">
+          Hi! Ask me to recommend products under a budget (e.g. "Suggest a product under ₹2,000"), compare items, explain shipping/returns, or check your order status.
+        </div>
+      </div>
+
+      <div class="px-3 py-2 bg-white border-t border-purple-100 flex flex-wrap gap-1.5">
+        <button type="button" onclick="VSK.sendAssistantMessage('Suggest a product under ₹2,000')" class="text-xs px-2.5 py-1 rounded-full bg-[#F3E8FF] hover:bg-purple-200 text-[#581C87] font-bold">Under ₹2,000</button>
+        <button type="button" onclick="VSK.sendAssistantMessage('Find the best-rated products')" class="text-xs px-2.5 py-1 rounded-full bg-lightBlue hover:bg-sky-200 text-deepBlue font-bold">Best Rated</button>
+        <button type="button" onclick="VSK.sendAssistantMessage('Help me understand shipping and returns')" class="text-xs px-2.5 py-1 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold">Shipping &amp; Returns</button>
+      </div>
+
+      <form onsubmit="event.preventDefault(); VSK.sendAssistantMessage();" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+        <input id="ai-chat-input" type="text" placeholder="Ask about products, budget, orders..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 border border-purple-200 focus:border-purple-600 focus:outline-none text-sm">
+        <button type="submit" class="px-3.5 py-2 rounded-xl btn-ai-purple text-sm font-semibold">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+    {% endif %}
+
+    <div class="flex items-center gap-3">
+      <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hello%20Support!%20I%20need%20help%20with%20an%20enquiry." target="_blank" rel="noopener" title="Chat on WhatsApp" class="pulse-whatsapp w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl flex items-center justify-center transition transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+      </a>
+
+      {% if AI_ENABLED %}
+      <button type="button" onclick="VSK.toggleAssistant()" class="btn-3d btn-ai-purple px-4 h-12 rounded-full text-white shadow-xl flex items-center gap-2 font-bold text-sm hover:shadow-2xl transition transform hover:scale-105">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span class="hidden sm:inline">AI Assistant</span>
+      </button>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="fixed top-28 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const nlForm = document.getElementById('footer-newsletter-form');
+      if (nlForm) {
+        nlForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = nlForm.querySelector('input[name="email"]').value;
+          try {
+            const res = await VSK.apiFetch('/api/newsletter/subscribe/', {
+              method: 'POST',
+              body: JSON.stringify({ email }),
+            });
+            VSK.showToast(res.message);
+            nlForm.reset();
+          } catch (err) {
+            VSK.showToast(err.message, 'error');
+          }
+        });
+      }
+    });
+  </script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Catalog — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="bg-softGreen/70 border-b border-green-100 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Explore Our Catalog</h1>
+      <p class="text-sm text-slate-600 mt-1">Showing <strong>{{ total_count }}</strong> curated products backed by live inventory.</p>
+    </div>
+    <form method="get" class="flex items-center gap-2">
+      {% for k, v in active_filters.items %}
+        {% if k != 'sort' %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}
+      {% endfor %}
+      <label class="text-xs font-semibold text-slate-500">Sort by:</label>
+      <select name="sort" onchange="this.form.submit()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:border-green-500 focus:outline-none">
+        <option value="popular" {% if current_sort == 'popular' %}selected{% endif %}>Popularity</option>
+        <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+        <option value="newest" {% if current_sort == 'newest' %}selected{% endif %}>Newest Arrivals</option>
+        <option value="rating" {% if current_sort == 'rating' %}selected{% endif %}>Highest Rated</option>
+      </select>
+    </form>
+  </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid lg:grid-cols-12 gap-8">
+  <!-- Backend Filters Sidebar -->
+  <aside class="lg:col-span-3">
+    <form method="get" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-5 sticky top-24 shadow-xs">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-slate-900">Filters</h2>
+        <a href="{% url 'product_list' %}" class="text-xs font-semibold text-sky-600 hover:underline">Clear All</a>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Search</label>
+        <input type="text" name="q" value="{{ active_filters.q|default:'' }}" placeholder="Title, SKU, brand..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Category</label>
+        <select name="category" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+          <option value="{{ cat.slug }}" {% if active_filters.category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Brand</label>
+        <select name="brand" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+          <option value="">All Brands</option>
+          {% for brand in brands %}
+          <option value="{{ brand.slug }}" {% if active_filters.brand == brand.slug %}selected{% endif %}>{{ brand.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Min ₹</label>
+          <input type="number" name="min_price" value="{{ active_filters.min_price|default:'' }}" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Max ₹</label>
+          <input type="number" name="max_price" value="{{ active_filters.max_price|default:'' }}" placeholder="150000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Minimum Rating</label>
+        <select name="rating" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+          <option value="">Any Rating</option>
+          <option value="4.5" {% if active_filters.rating == '4.5' %}selected{% endif %}>4.5★ &amp; above</option>
+          <option value="4" {% if active_filters.rating == '4' %}selected{% endif %}>4.0★ &amp; above</option>
+          <option value="3" {% if active_filters.rating == '3' %}selected{% endif %}>3.0★ &amp; above</option>
+        </select>
+      </div>
+
+      {% if colors %}
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Color</label>
+        <select name="color" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+          <option value="">Any Color</option>
+          {% for c in colors %}
+          <option value="{{ c }}" {% if active_filters.color == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endif %}
+
+      {% if sizes %}
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Size</label>
+        <select name="size" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+          <option value="">Any Size</option>
+          {% for s in sizes %}
+          <option value="{{ s }}" {% if active_filters.size == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endif %}
+
+      <label class="flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+        <input type="checkbox" name="in_stock" value="1" {% if active_filters.in_stock %}checked{% endif %} class="rounded border-slate-300 text-green-600 focus:ring-green-500">
+        <span>In Stock Only</span>
+      </label>
+
+      <input type="hidden" name="sort" value="{{ current_sort }}">
+      <button type="submit" class="btn-3d w-full py-3 rounded-xl btn-primary-green font-bold text-base">Apply Filters</button>
+    </form>
+  </aside>
+
+  <!-- Product Grid -->
+  <div class="lg:col-span-9 space-y-6">
+    {% if active_filters %}
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs font-bold text-slate-500 uppercase">Active Filters:</span>
+      {% for k, v in active_filters.items %}
+      <span class="px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold">{{ k }}: {{ v }}</span>
+      {% endfor %}
+      <a href="{% url 'product_list' %}" class="text-xs font-bold text-red-600 hover:underline ml-2">Reset</a>
+    </div>
+    {% endif %}
+
+    {% if products %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+      {% for product in products %}
+        {% include "components/product_card.html" %}
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <div class="flex items-center justify-center gap-2 pt-6">
+      {% if page_obj.has_previous %}
+      <a href="?{% for k, v in active_filters.items %}{{ k }}={{ v }}&{% endfor %}sort={{ current_sort }}&page={{ page_obj.previous_page_number }}" class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-green-50 text-sm font-semibold">Previous</a>
+      {% endif %}
+      <span class="px-4 py-2 rounded-xl bg-green-600 text-white text-sm font-bold">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+      <a href="?{% for k, v in active_filters.items %}{{ k }}={{ v }}&{% endfor %}sort={{ current_sort }}&page={{ page_obj.next_page_number }}" class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-green-50 text-sm font-semibold">Next</a>
+      {% endif %}
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-4">
+      <h3 class="text-xl font-bold text-slate-900">No exact matches found</h3>
+      <p class="text-sm text-slate-500">Try clearing a few filters or check these AI-recommended alternatives:</p>
+      <a href="{% url 'product_list' %}" class="inline-block px-5 py-2.5 rounded-xl btn-primary-green text-sm font-bold">View All Products</a>
+      {% if fallback_recommendations %}
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left pt-6">
+        {% for product in fallback_recommendations %}{% include "components/product_card.html" %}{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

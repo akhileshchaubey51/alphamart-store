@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Contact Support — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid md:grid-cols-12 gap-8">
+  <div class="md:col-span-5 space-y-5">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Contact Us</h1>
+    <p class="text-base text-slate-600">Need help with a product, delivery, or return? Reach our team directly by phone, email, or WhatsApp.</p>
+    <div class="dashboard-card bg-softGreen rounded-3xl border border-green-200 p-6 space-y-3 text-base shadow-sm">
+      <p><strong>Email:</strong> <a href="mailto:{{ support.support_email }}" class="text-sky-700 hover:underline font-semibold">{{ support.support_email }}</a></p>
+      <p><strong>Phone / Call:</strong> <a href="tel:{{ support.support_phone|cut:' ' }}" class="text-green-700 hover:underline font-extrabold">{{ support.support_phone }}</a></p>
+      <p><strong>WhatsApp:</strong> <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener" class="text-green-700 hover:underline font-extrabold">+{{ WHATSAPP_NUMBER }}</a></p>
+      <p><strong>Hours:</strong> {{ support.support_hours }}</p>
+      <div class="pt-2 flex flex-wrap gap-3">
+        <a href="tel:{{ support.support_phone|cut:' ' }}" class="btn-3d inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-primary-green font-bold text-sm">Call {{ support.support_phone }}</a>
+        <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hello%20{{ SITE_NAME }}%20Support!" target="_blank" rel="noopener" class="btn-3d inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-sm">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <form id="contact-form" class="dashboard-card md:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
+    <div class="grid sm:grid-cols-2 gap-3.5">
+      <input id="ct-name" type="text" required placeholder="Your Name" class="px-4 py-3 rounded-xl border border-slate-200 text-base">
+      <input id="ct-email" type="email" required placeholder="Email Address" class="px-4 py-3 rounded-xl border border-slate-200 text-base">
+    </div>
+    <div class="grid sm:grid-cols-2 gap-3.5">
+      <input id="ct-subject" type="text" required placeholder="Subject" class="px-4 py-3 rounded-xl border border-slate-200 text-base">
+      <input id="ct-order" type="text" placeholder="Order # (Optional)" class="px-4 py-3 rounded-xl border border-slate-200 text-base">
+    </div>
+    <textarea id="ct-msg" rows="4" required placeholder="How can we help?" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-base"></textarea>
+    <button type="submit" class="btn-3d px-6 py-3 rounded-xl btn-primary-green text-base font-bold">Send Message</button>
+  </form>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+  document.getElementById('contact-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      const res = await VSK.apiFetch('/api/contact/', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: document.getElementById('ct-name').value,
+          email: document.getElementById('ct-email').value,
+          subject: document.getElementById('ct-subject').value,
+          order_number: document.getElementById('ct-order').value,
+          message: document.getElementById('ct-msg').value,
+        }),
+      });
+      VSK.showToast(res.message);
+      e.target.reset();
+    } catch (err) { VSK.showToast(err.message, 'error'); }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Flipkart-Style Visual Department Strip (Enlarged, Centered, Zero Overflow) -->
+<section class="w-full bg-white border-b border-slate-200">
+  <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-5 overflow-x-auto no-scrollbar">
+    {% for cat in categories %}
+    <a href="{% url 'product_list' %}?category={{ cat.slug }}" class="group flex flex-col items-center text-center min-w-[96px] shrink-0">
+      <div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-slate-100 group-hover:border-green-500 shadow-xs transition mb-2 bg-slate-50">
+        {% if cat.image %}
+        <img src="{{ cat.image.url }}" alt="{{ cat.name }}" class="w-full h-full object-cover group-hover:scale-105 transition">
+        {% else %}
+        <div class="w-full h-full flex items-center justify-center text-green-600"><i data-lucide="{{ cat.icon_name|default:'sparkles' }}" class="w-7 h-7"></i></div>
+        {% endif %}
+      </div>
+      <span class="text-sm font-bold text-slate-800 group-hover:text-green-600 line-clamp-1">{{ cat.name }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Amazon / Flipkart Multi-Slide Hero Carousel + Blinkit Quick Deal Grid -->
+<section class="w-full bg-verdant-mesh border-b border-slate-200">
+  <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 grid lg:grid-cols-12 gap-6 items-stretch">
+    <!-- Left Hero Slider -->
+    <div class="lg:col-span-8 min-w-0 relative rounded-3xl overflow-hidden border border-slate-200 shadow-lg bg-white min-h-[340px] sm:min-h-[390px] flex flex-col justify-between">
+      <div id="hero-carousel-slides" class="relative flex-1">
+        <!-- Slide 1 -->
+        <div class="hero-slide grid md:grid-cols-12 h-full items-center">
+          <div class="md:col-span-6 p-6 sm:p-8 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mintGreen text-green-800 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-green-600 animate-ping"></span> AI-CURATED FLAGSHIP
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+              Upgrade Your Everyday Gear, <span class="text-green-600">Delivered Fast</span>.
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600">
+              Real studio-tested audio, laptops, footwear &amp; wellness essentials matched to your budget by Python AI.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="{% url 'product_list' %}" class="btn-3d px-6 py-3 rounded-2xl btn-primary-green text-base font-extrabold inline-flex items-center gap-2">Shop Now →</a>
+              <a href="#collections" class="btn-3d px-5 py-3 rounded-2xl bg-orange-50 border border-orange-200 text-orange-700 text-base font-bold hover:bg-orange-100">Explore Categories</a>
+            </div>
+          </div>
+          <div class="md:col-span-6 h-56 md:h-full">
+            <img src="/media/banners/hero_1.webp" alt="Wireless headphones real lifestyle photo" class="w-full h-full object-cover" onerror="this.src='/static/images/product-placeholder.svg'">
+          </div>
+        </div>
+
+        <!-- Slide 2 (Sky Blue & White Tech Spotlight) -->
+        <div class="hero-slide hidden grid md:grid-cols-12 h-full items-center bg-tech-sky">
+          <div class="md:col-span-6 p-6 sm:p-8 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lightBlue text-[#1D4ED8] text-xs font-extrabold border border-sky-200">ELECTRONICS &amp; TECH</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A] leading-tight">
+              Pro Laptops &amp; Gadgets at <span class="text-[#1D4ED8]">Member Prices</span>.
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700">Use code <strong>WELCOME15</strong> or redeem Loyalty Points directly inside your cart.</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="{% url 'product_list' %}?category=laptops-computing" class="btn-3d px-6 py-3 rounded-2xl btn-tech-blue text-base font-extrabold">Shop Tech →</a>
+            </div>
+          </div>
+          <div class="md:col-span-6 h-56 md:h-full">
+            <img src="/media/banners/hero_2.webp" alt="MacBook and workspace setup" class="w-full h-full object-cover" onerror="this.src='/static/images/product-placeholder.svg'">
+          </div>
+        </div>
+
+        <!-- Slide 3 (Premium Luxury Cream + Beige + Gold + Charcoal) -->
+        <div class="hero-slide hidden grid md:grid-cols-12 h-full items-center bg-luxury-cream">
+          <div class="md:col-span-6 p-6 sm:p-8 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5EFE6] text-[#B45309] border border-amber-300 text-xs font-extrabold">LUXURY &amp; FASHION</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1F2937] leading-tight">
+              Signature Watches, Sneakers &amp; <span class="text-[#D97706]">Premium Craft</span>.
+            </h2>
+            <p class="text-sm sm:text-base text-[#1F2937]/80">30-day easy returns, verified buyer reviews, and live shipment tracking.</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="{% url 'product_list' %}?category=luxury-smart-watches" class="btn-3d px-6 py-3 rounded-2xl btn-luxury-gold text-base font-extrabold">Shop Luxury →</a>
+            </div>
+          </div>
+          <div class="md:col-span-6 h-56 md:h-full">
+            <img src="/media/banners/hero_3.webp" alt="Sneakers real photography" class="w-full h-full object-cover" onerror="this.src='/static/images/product-placeholder.svg'">
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <div class="absolute bottom-4 left-6 flex items-center gap-2 z-10">
+        <button type="button" onclick="setHeroSlide(0)" class="hero-dot w-6 h-2 rounded-full bg-green-600 transition-all"></button>
+        <button type="button" onclick="setHeroSlide(1)" class="hero-dot w-2 h-2 rounded-full bg-slate-300 transition-all"></button>
+        <button type="button" onclick="setHeroSlide(2)" class="hero-dot w-2 h-2 rounded-full bg-slate-300 transition-all"></button>
+      </div>
+    </div>
+
+    <!-- Right Quick Access & Budget Tiles (Mint Green + Light Orange + Dark Green + Navy) -->
+    <div class="lg:col-span-4 min-w-0 grid grid-cols-2 gap-3.5">
+      <a href="{% url 'product_list' %}?max_price=2000" class="rounded-2xl bg-mintGreen border border-green-300 p-5 flex flex-col justify-between hover:shadow-md transition">
+        <span class="w-11 h-11 rounded-xl bg-[#14532D] text-white flex items-center justify-center"><i data-lucide="tag" class="w-6 h-6"></i></span>
+        <div class="mt-3">
+          <p class="text-sm font-bold text-[#14532D] uppercase">Budget Picks</p>
+          <p class="text-lg font-extrabold text-[#0F172A]">Under ₹2,000</p>
+        </div>
+      </a>
+      <a href="{% url 'product_list' %}?sort=rating" class="rounded-2xl bg-orange-50 border border-orange-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+        <span class="w-11 h-11 rounded-xl bg-orange-500 text-white flex items-center justify-center"><i data-lucide="award" class="w-6 h-6"></i></span>
+        <div class="mt-3">
+          <p class="text-sm font-bold text-orange-700 uppercase">Top Rated</p>
+          <p class="text-lg font-extrabold text-[#0F172A]">4.5★ &amp; Above</p>
+        </div>
+      </a>
+      <button type="button" onclick="VSK.toggleAssistant(true)" class="text-left rounded-2xl bg-[#F3E8FF]/70 border border-purple-200 p-5 flex flex-col justify-between hover:border-purple-500 hover:shadow-md transition">
+        <span class="w-11 h-11 rounded-xl bg-[#581C87] text-white flex items-center justify-center"><i data-lucide="sparkles" class="w-6 h-6"></i></span>
+        <div class="mt-3">
+          <p class="text-sm font-bold text-[#9333EA] uppercase">AI Concierge</p>
+          <p class="text-lg font-extrabold text-[#581C87]">Ask Stylist</p>
+        </div>
+      </button>
+      <a href="{% url 'loyalty_dashboard' %}" class="rounded-2xl bg-[#FDFBF7] border border-amber-300 p-5 flex flex-col justify-between hover:border-[#D97706] hover:shadow-md transition">
+        <span class="w-11 h-11 rounded-xl bg-[#1F2937] text-amber-400 flex items-center justify-center"><i data-lucide="gift" class="w-6 h-6"></i></span>
+        <div class="mt-3">
+          <p class="text-sm font-bold text-[#D97706] uppercase">VIP Rewards</p>
+          <p class="text-lg font-extrabold text-[#1F2937]">Earn &amp; Redeem</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Flash Sale Countdown Section -->
+{% if flash_sale %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 reveal-on-scroll">
+  <div class="rounded-3xl bg-mint-gradient border border-green-200 p-6 sm:p-8 shadow-sm">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="inline-block px-4 py-1.5 rounded-full bg-orange-500 text-white text-sm font-extrabold mb-2 shadow-sm">{{ flash_sale.discount_badge }}</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">{{ flash_sale.title }}</h2>
+        <p class="text-base sm:text-lg text-slate-700">{{ flash_sale.subtitle }}</p>
+      </div>
+      <div id="flash-countdown" data-ends="{{ flash_sale.ends_at|date:'c' }}" class="flex items-center gap-2.5 bg-[#0F172A] text-white px-5 py-3 rounded-2xl border border-slate-700 shadow-sm">
+        <i data-lucide="clock" class="w-5 h-5 text-orange-400"></i>
+        <span class="text-xs font-bold text-orange-200 uppercase">Ends in</span>
+        <span id="flash-timer-text" class="text-lg font-extrabold text-white tabular-nums">--:--:--</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {% for product in flash_sale.products.all|slice:":4" %}
+        {% include "components/product_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Personalized For You (Purple & White AI Shopping Platform Accent) -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 reveal-on-scroll">
+  <div class="rounded-3xl bg-ai-lavender border border-purple-200 p-6 sm:p-8 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-purple-200 text-xs font-extrabold uppercase tracking-wider text-[#9333EA]">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> Personalized AI Engine
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#581C87] mt-2">Recommended For You</h2>
+      </div>
+      <a href="{% url 'product_list' %}?sort=popular" class="text-sm font-bold text-[#581C87] hover:underline">See full feed →</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {% for product in personalized_products|slice:":4" %}
+        {% include "components/product_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Interactive AI Budget Finder (Sky Blue & White Tech Electronics Theme) -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 reveal-on-scroll">
+  <div class="rounded-3xl bg-tech-sky border border-sky-200 p-6 sm:p-8 shadow-sm">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-sm font-bold uppercase tracking-wider text-[#1D4ED8]">Smart Budget &amp; Tech Finder</span>
+        <h2 class="text-3xl font-extrabold text-[#0F172A] mt-1">Best Matches For Your Budget</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" onclick="setQuickBudget(1500)" class="px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:bg-lightBlue text-sm sm:text-base font-bold text-[#1D4ED8] transition">Under ₹1,500</button>
+        <button type="button" onclick="setQuickBudget(3000)" class="px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:bg-lightBlue text-sm sm:text-base font-bold text-[#1D4ED8] transition">Under ₹3,000</button>
+        <button type="button" onclick="setQuickBudget(10000)" class="px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:bg-lightBlue text-sm sm:text-base font-bold text-[#1D4ED8] transition">Under ₹10,000</button>
+        <input id="home-budget-input" type="number" value="3000" min="500" step="500" class="w-32 px-3.5 py-2.5 rounded-xl bg-white border border-sky-300 text-base font-bold text-[#0F172A]">
+        <button type="button" onclick="loadBudgetMatches()" class="btn-3d px-6 py-2.5 rounded-xl btn-tech-blue text-base font-bold">Match</button>
+      </div>
+    </div>
+    <div id="home-budget-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {% for product in budget_picks %}
+        {% include "components/product_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Shop by Category Full Cards -->
+<section id="collections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 reveal-on-scroll">
+  <div class="flex items-end justify-between mb-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-green-600">Curated Departments</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Shop by Category</h2>
+    </div>
+    <a href="{% url 'product_list' %}" class="text-sm font-bold text-sky-600 hover:underline flex items-center gap-1">Explore all <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+    {% for cat in categories %}
+    <a href="{% url 'product_list' %}?category={{ cat.slug }}" class="group p-4 rounded-2xl bg-white hover:bg-softGreen border border-slate-200 hover:border-green-300 transition flex items-center justify-between gap-3 shadow-xs">
+      <div class="min-w-0">
+        {% if cat.image %}
+        <img src="{{ cat.image.url }}" alt="{{ cat.name }}" loading="lazy" class="w-16 h-16 rounded-xl object-cover border border-slate-200 bg-white mb-3 group-hover:scale-105 transition">
+        {% else %}
+        <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 text-green-600 flex items-center justify-center mb-3"><i data-lucide="{{ cat.icon_name|default:'sparkles' }}" class="w-5 h-5"></i></div>
+        {% endif %}
+        <h3 class="font-bold text-slate-900 text-base truncate">{{ cat.name }}</h3>
+        <p class="text-xs text-slate-500 mt-0.5">{{ cat.products.count }} products</p>
+      </div>
+      <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-green-600 group-hover:translate-x-1 transition shrink-0"></i>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Trending Now -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 reveal-on-scroll">
+  <div class="flex items-end justify-between mb-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-green-600">Most Viewed &amp; Purchased</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Trending Now</h2>
+    </div>
+    <a href="{% url 'product_list' %}?sort=popular" class="text-sm font-bold text-sky-600 hover:underline">View all →</a>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {% for product in trending_products|slice:":4" %}
+      {% include "components/product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Best Sellers & New Arrivals Tabs -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 reveal-on-scroll">
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Best Sellers &amp; New Arrivals</h2>
+    <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+      <button type="button" onclick="switchCatalogTab('best')" id="tab-btn-best" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-green-700 shadow-xs">Best Sellers</button>
+      <button type="button" onclick="switchCatalogTab('new')" id="tab-btn-new" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-600">New Arrivals</button>
+      <button type="button" onclick="switchCatalogTab('fbt')" id="tab-btn-fbt" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-600">Frequently Bought</button>
+    </div>
+  </div>
+  <div id="tab-panel-best" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {% for product in best_sellers|slice:":4" %}{% include "components/product_card.html" %}{% endfor %}
+  </div>
+  <div id="tab-panel-new" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {% for product in new_arrivals|slice:":4" %}{% include "components/product_card.html" %}{% endfor %}
+  </div>
+  <div id="tab-panel-fbt" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {% for product in frequently_bought|slice:":4" %}{% include "components/product_card.html" %}{% endfor %}
+  </div>
+</section>
+
+<!-- Brand Story & Customer Testimonials (Premium Luxury Cream + Beige + Gold + Charcoal) -->
+<section class="bg-luxury-cream border-y border-amber-200/70 py-14 mt-4 reveal-on-scroll">
+  <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-5 min-w-0 space-y-4">
+      <span class="px-3.5 py-1 rounded-full bg-[#F5EFE6] border border-amber-300 text-[#B45309] text-xs font-extrabold uppercase">Premium Craft &amp; Trust</span>
+      <h2 class="text-3xl font-extrabold text-[#1F2937]">Built for Clarity, Luxury &amp; Smarter Discovery.</h2>
+      <p class="text-base text-[#1F2937]/80 leading-relaxed">
+        {{ SITE_NAME }} unites fresh everyday shopping, smart AI concierge picks, and curated luxury watches &amp; tech with transparent service.
+      </p>
+      <div class="rounded-2xl overflow-hidden border border-amber-200 shadow-xs">
+        <img src="/media/banners/brand_story.webp" alt="{{ SITE_NAME }} curated lifestyle collection" loading="lazy" class="w-full h-48 object-cover">
+      </div>
+      <a href="{% url 'about' %}" class="inline-flex items-center gap-2 text-sm font-bold text-[#B45309] hover:underline">Read our full story <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+    <div class="lg:col-span-7 min-w-0 grid sm:grid-cols-2 gap-4">
+      <div class="bg-[#FDFBF7] p-6 rounded-2xl border border-amber-200 shadow-xs">
+        <div class="text-[#D97706] text-base mb-2">★★★★★</div>
+        <p class="text-sm sm:text-base text-[#1F2937] mb-4">"The AI assistant narrowed down laptops and accessories right inside my budget, and my order invoice + tracking updated instantaneously."</p>
+        <p class="text-sm font-bold text-[#1F2937]">Aarav Mehta — Bengaluru</p>
+      </div>
+      <div class="bg-[#F5EFE6] p-6 rounded-2xl border border-amber-300 shadow-xs">
+        <div class="text-[#D97706] text-base mb-2">★★★★★</div>
+        <p class="text-sm sm:text-base text-[#1F2937] mb-4">"Real photography, clean readable layout, and redeeming my Gold-tier loyalty points directly in the cart is effortless."</p>
+        <p class="text-sm font-bold text-[#1F2937]">Priya Sharma — Mumbai</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  let currentHeroIdx = 0;
+  function setHeroSlide(idx) {
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    if (!slides.length) return;
+    currentHeroIdx = idx % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('hidden', i !== currentHeroIdx));
+    dots.forEach((d, i) => {
+      d.className = i === currentHeroIdx ? 'hero-dot w-6 h-2 rounded-full bg-green-600 transition-all' : 'hero-dot w-2 h-2 rounded-full bg-slate-300 transition-all';
+    });
+  }
+  setInterval(() => setHeroSlide(currentHeroIdx + 1), 5500);
+
+  function setQuickBudget(amt) {
+    document.getElementById('home-budget-input').value = amt;
+    loadBudgetMatches();
+  }
+
+  function switchCatalogTab(tab) {
+    ['best', 'new', 'fbt'].forEach((k) => {
+      document.getElementById(`tab-panel-${k}`).classList.toggle('hidden', k !== tab);
+      const btn = document.getElementById(`tab-btn-${k}`);
+      if (k === tab) {
+        btn.classList.add('bg-white', 'text-green-700', 'shadow-xs');
+        btn.classList.remove('text-slate-600');
+      } else {
+        btn.classList.remove('bg-white', 'text-green-700', 'shadow-xs');
+        btn.classList.add('text-slate-600');
+      }
+    });
+  }
+
+  async function loadBudgetMatches() {
+    const val = document.getElementById('home-budget-input').value || 3000;
+    const grid = document.getElementById('home-budget-grid');
+    grid.innerHTML = '<div class="skeleton h-64 rounded-2xl col-span-full"></div>';
+    try {
+      const data = await VSK.apiFetch(`/api/recommendations/budget/?max_budget=${encodeURIComponent(val)}`, { method: 'GET' });
+      if (!data.products.length) {
+        grid.innerHTML = `<div class="col-span-full p-6 bg-white rounded-2xl border border-slate-200 text-sm text-slate-600">No products under ₹${val}. Try increasing your budget!</div>`;
+        return;
+      }
+      grid.innerHTML = data.products.slice(0, 4).map((p) => `
+        <article class="product-card rounded-2xl overflow-hidden flex flex-col justify-between bg-white">
+          <div>
+            <a href="/products/${p.slug}/" class="block aspect-[4/3] bg-slate-100 overflow-hidden">
+              <img src="${p.primary_image_url}" alt="${p.title}" class="w-full h-full object-cover">
+            </a>
+            <div class="p-4 sm:p-5 space-y-1.5">
+              <p class="text-sm font-bold text-sky-700">${p.brand.name}</p>
+              <a href="/products/${p.slug}/" class="font-extrabold text-lg text-slate-900 hover:text-green-600 line-clamp-1">${p.title}</a>
+              <p class="text-base text-slate-600 line-clamp-2">${p.short_description || ''}</p>
+            </div>
+          </div>
+          <div class="px-4 sm:px-5 pb-5 flex items-center justify-between">
+            <span class="text-2xl font-extrabold text-green-600">₹${p.discounted_price}</span>
+            <button type="button" onclick="VSK.addToCart(${p.id}, null, 1, true, this)" class="btn-add-cart px-5 py-2.5 rounded-xl text-base font-extrabold">+ Add</button>
+          </div>
+        </article>`).join('');
+    } catch (e) {
+      VSK.showToast(e.message, 'error');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('flash-countdown');
+    const txt = document.getElementById('flash-timer-text');
+    if (el && txt) {
+      const endMs = new Date(el.dataset.ends).getTime();
+      const tick = () => {
+        const diff = Math.max(0, endMs - Date.now());
+        const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        txt.textContent = `${h}:${m}:${s}`;
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+  });
+</script>
+{% endblock %}

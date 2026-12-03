@@ -1,0 +1,136 @@
+{% extends "accounts/auth_base.html" %}
+{% block title %}Create Account — {{ SITE_NAME }}{% endblock %}
+
+{% block welcome_title %}Welcome Back!{% endblock %}
+{% block welcome_desc %}Already have a {{ SITE_NAME }} account? Sign in with your email and password.{% endblock %}
+{% block welcome_action %}
+<a id="welcome-login-btn" href="{% url 'account_login' %}" class="btn-welcome-outline">Login</a>
+{% endblock %}
+
+{% block form_tabs %}
+<div class="auth-mode-tabs">
+  <a id="tab-login-link" href="{% url 'account_login' %}" class="auth-mode-tab">Login</a>
+  <a href="{% url 'account_register' %}" class="auth-mode-tab active">Register</a>
+</div>
+{% endblock %}
+
+{% block form_title %}Create Account{% endblock %}
+
+{% block content %}
+<form id="register-form">
+  <div class="row g-2 mb-2">
+    <div class="col-md-6">
+      <label class="field-label">First Name *</label>
+      <div class="input-group">
+        <span class="input-group-text input-icon-pill"><i class="bi bi-person"></i></span>
+        <input id="reg-first" type="text" minlength="2" required placeholder="First Name" class="form-control auth-pill-input with-icon yeti-track-input">
+      </div>
+    </div>
+    <div class="col-md-6">
+      <label class="field-label">Last Name</label>
+      <div class="input-group">
+        <span class="input-group-text input-icon-pill"><i class="bi bi-person-badge"></i></span>
+        <input id="reg-last" type="text" placeholder="Last Name" class="form-control auth-pill-input with-icon yeti-track-input">
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-2">
+    <label class="field-label">Email Address *</label>
+    <div class="input-group">
+      <span class="input-group-text input-icon-pill"><i class="bi bi-envelope-fill"></i></span>
+      <input id="reg-email" type="email" required placeholder="name@example.com" class="form-control auth-pill-input with-icon yeti-track-input">
+    </div>
+  </div>
+
+  <div class="row g-2 mb-2">
+    <div class="col-md-6">
+      <label class="field-label">Mobile Number *</label>
+      <div class="input-group">
+        <span class="input-group-text input-icon-pill"><i class="bi bi-telephone-fill"></i></span>
+        <input id="reg-phone" type="tel" required pattern="[0-9]{10}" maxlength="10" minlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="10-digit Mobile No." class="form-control auth-pill-input with-icon yeti-track-input">
+      </div>
+    </div>
+    <div class="col-md-6">
+      <label class="field-label">Referral Code (Optional)</label>
+      <div class="input-group">
+        <span class="input-group-text input-icon-pill"><i class="bi bi-gift"></i></span>
+        <input id="reg-ref" type="text" placeholder="VSK..." class="form-control auth-pill-input with-icon text-uppercase yeti-track-input">
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-4">
+    <label class="field-label">Password (8+ chars, letters &amp; numbers) *</label>
+    <div class="input-group">
+      <span class="input-group-text input-icon-pill"><i class="bi bi-lock-fill"></i></span>
+      <input id="reg-password" type="password" minlength="8" required placeholder="Create strong password" class="form-control auth-pill-input with-icon border-end-0 yeti-pw-input">
+      <button type="button" class="btn btn-outline-secondary btn-peek-pill" onclick="togglePasswordPeek('reg-password', 'regPeekIcon')">
+        <i class="bi bi-eye" id="regPeekIcon"></i>
+      </button>
+    </div>
+  </div>
+
+  <button type="submit" id="regSubmitBtn" class="btn-brand-gradient mb-2">Create Account &amp; Sign In</button>
+</form>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const nextParam = new URLSearchParams(window.location.search).get('next') || '';
+    if (nextParam.startsWith('/') && !nextParam.startsWith('//')) {
+      const loginUrl = `/account/login/?next=${encodeURIComponent(nextParam)}`;
+      const b1 = document.getElementById('welcome-login-btn');
+      const b2 = document.getElementById('tab-login-link');
+      if (b1) b1.href = loginUrl;
+      if (b2) b2.href = loginUrl;
+    }
+  });
+
+  document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const phone = document.getElementById('reg-phone').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const btn = document.getElementById('regSubmitBtn');
+
+    if (!email.includes('@')) {
+      showFeedbackBanner(false, 'Invalid Email 😭', 'Please enter a valid email address with "@".');
+      return;
+    }
+    if (!/^\d{10}$/.test(phone)) {
+      showFeedbackBanner(false, 'Invalid Mobile Number 😭', 'Mobile number must be exactly 10 digits.');
+      return;
+    }
+
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating Account...';
+
+    try {
+      const resp = await fetch('/api/auth/register/', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfCookie() },
+        body: JSON.stringify({
+          first_name: document.getElementById('reg-first').value,
+          last_name: document.getElementById('reg-last').value,
+          email,
+          phone,
+          referral_code: document.getElementById('reg-ref').value,
+          password: document.getElementById('reg-password').value,
+        }),
+      });
+      const res = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(res.detail || 'Could not create account.');
+
+      showFeedbackBanner(true, 'Account Created! 😊', res.message || 'Welcome aboard! Redirecting...');
+      setTimeout(() => { window.location.href = postAuthRedirect('/account/dashboard/'); }, 650);
+    } catch (err) {
+      showFeedbackBanner(false, 'Registration Failed 😭', err.message);
+      btn.disabled = false;
+      btn.innerHTML = orig;
+    }
+  });
+</script>
+{% endblock %}

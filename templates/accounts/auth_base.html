@@ -1,0 +1,542 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Account — {{ SITE_NAME }}{% endblock %}</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --font-main: 'Calibri', 'Carlito', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --green-dark: #14532D;
+      --green-primary: #16A34A;
+      --mint-green: #DDF7E8;
+      --orange-accent: #F97316;
+      --light-orange: #FFEDD5;
+      --navy-brand: #0F172A;
+      --gradient-brand: linear-gradient(135deg, #14532D 0%, #16A34A 52%, #0F172A 100%);
+      --gradient-cta: linear-gradient(135deg, #166534 0%, #F97316 100%);
+      --gradient-cta-hover: linear-gradient(135deg, #14532D 0%, #EA580C 100%);
+    }
+
+    body {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(221, 247, 232, 0.85) 0px, transparent 52%),
+        radial-gradient(at 100% 100%, rgba(255, 237, 213, 0.85) 0px, transparent 52%),
+        radial-gradient(#D1FAE5 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      font-family: var(--font-main);
+      color: #0F172A;
+    }
+
+    .split-auth-card {
+      background: #FFFFFF;
+      border-radius: 28px;
+      box-shadow: 0 25px 60px -15px rgba(15, 80, 70, 0.16), 0 0 0 1px rgba(22, 163, 74, 0.12);
+      overflow: hidden;
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      min-height: 600px;
+      position: relative;
+    }
+
+    .welcome-panel {
+      background: var(--gradient-brand);
+      flex: 0 0 40%;
+      padding: 3rem 2.25rem;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      border-top-right-radius: 90px;
+      border-bottom-right-radius: 90px;
+      overflow: hidden;
+    }
+
+    .welcome-panel::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -20%;
+      width: 140%;
+      height: 140%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .welcome-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      color: #FFFFFF;
+    }
+
+    .welcome-subtitle {
+      font-size: 1.05rem;
+      opacity: 0.94;
+      margin-bottom: 1.35rem;
+      font-weight: 600;
+    }
+
+    .btn-welcome-outline {
+      border: 2px solid #FFFFFF;
+      color: #FFFFFF;
+      background: transparent;
+      font-weight: 700;
+      padding: 0.65rem 2.5rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+    }
+
+    .btn-welcome-outline:hover {
+      background: #FFFFFF;
+      color: #16A34A;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-back-store {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      transition: background 0.2s ease;
+    }
+    .btn-back-store:hover {
+      background: rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    .form-box {
+      flex: 0 0 60%;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2.25rem 2.75rem;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .auth-mode-tabs {
+      display: flex;
+      background: #F4F6F8;
+      border: 1px solid #E2E8F0;
+      border-radius: 999px;
+      padding: 4px;
+      max-width: 260px;
+      margin: 0 auto 1rem;
+    }
+
+    .auth-mode-tab {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      color: #64748B;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    .auth-mode-tab.active {
+      background: var(--gradient-brand);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+
+    /* Interactive Yeti Mascot */
+    .yeti-header-wrap {
+      width: 132px;
+      height: 90px;
+      margin: 0 auto -8px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .yeti-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 12px rgba(15, 80, 120, 0.12));
+    }
+
+    .yeti-pupil {
+      transition: transform 0.15s ease-out;
+      transform-origin: center;
+    }
+
+    .yeti-hand {
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+      transform-origin: bottom center;
+    }
+
+    .yeti-hand-left {
+      transform: translateY(60px) translateX(-10px) scale(0.6);
+      opacity: 0;
+    }
+
+    .yeti-hand-right {
+      transform: translateY(60px) translateX(10px) scale(0.6);
+      opacity: 0;
+    }
+
+    .yeti-container.cover-eyes .yeti-hand-left,
+    .yeti-container.cover-eyes .yeti-hand-right {
+      transform: translateY(0px) translateX(0px) scale(1);
+      opacity: 1;
+    }
+
+    .yeti-container.peeking .yeti-hand-right {
+      transform: translateY(18px) translateX(8px) scale(0.92) rotate(12deg);
+      opacity: 1;
+    }
+
+    .yeti-container.look-down .yeti-pupil {
+      transform: translateY(5px);
+    }
+
+    .form-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: #1E293B;
+      text-align: center;
+      margin-bottom: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .auth-pill-input {
+      background: #F4F6F8 !important;
+      border: 1px solid #E2E8F0 !important;
+      border-radius: 999px !important;
+      padding: 0.7rem 1.1rem !important;
+      font-size: 0.98rem !important;
+      color: #1E293B !important;
+      transition: all 0.2s ease;
+    }
+
+    .auth-pill-input:focus {
+      background: #FFFFFF !important;
+      border-color: var(--green-primary) !important;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18) !important;
+    }
+
+    .input-icon-pill {
+      background: #F4F6F8;
+      border: 1px solid #E2E8F0;
+      border-right: none;
+      border-top-left-radius: 999px;
+      border-bottom-left-radius: 999px;
+      padding-left: 1.05rem;
+      padding-right: 0.6rem;
+      color: #64748B;
+    }
+
+    .auth-pill-input.with-icon {
+      border-left: none !important;
+      border-top-left-radius: 0 !important;
+      border-bottom-left-radius: 0 !important;
+    }
+
+    .btn-peek-pill {
+      border-top-right-radius: 999px !important;
+      border-bottom-right-radius: 999px !important;
+      background: #F4F6F8 !important;
+      border: 1px solid #E2E8F0 !important;
+      border-left: none !important;
+      color: #64748B;
+    }
+
+    .btn-brand-gradient {
+      background: var(--gradient-cta);
+      border: none;
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 0.82rem;
+      border-radius: 999px;
+      font-size: 1.08rem;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.32);
+      transition: all 0.25s ease;
+      width: 100%;
+    }
+
+    .btn-brand-gradient:hover {
+      background: var(--gradient-cta-hover);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.42);
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #64748B;
+      margin-bottom: 0.25rem;
+      padding-left: 0.75rem;
+      display: block;
+    }
+
+    @keyframes tearDropFall {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(18px) scale(1.1); opacity: 0; }
+    }
+    .tear-drop { animation: tearDropFall 1.2s infinite ease-in; }
+    .tear-drop:nth-child(2) { animation-delay: 0.4s; }
+
+    @keyframes shakeForm {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake { animation: shakeForm 0.45s ease-in-out; }
+
+    .auth-status-banner {
+      border-radius: 16px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 860px) {
+      .split-auth-card { flex-direction: column; }
+      .welcome-panel {
+        border-radius: 28px 28px 60px 60px;
+        padding: 2.25rem 1.5rem;
+      }
+      .form-box { padding: 2rem 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="split-auth-card">
+    <!-- Left Curved Gradient Panel -->
+    <div class="welcome-panel">
+      <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-4 bg-white bg-opacity-25 shadow-sm" style="width:64px;height:64px;">
+        <i class="bi bi-bag-check-fill text-white fs-2"></i>
+      </div>
+      <div class="welcome-title">{% block welcome_title %}Hello, Welcome{% endblock %}</div>
+      <div class="welcome-subtitle">{{ SITE_NAME }} Smart Commerce</div>
+      <p class="text-white opacity-90 small mb-4" style="max-width: 280px; line-height: 1.6;">
+        {% block welcome_desc %}Sign in or create your account to shop curated tech, lifestyle, and daily deals.{% endblock %}
+      </p>
+      {% block welcome_action %}{% endblock %}
+      <a href="{% url 'home' %}" class="btn-back-store">
+        <i class="bi bi-arrow-left"></i> Back to Store
+      </a>
+      <div class="mt-4 pt-2 opacity-75 small d-flex align-items-center gap-2">
+        <i class="bi bi-shield-check fs-5"></i> {{ SITE_NAME }} Account Security
+      </div>
+    </div>
+
+    <!-- Right Interactive Yeti & Form Panel -->
+    <div class="form-box">
+      <div class="yeti-header-wrap yeti-container" id="yetiContainer">
+        <svg class="yeti-svg" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="yetiFur" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#E8F6FC"/>
+              <stop offset="100%" stop-color="#BEE3F8"/>
+            </radialGradient>
+            <radialGradient id="yetiFace" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#DDF0FB"/>
+              <stop offset="100%" stop-color="#90CDF4"/>
+            </radialGradient>
+          </defs>
+          <circle cx="48" cy="58" r="16" fill="url(#yetiFur)"/>
+          <circle cx="48" cy="58" r="9" fill="#FEB2B2"/>
+          <circle cx="152" cy="58" r="16" fill="url(#yetiFur)"/>
+          <circle cx="152" cy="58" r="9" fill="#FEB2B2"/>
+          <ellipse cx="100" cy="80" rx="60" ry="52" fill="url(#yetiFur)"/>
+          <ellipse cx="100" cy="83" rx="42" ry="34" fill="url(#yetiFace)"/>
+          <ellipse cx="82" cy="78" rx="12" ry="14" fill="#FFFFFF" stroke="#63B3ED" stroke-width="1.5"/>
+          <ellipse class="yeti-pupil" id="pupilLeft" cx="82" cy="78" rx="5.5" ry="6.5" fill="#1A202C"/>
+          <circle cx="80" cy="75" r="2" fill="#FFFFFF"/>
+          <ellipse cx="118" cy="78" rx="12" ry="14" fill="#FFFFFF" stroke="#63B3ED" stroke-width="1.5"/>
+          <ellipse class="yeti-pupil" id="pupilRight" cx="118" cy="78" rx="5.5" ry="6.5" fill="#1A202C"/>
+          <circle cx="116" cy="75" r="2" fill="#FFFFFF"/>
+          <path d="M 94 90 Q 100 87 106 90 Q 100 96 94 90 Z" fill="#2B6CB0"/>
+          <path id="yetiMouth" d="M 92 100 Q 100 108 108 100" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+          <g id="yetiTears" style="display: none;">
+            <ellipse class="tear-drop" cx="82" cy="94" rx="3.5" ry="5.5" fill="#0EA5E9"/>
+            <ellipse class="tear-drop" cx="118" cy="94" rx="3.5" ry="5.5" fill="#0EA5E9"/>
+          </g>
+          <g id="yetiBlush" style="display: none;">
+            <ellipse cx="68" cy="85" rx="7" ry="4" fill="#FF8BA7" opacity="0.6"/>
+            <ellipse cx="132" cy="85" rx="7" ry="4" fill="#FF8BA7" opacity="0.6"/>
+          </g>
+
+          <g class="yeti-hand yeti-hand-left">
+            <path d="M 40 140 Q 60 85 80 75 Q 90 90 68 140 Z" fill="url(#yetiFur)"/>
+            <circle cx="80" cy="77" r="15" fill="#DDF0FB" stroke="#90CDF4" stroke-width="2"/>
+            <circle cx="75" cy="72" r="3.5" fill="#90CDF4"/>
+            <circle cx="81" cy="69" r="3.5" fill="#90CDF4"/>
+            <circle cx="87" cy="72" r="3.5" fill="#90CDF4"/>
+          </g>
+          <g class="yeti-hand yeti-hand-right">
+            <path d="M 160 140 Q 140 85 120 75 Q 110 90 132 140 Z" fill="url(#yetiFur)"/>
+            <circle cx="120" cy="77" r="15" fill="#DDF0FB" stroke="#90CDF4" stroke-width="2"/>
+            <circle cx="113" cy="72" r="3.5" fill="#90CDF4"/>
+            <circle cx="119" cy="69" r="3.5" fill="#90CDF4"/>
+            <circle cx="125" cy="72" r="3.5" fill="#90CDF4"/>
+          </g>
+        </svg>
+      </div>
+
+      {% block form_tabs %}{% endblock %}
+      <div class="form-title">{% block form_title %}Login{% endblock %}</div>
+      <div id="authFeedback"></div>
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const yeti = document.getElementById('yetiContainer');
+    const pupilLeft = document.getElementById('pupilLeft');
+    const pupilRight = document.getElementById('pupilRight');
+    const yetiMouth = document.getElementById('yetiMouth');
+    const yetiTears = document.getElementById('yetiTears');
+    const yetiBlush = document.getElementById('yetiBlush');
+    const authFeedback = document.getElementById('authFeedback');
+
+    function getCsrfCookie() {
+      const m = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+
+    function postAuthRedirect(defaultPath) {
+      const nextParam = new URLSearchParams(window.location.search).get('next') || '';
+      if (nextParam.startsWith('/') && !nextParam.startsWith('//')) return nextParam;
+      return defaultPath;
+    }
+
+    function setYetiEmotion(emotion) {
+      if (!yeti) return;
+      if (emotion === 'happy') {
+        yeti.classList.remove('cover-eyes', 'peeking', 'look-down');
+        if (yetiMouth) yetiMouth.setAttribute('d', 'M 90 98 Q 100 114 110 98');
+        if (yetiTears) yetiTears.style.display = 'none';
+        if (yetiBlush) yetiBlush.style.display = 'block';
+        pupilLeft.style.transform = 'translate(0px, -2px)';
+        pupilRight.style.transform = 'translate(0px, -2px)';
+      } else if (emotion === 'crying') {
+        yeti.classList.remove('cover-eyes', 'peeking', 'look-down');
+        if (yetiMouth) yetiMouth.setAttribute('d', 'M 92 107 Q 100 96 108 107');
+        if (yetiTears) yetiTears.style.display = 'block';
+        if (yetiBlush) yetiBlush.style.display = 'none';
+        pupilLeft.style.transform = 'translate(0px, 3px)';
+        pupilRight.style.transform = 'translate(0px, 3px)';
+      } else {
+        if (yetiMouth) yetiMouth.setAttribute('d', 'M 92 100 Q 100 108 108 100');
+        if (yetiTears) yetiTears.style.display = 'none';
+        if (yetiBlush) yetiBlush.style.display = 'none';
+      }
+    }
+
+    function showFeedbackBanner(success, title, msg) {
+      if (!authFeedback) return;
+      if (success) {
+        setYetiEmotion('happy');
+        authFeedback.innerHTML = `
+          <div class="alert alert-success d-flex align-items-center gap-3 p-3 auth-status-banner border-0 mb-3" role="alert">
+            <span style="font-size: 2rem; line-height: 1;">😊</span>
+            <div class="flex-grow-1">
+              <div class="fw-bold text-success">${title}</div>
+              <div class="small text-muted">${msg}</div>
+            </div>
+          </div>`;
+      } else {
+        setYetiEmotion('crying');
+        authFeedback.innerHTML = `
+          <div class="alert alert-danger d-flex align-items-center gap-3 p-3 auth-status-banner border-0 animate-shake mb-3" role="alert">
+            <span style="font-size: 2rem; line-height: 1;">😭</span>
+            <div class="flex-grow-1">
+              <div class="fw-bold text-danger">${title}</div>
+              <div class="small">${msg}</div>
+            </div>
+            <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+          </div>`;
+      }
+    }
+
+    function bindYetiFieldAnimations() {
+      document.querySelectorAll('.yeti-track-input').forEach((el) => {
+        el.addEventListener('focus', () => {
+          yeti.classList.remove('cover-eyes', 'peeking');
+          yeti.classList.add('look-down');
+        });
+        el.addEventListener('input', (e) => {
+          const eyeX = Math.min(Math.max((e.target.value.length - 10) * 0.35, -4), 4);
+          pupilLeft.style.transform = `translate(${eyeX}px, 5px)`;
+          pupilRight.style.transform = `translate(${eyeX}px, 5px)`;
+        });
+        el.addEventListener('blur', () => {
+          yeti.classList.remove('look-down');
+          pupilLeft.style.transform = 'translate(0px, 0px)';
+          pupilRight.style.transform = 'translate(0px, 0px)';
+        });
+      });
+
+      document.querySelectorAll('.yeti-pw-input').forEach((el) => {
+        el.addEventListener('focus', () => {
+          if (el.type === 'password') {
+            yeti.classList.remove('look-down', 'peeking');
+            yeti.classList.add('cover-eyes');
+          }
+        });
+        el.addEventListener('blur', () => {
+          if (el.type === 'password') {
+            yeti.classList.remove('cover-eyes', 'peeking');
+          }
+        });
+      });
+    }
+
+    function togglePasswordPeek(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (!inp || !icon) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.className = 'bi bi-eye-slash';
+        yeti.classList.add('cover-eyes', 'peeking');
+      } else {
+        inp.type = 'password';
+        icon.className = 'bi bi-eye';
+        yeti.classList.remove('peeking', 'cover-eyes');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', bindYetiFieldAnimations);
+  </script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

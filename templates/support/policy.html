@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ policy_title }} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+  <h1 class="text-3xl font-extrabold text-slate-900">{{ policy_title }}</h1>
+  <div class="bg-white rounded-3xl border border-slate-200 p-8 space-y-4 text-sm text-slate-600 leading-relaxed">
+    {% if policy_type == 'privacy' %}
+    <p><strong>Data &amp; AI Personalization:</strong> We respect your privacy. You may toggle AI personalized recommendations anytime in your <a href="{% url 'account_dashboard' %}" class="text-green-600 font-bold underline">Account Preferences</a>.</p>
+    <p><strong>Security:</strong> Card numbers and CVVs are never stored on our servers. All payment verifications occur via encrypted gateway signatures.</p>
+    {% elif policy_type == 'returns' %}
+    <p><strong>Returns &amp; Refunds:</strong> {{ support.return_policy_summary }}</p>
+    <p><strong>Shipping Policy:</strong> {{ support.shipping_policy_summary }}</p>
+    {% else %}
+    <p>By using {{ SITE_NAME }}, you agree to fair use, verified account authentication for order tracking, and standard Indian &amp; international e-commerce guidelines.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

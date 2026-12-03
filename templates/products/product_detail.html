@@ -1,0 +1,385 @@
+{% extends "base.html" %}
+{% block title %}{{ product.title }} — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{{ product.short_description|default:product.description|truncatewords:25 }}{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "{{ product.title|escapejs }}",
+  "sku": "{{ product.sku|escapejs }}",
+  "brand": {"@type": "Brand", "name": "{{ product.brand.name|escapejs }}"},
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "INR",
+    "price": "{{ product.discounted_price }}",
+    "availability": "https://schema.org/{% if product.in_stock %}InStock{% else %}OutOfStock{% endif %}"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+  <!-- Breadcrumb -->
+  <nav class="text-xs font-medium text-slate-500 flex items-center gap-2">
+    <a href="{% url 'home' %}" class="hover:text-green-600">Home</a>
+    <span>/</span>
+    <a href="{% url 'product_list' %}?category={{ product.category.slug }}" class="hover:text-green-600">{{ product.category.name }}</a>
+    <span>/</span>
+    <span class="text-slate-900 font-semibold truncate">{{ product.title }}</span>
+  </nav>
+
+  <!-- Product Hero Grid -->
+  <div class="grid lg:grid-cols-12 gap-10">
+    <!-- Multi-Image Gallery + Hover Zoom -->
+    <div class="lg:col-span-6 space-y-4">
+      <div id="product-zoom-box" class="zoom-container aspect-square bg-slate-100 rounded-3xl border border-slate-200 flex items-center justify-center overflow-hidden relative">
+        <img id="main-product-image" src="{{ product.primary_image_url }}" alt="{{ product.title }}" class="w-full h-full object-cover">
+        {% if product.discount_percentage > 0 %}
+        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-green-600 text-white text-xs font-bold shadow-sm">Save {{ product.discount_percentage }}%</span>
+        {% endif %}
+        <button type="button" onclick="VSK3D.openModal('{{ product.slug }}')" class="btn-3d absolute bottom-4 right-4 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-green-600 to-sky-500 text-white text-sm font-extrabold flex items-center gap-2 shadow-lg">
+          <i data-lucide="box" class="w-4 h-4"></i>
+          <span>360° View</span>
+        </button>
+      </div>
+      {% if images %}
+      <div class="flex gap-3 overflow-x-auto pb-1">
+        {% for img in images %}
+        <button type="button" onclick="switchGalleryImage('{{ img.url }}', this)" class="gallery-thumb w-20 h-20 rounded-2xl border-2 {% if forloop.first %}border-green-600{% else %}border-slate-200{% endif %} bg-white overflow-hidden shrink-0 hover:border-sky-400 transition">
+          <img src="{{ img.url }}" alt="{{ img.alt_text|default:product.title }}" class="w-full h-full object-cover">
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Product Purchase Panel -->
+    <div class="lg:col-span-6 space-y-6">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-mintGreen text-green-800 text-xs font-bold">{{ product.brand.name }}</span>
+          <span class="px-3 py-1 rounded-full bg-softSky text-sky-800 text-xs font-bold">SKU: {{ product.sku }}</span>
+          <span class="text-xs font-bold text-amber-500">★ {{ product.average_rating }} ({{ product.review_count }} reviews)</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">{{ product.title }}</h1>
+      </div>
+
+      <div class="flex items-baseline gap-3">
+        <span id="detail-price" class="text-3xl font-extrabold text-green-600">₹{{ product.discounted_price }}</span>
+        {% if product.discount_percentage > 0 %}
+        <span class="text-lg line-through text-slate-400">₹{{ product.original_price }}</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 text-xs font-bold">{{ product.discount_percentage }}% OFF</span>
+        {% endif %}
+      </div>
+
+      <p class="text-sm text-slate-600 leading-relaxed">{{ product.description }}</p>
+
+      <!-- Variant Selection -->
+      {% if variants %}
+      <div>
+        <p class="text-xs font-bold text-slate-500 uppercase mb-2">Select Option / Variant</p>
+        <div class="flex flex-wrap gap-2.5">
+          {% for v in variants %}
+          <button type="button" onclick="selectDetailVariant({{ v.id }}, '{{ v.effective_price }}', {{ v.stock }}, this)" class="detail-variant-btn px-4 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 {% if forloop.first %}border-green-600 bg-green-50 text-green-800 ring-2 ring-green-500/30{% else %}border-slate-200 bg-white text-slate-700{% endif %}">
+            {% if v.color_hex %}<span class="w-3.5 h-3.5 rounded-full border border-slate-300" style="background:{{ v.color_hex }}"></span>{% endif %}
+            <span>{{ v.name }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <input type="hidden" id="selected-variant-id" value="{% if variants %}{{ variants.0.id }}{% endif %}">
+
+      <!-- Stock & Quantity -->
+      <div class="flex flex-wrap items-center gap-4">
+        <div class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50">
+          <button type="button" onclick="changeDetailQty(-1)" class="px-3.5 py-2 text-slate-700 font-bold">-</button>
+          <input id="detail-qty" type="number" value="1" min="1" max="{{ product.total_stock|default:1 }}" class="w-12 text-center bg-transparent text-sm font-bold">
+          <button type="button" onclick="changeDetailQty(1)" class="px-3.5 py-2 text-slate-700 font-bold">+</button>
+        </div>
+        <span id="detail-stock-badge" class="text-xs font-bold {% if product.in_stock %}text-green-600{% else %}text-red-600{% endif %}">
+          {% if product.in_stock %}In Stock ({{ product.total_stock }} available){% else %}Currently Out of Stock{% endif %}
+        </span>
+      </div>
+
+      <!-- Primary CTAs -->
+      <div class="grid sm:grid-cols-2 gap-3.5">
+        <button type="button" onclick="VSK.addToCart({{ product.id }}, document.getElementById('selected-variant-id').value || null, Number(document.getElementById('detail-qty').value), true)" class="btn-3d py-3.5 px-6 rounded-2xl btn-primary-green font-extrabold text-base flex items-center justify-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span>Add to Cart</span>
+        </button>
+        <button type="button" onclick="buyNow()" class="btn-3d py-3.5 px-6 rounded-2xl btn-sky font-extrabold text-base flex items-center justify-center gap-2">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+          <span>Buy Now</span>
+        </button>
+      </div>
+
+      <!-- Secondary Actions + WhatsApp Pre-filled Product Enquiry -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" onclick="VSK.toggleWishlist({{ product.id }}, this)" class="btn-3d px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-red-300 text-sm font-bold text-slate-700 flex items-center gap-1.5">
+          <i data-lucide="heart" class="w-4 h-4"></i> Save to Wishlist
+        </button>
+        <button type="button" onclick="VSK.toggleCompare({{ product.id }})" class="btn-3d px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-sky-300 text-sm font-bold text-slate-700 flex items-center gap-1.5">
+          <i data-lucide="git-compare" class="w-4 h-4"></i> Compare
+        </button>
+        <a id="whatsapp-product-link" href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hello!%20I%20am%20interested%20in%20{{ product.title|urlencode }}%20({{ request.build_absolute_uri|urlencode }}).%20Please%20share%20more%20details." target="_blank" rel="noopener" class="btn-3d px-4 py-2.5 rounded-xl bg-[#25D366]/15 border border-[#25D366]/45 text-green-800 hover:bg-[#25D366]/25 text-sm font-bold flex items-center gap-1.5">
+          <i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i> Enquire on WhatsApp
+        </a>
+      </div>
+
+      <!-- Delivery, Shipping & Return Policy Box -->
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-xs text-slate-600">
+        <p class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 text-green-600"></i> <strong>Delivery:</strong> {{ product.delivery_estimate }} — {{ product.shipping_info }}</p>
+        <p class="flex items-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4 text-sky-600"></i> <strong>Returns:</strong> {{ product.return_policy }}</p>
+        <p class="flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-green-600"></i> <strong>Warranty:</strong> {{ product.warranty_info }}</p>
+      </div>
+
+      <!-- Price Drop / Back-in-Stock Alert -->
+      <div class="rounded-2xl bg-softSky/50 border border-sky-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs font-semibold text-sky-900">Get instant email alert if price drops or stock updates:</span>
+        <div class="flex gap-2">
+          <input id="alert-email-input" type="email" value="{% if user.is_authenticated %}{{ user.email }}{% endif %}" placeholder="your@email.com" class="px-3 py-1.5 rounded-lg border border-sky-200 bg-white text-xs">
+          <button type="button" onclick="subscribePriceAlert()" class="px-3 py-1.5 rounded-lg btn-sky text-xs font-bold">Notify Me</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Specifications & Verified Reviews + Q&A -->
+  <div class="grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-5 space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-900">Product Specifications</h2>
+      <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
+        <div class="px-4 py-3 flex justify-between text-sm"><span class="text-slate-500">Brand</span><span class="font-semibold">{{ product.brand.name }}</span></div>
+        <div class="px-4 py-3 flex justify-between text-sm"><span class="text-slate-500">Category</span><span class="font-semibold">{{ product.category.name }}</span></div>
+        <div class="px-4 py-3 flex justify-between text-sm"><span class="text-slate-500">SKU</span><span class="font-semibold">{{ product.sku }}</span></div>
+        {% for k, v in product.specifications.items %}
+        <div class="px-4 py-3 flex justify-between text-sm"><span class="text-slate-500">{{ k }}</span><span class="font-semibold text-right">{{ v }}</span></div>
+        {% endfor %}
+      </div>
+
+      <!-- Q&A Section -->
+      <div class="pt-4 space-y-3">
+        <h3 class="text-lg font-extrabold text-slate-900">Customer Q&amp;A</h3>
+        {% if user.is_authenticated %}
+        <form onsubmit="event.preventDefault(); submitQuestion();" class="flex gap-2">
+          <input id="qa-question-input" type="text" required placeholder="Ask a question about this product..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm">
+          <button type="submit" class="px-4 py-2 rounded-xl btn-sky text-xs font-bold">Ask</button>
+        </form>
+        {% endif %}
+        <div class="space-y-2.5">
+          {% for q in questions %}
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+            <p class="font-bold text-slate-900">Q: {{ q.question }}</p>
+            {% for ans in q.answers.all %}
+            <p class="text-slate-600 pl-3 border-l-2 border-green-500">A: {{ ans.answer }}</p>
+            {% empty %}
+            <p class="text-slate-400">Awaiting community or store response.</p>
+            {% endfor %}
+          </div>
+          {% empty %}
+          <p class="text-xs text-slate-500">No questions asked yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold text-slate-900">Verified Customer Reviews ({{ reviews.count }})</h2>
+        <span class="px-3 py-1 rounded-full bg-green-50 text-green-700 text-xs font-bold">★ {{ product.average_rating }} / 5.0</span>
+      </div>
+
+      {% if can_review %}
+      <form onsubmit="event.preventDefault(); submitReview();" class="bg-softGreen/60 rounded-2xl border border-green-200 p-5 space-y-3">
+        <h3 class="text-sm font-bold text-slate-900">Write a Verified Purchase Review</h3>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <select id="rev-rating" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
+            <option value="5">5 Stars — Outstanding</option>
+            <option value="4">4 Stars — Very Good</option>
+            <option value="3">3 Stars — Good</option>
+            <option value="2">2 Stars — Fair</option>
+            <option value="1">1 Star — Needs Work</option>
+          </select>
+          <input id="rev-title" type="text" required placeholder="Headline for your review" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+        </div>
+        <textarea id="rev-comment" rows="3" required placeholder="Share your real experience with this product..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm"></textarea>
+        <button type="submit" class="px-5 py-2.5 rounded-xl btn-primary-green text-xs font-bold">Submit Verified Review</button>
+      </form>
+      {% else %}
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+        Only verified customers who have purchased this item can submit a verified-purchase review.
+      </div>
+      {% endif %}
+
+      <div class="space-y-3">
+        {% for r in reviews %}
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm text-slate-900">{{ r.user.get_full_name|default:r.user.username }}</span>
+              {% if r.is_verified_purchase %}
+              <span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-bold">Verified Purchase</span>
+              {% endif %}
+            </div>
+            <span class="text-xs font-bold text-amber-500">{{ r.rating }} ★</span>
+          </div>
+          <p class="font-bold text-sm text-slate-800">{{ r.title }}</p>
+          <p class="text-sm text-slate-600">{{ r.comment }}</p>
+          <div class="flex items-center justify-between pt-1 text-xs text-slate-400">
+            <span>{{ r.created_at|date:"d M Y" }}</span>
+            <button type="button" onclick="markHelpful({{ r.id }}, this)" class="text-sky-600 hover:underline font-semibold">Helpful ({{ r.helpful_count }})</button>
+          </div>
+        </div>
+        {% empty %}
+        <p class="text-sm text-slate-500">No reviews yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Similar Products (Content-Based AI) -->
+  {% if similar_products %}
+  <section class="space-y-5">
+    <h2 class="text-2xl font-extrabold text-slate-900">Similar Products (AI Matched)</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {% for product in similar_products %}{% include "components/product_card.html" %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Frequently Bought Together -->
+  {% if frequently_bought %}
+  <section class="space-y-5">
+    <h2 class="text-2xl font-extrabold text-slate-900">Frequently Bought Together</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {% for product in frequently_bought %}{% include "components/product_card.html" %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Recently Viewed -->
+  {% if recently_viewed %}
+  <section class="space-y-5">
+    <h2 class="text-2xl font-extrabold text-slate-900">Recently Viewed</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {% for product in recently_viewed %}{% include "components/product_card.html" %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  function switchGalleryImage(url, btn) {
+    document.getElementById('main-product-image').src = url;
+    document.querySelectorAll('.gallery-thumb').forEach((b) => {
+      b.classList.remove('border-green-600');
+      b.classList.add('border-slate-200');
+    });
+    btn.classList.add('border-green-600');
+    btn.classList.remove('border-slate-200');
+  }
+
+  // Interactive cursor zoom on gallery
+  const zoomBox = document.getElementById('product-zoom-box');
+  const mainImg = document.getElementById('main-product-image');
+  if (zoomBox && mainImg) {
+    zoomBox.addEventListener('mousemove', (e) => {
+      const rect = zoomBox.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      mainImg.style.transformOrigin = `${x}% ${y}%`;
+      mainImg.style.transform = 'scale(1.65)';
+    });
+    zoomBox.addEventListener('mouseleave', () => {
+      mainImg.style.transform = 'scale(1)';
+    });
+  }
+
+  function selectDetailVariant(id, price, stock, btn) {
+    document.getElementById('selected-variant-id').value = id;
+    document.getElementById('detail-price').textContent = `₹${price}`;
+    document.getElementById('detail-stock-badge').textContent = stock > 0 ? `In Stock (${stock} available)` : 'Out of Stock';
+    document.getElementById('detail-qty').max = Math.max(stock, 1);
+    document.querySelectorAll('.detail-variant-btn').forEach((b) => {
+      b.classList.remove('border-green-600', 'bg-green-50', 'text-green-800', 'ring-2', 'ring-green-500/30');
+      b.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+    });
+    btn.classList.add('border-green-600', 'bg-green-50', 'text-green-800', 'ring-2', 'ring-green-500/30');
+  }
+
+  function changeDetailQty(delta) {
+    const inp = document.getElementById('detail-qty');
+    const max = parseInt(inp.max || '99', 10);
+    inp.value = Math.min(max, Math.max(1, parseInt(inp.value || '1', 10) + delta));
+  }
+
+  async function buyNow() {
+    const vid = document.getElementById('selected-variant-id').value || null;
+    const qty = Number(document.getElementById('detail-qty').value || 1);
+    const res = await VSK.addToCart({{ product.id }}, vid, qty, false);
+    if (res) window.location.href = '/checkout/';
+  }
+
+  async function submitReview() {
+    if (!window.VSK_IS_AUTH) { VSK.openLoginModal('Please login first to post a review.'); return; }
+    try {
+      await VSK.apiFetch('/api/products/{{ product.id }}/reviews/', {
+        method: 'POST',
+        body: JSON.stringify({
+          rating: Number(document.getElementById('rev-rating').value),
+          title: document.getElementById('rev-title').value,
+          comment: document.getElementById('rev-comment').value,
+        }),
+      });
+      VSK.showToast('Verified review published!');
+      setTimeout(() => window.location.reload(), 600);
+    } catch (e) {
+      if (!e.isAuthError) VSK.showToast(e.message, 'error');
+    }
+  }
+
+  async function submitQuestion() {
+    if (!window.VSK_IS_AUTH) { VSK.openLoginModal('Please login first to ask a product question.'); return; }
+    try {
+      await VSK.apiFetch('/api/products/{{ product.id }}/questions/', {
+        method: 'POST',
+        body: JSON.stringify({ question: document.getElementById('qa-question-input').value }),
+      });
+      VSK.showToast('Question posted!');
+      setTimeout(() => window.location.reload(), 500);
+    } catch (e) {
+      if (!e.isAuthError) VSK.showToast(e.message, 'error');
+    }
+  }
+
+  async function markHelpful(reviewId, btn) {
+    if (!window.VSK_IS_AUTH) { VSK.openLoginModal('Please login first to vote on reviews.'); return; }
+    try {
+      const res = await VSK.apiFetch(`/api/reviews/${reviewId}/helpful/`, { method: 'POST', body: '{}' });
+      btn.textContent = `Helpful (${res.helpful_count})`;
+    } catch (e) {
+      if (!e.isAuthError) VSK.showToast(e.message, 'info');
+    }
+  }
+
+  async function subscribePriceAlert() {
+    if (!window.VSK_IS_AUTH) { VSK.openLoginModal('Please login first to set price-drop alerts.'); return; }
+    const email = document.getElementById('alert-email-input').value;
+    try {
+      const res = await VSK.apiFetch('/api/alerts/price-drop/', {
+        method: 'POST',
+        body: JSON.stringify({ product_id: {{ product.id }}, email }),
+      });
+      VSK.showToast(res.message);
+    } catch (e) {
+      if (!e.isAuthError) VSK.showToast(e.message, 'error');
+    }
+  }
+</script>
+{% endblock %}

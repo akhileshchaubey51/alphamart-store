@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Compare Products — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-extrabold text-slate-900">Product Comparison</h1>
+      <p class="text-sm text-slate-500">Compare specifications, pricing, ratings, and availability side-by-side.</p>
+    </div>
+    <a href="{% url 'product_list' %}" class="btn-3d px-5 py-2.5 rounded-xl btn-sky text-sm font-bold">Add More Products</a>
+  </div>
+
+  {% if products %}
+  <div class="dashboard-card overflow-x-auto bg-white rounded-3xl border border-slate-200 shadow-sm">
+    <table class="w-full text-sm text-left">
+      <thead class="bg-softGreen border-b border-green-100">
+        <tr>
+          <th class="p-4 font-bold text-slate-600 w-44">Feature</th>
+          {% for p in products %}
+          <th class="p-4 min-w-[220px]">
+            <div class="space-y-2">
+              <img src="{{ p.primary_image_url }}" alt="{{ p.title }}" class="w-28 h-28 object-contain mx-auto bg-white rounded-xl border border-slate-100 p-2">
+              <a href="{% url 'product_detail' p.slug %}" class="block font-bold text-slate-900 hover:text-green-600">{{ p.title }}</a>
+              <button type="button" onclick="VSK.toggleCompare({{ p.id }}).then(()=>location.reload())" class="text-xs text-red-500 hover:underline font-semibold">Remove</button>
+            </div>
+          </th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <tr><td class="p-4 font-semibold text-slate-500">Price</td>{% for p in products %}<td class="p-4 font-extrabold text-green-600 text-base">₹{{ p.discounted_price }}</td>{% endfor %}</tr>
+        <tr><td class="p-4 font-semibold text-slate-500">Brand</td>{% for p in products %}<td class="p-4">{{ p.brand.name }}</td>{% endfor %}</tr>
+        <tr><td class="p-4 font-semibold text-slate-500">Category</td>{% for p in products %}<td class="p-4">{{ p.category.name }}</td>{% endfor %}</tr>
+        <tr><td class="p-4 font-semibold text-slate-500">Rating</td>{% for p in products %}<td class="p-4 font-bold text-amber-500">★ {{ p.average_rating }}</td>{% endfor %}</tr>
+        <tr><td class="p-4 font-semibold text-slate-500">Stock</td>{% for p in products %}<td class="p-4">{% if p.in_stock %}<span class="text-green-600 font-semibold">{{ p.total_stock }} units</span>{% else %}<span class="text-red-500">Out of stock</span>{% endif %}</td>{% endfor %}</tr>
+        <tr><td class="p-4 font-semibold text-slate-500">Action</td>{% for p in products %}<td class="p-4"><button type="button" onclick="VSK.addToCart({{ p.id }}, null, 1, true)" class="btn-3d px-5 py-2.5 rounded-xl btn-primary-green text-sm font-bold">Add to Cart</button></td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="dashboard-card bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-4">
+    <h2 class="text-xl font-bold text-slate-900">Your comparison tray is empty</h2>
+    <p class="text-base text-slate-500">Click the compare icon on any product card to evaluate up to 4 items side-by-side.</p>
+    <a href="{% url 'product_list' %}" class="btn-3d inline-block px-7 py-3.5 rounded-2xl btn-primary-green text-base font-bold">Browse Products</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Shopping Cart — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-extrabold text-slate-900">Shopping Cart</h1>
+      <p class="text-sm text-slate-500">All prices, taxes, coupons, and loyalty discounts are verified by the backend.</p>
+    </div>
+    <a href="{% url 'product_list' %}" class="text-sm font-semibold text-sky-600 hover:underline">← Continue Shopping</a>
+  </div>
+
+  {% if items %}
+  <div class="grid lg:grid-cols-12 gap-8">
+    <div class="lg:col-span-8 space-y-4">
+      {% for item in items %}
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-xs">
+        <img src="{{ item.product.primary_image_url }}" alt="{{ item.product.title }}" class="w-24 h-24 rounded-xl object-contain bg-slate-50 border border-slate-100 p-2">
+        <div class="flex-1 min-w-0">
+          <a href="{% url 'product_detail' item.product.slug %}" class="font-bold text-slate-900 hover:text-green-600 block">{{ item.product.title }}</a>
+          <p class="text-xs text-slate-500">{{ item.product.brand.name }}{% if item.variant %} • {{ item.variant.name }}{% endif %}</p>
+          <p class="text-sm font-extrabold text-green-600 mt-1">₹{{ item.unit_price }} <span class="text-xs font-normal text-slate-400">each</span></p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50">
+            <button type="button" onclick="VSK.updateCartQty({{ item.id }}, {{ item.quantity|add:-1 }})" class="px-3 py-1.5 font-bold">-</button>
+            <span class="px-3 text-sm font-bold">{{ item.quantity }}</span>
+            <button type="button" onclick="VSK.updateCartQty({{ item.id }}, {{ item.quantity|add:1 }})" class="px-3 py-1.5 font-bold">+</button>
+          </div>
+          <span class="font-extrabold text-slate-900 w-24 text-right">₹{{ item.line_total }}</span>
+          <button type="button" onclick="VSK.removeCartItem({{ item.id }})" class="p-2 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      {% endfor %}
+
+      {% if active_coupons %}
+      <div class="bg-mintGreen/60 rounded-2xl border border-green-200 p-4">
+        <p class="text-xs font-bold text-green-800 uppercase mb-2">Available Promo Coupons</p>
+        <div class="flex flex-wrap gap-2">
+          {% for c in active_coupons %}
+          <button type="button" onclick="document.getElementById('cart-coupon-input').value='{{ c.code }}';applyCoupon();" class="px-3 py-1.5 rounded-xl bg-white border border-green-300 text-xs font-bold text-green-700 hover:bg-green-50">
+            {{ c.code }} — {{ c.description }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Order Summary Panel -->
+    <aside class="lg:col-span-4 space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4 sticky top-24">
+        <h2 class="text-lg font-extrabold text-slate-900">Order Summary</h2>
+
+        <!-- Coupon Form -->
+        <div class="flex gap-2">
+          <input id="cart-coupon-input" type="text" value="{{ totals.coupon_code }}" placeholder="Promo code (e.g. WELCOME15)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm uppercase">
+          <button type="button" onclick="applyCoupon()" class="btn-3d px-5 py-2.5 rounded-xl btn-sky text-sm font-bold">Apply</button>
+        </div>
+
+        {% if user.is_authenticated and loyalty and loyalty.points_balance > 0 %}
+        <div class="p-3.5 rounded-xl bg-softSky/70 border border-sky-200 space-y-2">
+          <div class="flex justify-between text-xs font-semibold text-sky-900">
+            <span>Loyalty Balance ({{ loyalty.tier }})</span>
+            <span>{{ loyalty.points_balance }} pts</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="cart-points-input" type="number" min="0" max="{{ loyalty.points_balance }}" value="{{ cart.loyalty_points_to_redeem }}" class="flex-1 px-3 py-2 rounded-lg border border-sky-200 bg-white text-sm">
+            <button type="button" onclick="applyLoyaltyPoints()" class="btn-3d px-4 py-2 rounded-lg bg-sky-600 text-white text-sm font-bold">Redeem</button>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="space-y-2 text-sm border-t border-slate-100 pt-4">
+          <div class="flex justify-between text-slate-600"><span>Subtotal</span><span class="font-semibold text-slate-900">₹{{ totals.subtotal }}</span></div>
+          {% if totals.coupon_discount > 0 %}
+          <div class="flex justify-between text-green-600"><span>Coupon ({{ totals.coupon_code }})</span><span>-₹{{ totals.coupon_discount }}</span></div>
+          {% endif %}
+          {% if totals.tier_discount > 0 %}
+          <div class="flex justify-between text-green-600"><span>Tier Benefit</span><span>-₹{{ totals.tier_discount }}</span></div>
+          {% endif %}
+          {% if totals.loyalty_discount > 0 %}
+          <div class="flex justify-between text-sky-600"><span>Loyalty Redeemed</span><span>-₹{{ totals.loyalty_discount }}</span></div>
+          {% endif %}
+          <div class="flex justify-between text-slate-600"><span>Shipping</span><span>{% if totals.shipping_amount == 0 %}<span class="text-green-600 font-bold">FREE</span>{% else %}₹{{ totals.shipping_amount }}{% endif %}</span></div>
+          <div class="flex justify-between text-slate-600"><span>Estimated GST (18%)</span><span>₹{{ totals.tax_amount }}</span></div>
+          <div class="flex justify-between text-base font-extrabold text-slate-900 border-t border-slate-200 pt-3">
+            <span>Total Payable</span>
+            <span class="text-green-600">₹{{ totals.total_amount }}</span>
+          </div>
+        </div>
+
+        <a href="{% url 'checkout' %}" class="btn-3d block w-full text-center py-3.5 rounded-2xl btn-primary-green font-extrabold text-base">Proceed to Checkout →</a>
+      </div>
+    </aside>
+  </div>
+  {% else %}
+  <div class="dashboard-card bg-white rounded-3xl border border-slate-200 p-14 text-center space-y-4">
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-softGreen text-green-600 flex items-center justify-center"><i data-lucide="shopping-bag" class="w-8 h-8"></i></div>
+    <h2 class="text-2xl font-extrabold text-slate-900">Your shopping cart is empty</h2>
+    <p class="text-base text-slate-500">Add products from our AI-curated catalog to begin checkout.</p>
+    <a href="{% url 'product_list' %}" class="btn-3d inline-block px-7 py-3.5 rounded-2xl btn-primary-green text-base font-extrabold">Explore Products</a>
+  </div>
+  {% endif %}
+
+  {% if suggestions %}
+  <section class="space-y-5 pt-4">
+    <h2 class="text-2xl font-extrabold text-slate-900">Frequently Paired With Your Picks</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {% for product in suggestions %}{% include "components/product_card.html" %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  async function applyCoupon() {
+    try {
+      await VSK.apiFetch('/api/cart/apply-coupon/', {
+        method: 'POST',
+        body: JSON.stringify({ code: document.getElementById('cart-coupon-input').value }),
+      });
+      VSK.showToast('Coupon updated!');
+      setTimeout(() => window.location.reload(), 450);
+    } catch (e) {
+      VSK.showToast(e.message, 'error');
+    }
+  }
+  async function applyLoyaltyPoints() {
+    try {
+      await VSK.apiFetch('/api/cart/redeem-points/', {
+        method: 'POST',
+        body: JSON.stringify({ points: Number(document.getElementById('cart-points-input').value || 0) }),
+      });
+      VSK.showToast('Loyalty points applied!');
+      setTimeout(() => window.location.reload(), 450);
+    } catch (e) {
+      VSK.showToast(e.message, 'error');
+    }
+  }
+</script>
+{% endblock %}

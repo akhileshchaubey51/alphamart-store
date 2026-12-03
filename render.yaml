@@ -1,0 +1,36 @@
+databases:
+  - name: alphamart-db
+    plan: free
+    databaseName: alphamart
+    user: alphamart_user
+
+services:
+  - type: web
+    name: alphamart-store
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: alphamart-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: SITE_NAME
+        value: "AlphaMart"
+      - key: SITE_TAGLINE
+        value: "AI-Powered Curated Commerce"
+      - key: WHATSAPP_BUSINESS_NUMBER
+        value: "919389977845"
+      - key: SUPPORT_EMAIL
+        value: "chaubeyakhilesh51@gmail.com"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

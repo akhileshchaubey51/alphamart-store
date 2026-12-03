@@ -1,0 +1,391 @@
+{% extends "base.html" %}
+{% block title %}Secure Checkout — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-extrabold text-slate-900">Secure Multi-Step Checkout</h1>
+      <p class="text-sm text-slate-500">Encrypted order processing with backend price verification and inventory locking.</p>
+    </div>
+    <div id="checkout-progress-pills" class="flex flex-wrap gap-1.5 text-xs font-bold">
+      <span data-step-pill="1" class="px-3 py-1 rounded-full bg-green-600 text-white">1. Info</span>
+      <span data-step-pill="2" class="px-3 py-1 rounded-full bg-slate-100 text-slate-500">2. Address</span>
+      <span data-step-pill="3" class="px-3 py-1 rounded-full bg-slate-100 text-slate-500">3. Delivery</span>
+      <span data-step-pill="4" class="px-3 py-1 rounded-full bg-slate-100 text-slate-500">4. Payment</span>
+      <span data-step-pill="5" class="px-3 py-1 rounded-full bg-slate-100 text-slate-500">5. Review</span>
+      <span data-step-pill="6" class="px-3 py-1 rounded-full bg-slate-100 text-slate-500">6. Confirmed</span>
+    </div>
+  </div>
+
+  {% if items %}
+  <div class="grid lg:grid-cols-12 gap-8">
+    <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <!-- STEP 1: Customer Information -->
+      <div id="checkout-step-1" class="checkout-step space-y-5">
+        <h2 class="text-xl font-extrabold text-slate-900">Step 1: Customer Information</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Full Name *</label>
+            <input id="co-name" type="text" value="{% if user.is_authenticated %}{{ user.get_full_name|default:user.username }}{% endif %}" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Email Address *</label>
+            <input id="co-email" type="email" value="{% if user.is_authenticated %}{{ user.email }}{% endif %}" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">10-Digit Phone Number *</label>
+            <input id="co-phone" type="tel" value="{% if user.is_authenticated %}{{ user.phone }}{% endif %}" placeholder="9876543210" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+          </div>
+        </div>
+        <div class="flex justify-end pt-2">
+          <button type="button" onclick="goStep(2)" class="btn-3d px-6 py-3 rounded-2xl btn-primary-green text-base font-bold">Continue to Shipping Address →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Shipping Address -->
+      <div id="checkout-step-2" class="checkout-step hidden space-y-5">
+        <h2 class="text-xl font-extrabold text-slate-900">Step 2: Shipping Address</h2>
+        {% if addresses %}
+        <div class="space-y-2">
+          <p class="text-xs font-bold text-slate-500 uppercase">Saved Addresses</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            {% for a in addresses %}
+            <button type="button" onclick="fillSavedAddress('{{ a.line1|escapejs }}','{{ a.line2|escapejs }}','{{ a.city|escapejs }}','{{ a.state|escapejs }}','{{ a.postal_code|escapejs }}','{{ a.country|escapejs }}')" class="text-left p-3.5 rounded-2xl border border-slate-200 hover:border-green-500 bg-slate-50 hover:bg-green-50/50 transition text-xs">
+              <p class="font-bold text-slate-900">{{ a.label }} — {{ a.full_name }}</p>
+              <p class="text-slate-600">{{ a.line1 }}, {{ a.city }}, {{ a.state }} - {{ a.postal_code }}</p>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Street Address Line 1 *</label>
+            <input id="co-line1" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Apartment / Landmark (Optional)</label>
+            <input id="co-line2" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">City *</label>
+            <input id="co-city" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">State *</label>
+            <input id="co-state" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Postal / PIN Code *</label>
+            <input id="co-postal" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Country</label>
+            <input id="co-country" type="text" value="India" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+          </div>
+        </div>
+        <div class="flex justify-between pt-2">
+          <button type="button" onclick="goStep(1)" class="px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold">← Back</button>
+          <button type="button" onclick="goStep(3)" class="px-6 py-3 rounded-xl btn-primary-green text-sm font-bold">Continue to Delivery →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Delivery Method -->
+      <div id="checkout-step-3" class="checkout-step hidden space-y-5">
+        <h2 class="text-xl font-extrabold text-slate-900">Step 3: Delivery Method</h2>
+        <div class="space-y-3">
+          <label class="flex items-center justify-between p-4 rounded-2xl border border-green-500 bg-green-50/40 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="delivery_method" value="standard" checked onchange="refreshCheckoutTotals()" class="text-green-600">
+              <div>
+                <p class="font-bold text-slate-900 text-sm">Standard Delivery (3–5 Business Days)</p>
+                <p class="text-xs text-slate-500">Free on orders ₹999+ (₹79 otherwise)</p>
+              </div>
+            </div>
+            <span class="font-bold text-green-600 text-sm">Standard</span>
+          </label>
+          <label class="flex items-center justify-between p-4 rounded-2xl border border-slate-200 hover:border-sky-400 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="delivery_method" value="express" onchange="refreshCheckoutTotals()" class="text-green-600">
+              <div>
+                <p class="font-bold text-slate-900 text-sm">Express Air Priority (1–2 Business Days)</p>
+                <p class="text-xs text-slate-500">Insured priority dispatch with SMS &amp; WhatsApp updates</p>
+              </div>
+            </div>
+            <span class="font-bold text-sky-600 text-sm">₹149</span>
+          </label>
+        </div>
+        <div class="flex justify-between pt-2">
+          <button type="button" onclick="goStep(2)" class="px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold">← Back</button>
+          <button type="button" onclick="goStep(4)" class="px-6 py-3 rounded-xl btn-primary-green text-sm font-bold">Continue to Payment →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Payment Method -->
+      <div id="checkout-step-4" class="checkout-step hidden space-y-5">
+        <h2 class="text-xl font-extrabold text-slate-900">Step 4: Payment Method</h2>
+        <p class="text-xs text-slate-500">We never store raw card numbers or CVVs. All transactions use server-side signature verification.</p>
+        <div class="space-y-3">
+          <label class="flex items-center justify-between p-4 rounded-2xl border border-green-500 bg-green-50/40 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="payment_method" value="razorpay" checked class="text-green-600">
+              <div>
+                <p class="font-bold text-slate-900 text-sm">Razorpay (UPI / RuPay / Visa / Mastercard / NetBanking)</p>
+                <p class="text-xs text-slate-500">{% if razorpay_configured %}Live Razorpay Checkout configured{% else %}Sandbox test simulation mode (set RAZORPAY_KEY_ID in .env for live){% endif %}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold">Recommended</span>
+          </label>
+          <label class="flex items-center justify-between p-4 rounded-2xl border border-slate-200 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="payment_method" value="stripe" class="text-green-600">
+              <div>
+                <p class="font-bold text-slate-900 text-sm">Stripe (International Credit &amp; Debit Cards)</p>
+                <p class="text-xs text-slate-500">{% if stripe_configured %}Live Stripe PaymentIntent configured{% else %}Sandbox test simulation mode (set STRIPE_SECRET_KEY in .env for live){% endif %}</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-slate-500">Global</span>
+          </label>
+          <label class="flex items-center justify-between p-4 rounded-2xl border border-slate-200 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="payment_method" value="cod" class="text-green-600">
+              <div>
+                <p class="font-bold text-slate-900 text-sm">Cash on Delivery (COD)</p>
+                <p class="text-xs text-slate-500">Pay via cash or UPI at your doorstep upon delivery</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-green-600">Available</span>
+          </label>
+        </div>
+        <div class="flex justify-between pt-2">
+          <button type="button" onclick="goStep(3)" class="px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold">← Back</button>
+          <button type="button" onclick="populateReview(); goStep(5);" class="px-6 py-3 rounded-xl btn-primary-green text-sm font-bold">Review Order →</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Order Review -->
+      <div id="checkout-step-5" class="checkout-step hidden space-y-5">
+        <h2 class="text-xl font-extrabold text-slate-900">Step 5: Review &amp; Place Order</h2>
+        <div id="review-summary-box" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm space-y-2"></div>
+        <textarea id="co-notes" rows="2" placeholder="Delivery instructions (optional)..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+        <div class="flex justify-between pt-2">
+          <button type="button" onclick="goStep(4)" class="btn-3d px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-bold">← Back</button>
+          <button id="place-order-btn" type="button" onclick="submitOrderAndPay()" class="btn-3d px-7 py-3.5 rounded-2xl btn-primary-green text-base font-extrabold">Place Order &amp; Pay Securely</button>
+        </div>
+      </div>
+
+      <!-- STEP 6: Order Confirmation -->
+      <div id="checkout-step-6" class="checkout-step hidden text-center py-8 space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-green-100 text-green-600 flex items-center justify-center">
+          <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Order Confirmed!</h2>
+        <p id="confirmation-msg" class="text-sm text-slate-600 max-w-md mx-auto"></p>
+        <div id="confirmation-actions" class="flex flex-wrap justify-center gap-3"></div>
+      </div>
+    </div>
+
+    <!-- Live Backend Summary Sidebar -->
+    <aside class="lg:col-span-4 space-y-4">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4 sticky top-24">
+        <h3 class="font-extrabold text-slate-900">Checkout Summary ({{ items.count }} item{{ items.count|pluralize }})</h3>
+        <div class="space-y-3 max-h-60 overflow-y-auto pr-1">
+          {% for item in items %}
+          <div class="flex items-center gap-3 text-xs">
+            <img src="{{ item.product.primary_image_url }}" class="w-12 h-12 rounded-lg object-contain bg-slate-50 border border-slate-100">
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-slate-800 truncate">{{ item.product.title }}</p>
+              <p class="text-slate-500">Qty: {{ item.quantity }}</p>
+            </div>
+            <span class="font-bold text-slate-900">₹{{ item.line_total }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="border-t border-slate-100 pt-3 space-y-1.5 text-sm">
+          <div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="co-subtotal">₹{{ totals.subtotal }}</span></div>
+          <div class="flex justify-between text-green-600"><span>Discounts</span><span id="co-discount">-₹{{ totals.coupon_discount|add:totals.tier_discount|add:totals.loyalty_discount }}</span></div>
+          <div class="flex justify-between text-slate-600"><span>Shipping</span><span id="co-shipping">₹{{ totals.shipping_amount }}</span></div>
+          <div class="flex justify-between text-slate-600"><span>Tax (18% GST)</span><span id="co-tax">₹{{ totals.tax_amount }}</span></div>
+          <div class="flex justify-between text-base font-extrabold text-slate-900 border-t border-slate-200 pt-2">
+            <span>Payable</span>
+            <span id="co-total" class="text-green-600">₹{{ totals.total_amount }}</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  {% else %}
+  <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-4">
+    <h2 class="text-xl font-bold text-slate-900">Your cart is empty</h2>
+    <a href="{% url 'product_list' %}" class="inline-block px-6 py-3 rounded-xl btn-primary-green text-sm font-bold">Continue Shopping</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% if razorpay_configured %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+{% endif %}
+<script>
+  const checkoutIdempotencyKey = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+
+  function goStep(stepNum) {
+    if (stepNum > 1) {
+      if (!document.getElementById('co-name').value.trim() || !document.getElementById('co-email').value.trim() || !document.getElementById('co-phone').value.trim()) {
+        VSK.showToast('Please fill your name, email, and phone first.', 'error');
+        return;
+      }
+    }
+    if (stepNum > 2) {
+      if (!document.getElementById('co-line1').value.trim() || !document.getElementById('co-city').value.trim() || !document.getElementById('co-state').value.trim() || !document.getElementById('co-postal').value.trim()) {
+        VSK.showToast('Please complete your shipping address.', 'error');
+        return;
+      }
+    }
+    document.querySelectorAll('.checkout-step').forEach((el) => el.classList.add('hidden'));
+    document.getElementById(`checkout-step-${stepNum}`).classList.remove('hidden');
+    document.querySelectorAll('[data-step-pill]').forEach((pill) => {
+      const n = parseInt(pill.dataset.stepPill, 10);
+      if (n <= stepNum) {
+        pill.className = 'px-3 py-1 rounded-full bg-green-600 text-white';
+      } else {
+        pill.className = 'px-3 py-1 rounded-full bg-slate-100 text-slate-500';
+      }
+    });
+  }
+
+  function fillSavedAddress(line1, line2, city, state, postal, country) {
+    document.getElementById('co-line1').value = line1;
+    document.getElementById('co-line2').value = line2;
+    document.getElementById('co-city').value = city;
+    document.getElementById('co-state').value = state;
+    document.getElementById('co-postal').value = postal;
+    document.getElementById('co-country').value = country;
+    VSK.showToast('Saved address selected!');
+  }
+
+  async function refreshCheckoutTotals() {
+    const dm = document.querySelector('input[name="delivery_method"]:checked')?.value || 'standard';
+    try {
+      const data = await VSK.apiFetch(`/api/cart/?delivery_method=${dm}`, { method: 'GET' });
+      document.getElementById('co-subtotal').textContent = `₹${data.subtotal}`;
+      document.getElementById('co-shipping').textContent = `₹${data.shipping_amount}`;
+      document.getElementById('co-tax').textContent = `₹${data.tax_amount}`;
+      document.getElementById('co-total').textContent = `₹${data.total_amount}`;
+    } catch (e) {}
+  }
+
+  function populateReview() {
+    const dm = document.querySelector('input[name="delivery_method"]:checked')?.value;
+    const pm = document.querySelector('input[name="payment_method"]:checked')?.value;
+    document.getElementById('review-summary-box').innerHTML = `
+      <p><strong>Customer:</strong> ${document.getElementById('co-name').value} (${document.getElementById('co-email').value}, ${document.getElementById('co-phone').value})</p>
+      <p><strong>Ship To:</strong> ${document.getElementById('co-line1').value}, ${document.getElementById('co-city').value}, ${document.getElementById('co-state').value} - ${document.getElementById('co-postal').value}</p>
+      <p><strong>Delivery:</strong> ${dm.toUpperCase()} | <strong>Payment:</strong> ${pm.toUpperCase()}</p>
+    `;
+  }
+
+  async function submitOrderAndPay() {
+    const btn = document.getElementById('place-order-btn');
+    btn.disabled = true;
+    btn.textContent = 'Processing securely...';
+
+    const dm = document.querySelector('input[name="delivery_method"]:checked').value;
+    const pm = document.querySelector('input[name="payment_method"]:checked').value;
+
+    try {
+      const orderResp = await VSK.apiFetch('/api/orders/create/', {
+        method: 'POST',
+        body: JSON.stringify({
+          idempotency_key: checkoutIdempotencyKey,
+          customer_name: document.getElementById('co-name').value,
+          customer_email: document.getElementById('co-email').value,
+          customer_phone: document.getElementById('co-phone').value,
+          shipping_address: {
+            line1: document.getElementById('co-line1').value,
+            line2: document.getElementById('co-line2').value,
+            city: document.getElementById('co-city').value,
+            state: document.getElementById('co-state').value,
+            postal_code: document.getElementById('co-postal').value,
+            country: document.getElementById('co-country').value,
+          },
+          delivery_method: dm,
+          payment_method: pm,
+          notes: document.getElementById('co-notes').value,
+        }),
+      });
+      const order = orderResp.order;
+      const payInit = await VSK.apiFetch('/api/payments/create/', {
+        method: 'POST',
+        body: JSON.stringify({ order_number: order.order_number, gateway: pm }),
+      });
+
+      if (pm === 'cod') {
+        showConfirmation(order, 'Order placed with Cash on Delivery!');
+        return;
+      }
+
+      if (pm === 'razorpay' && payInit.configured && window.Razorpay) {
+        const rzp = new Razorpay({
+          key: payInit.key_id,
+          amount: payInit.amount_paise,
+          currency: 'INR',
+          name: '{{ SITE_NAME }} Store',
+          description: `Order ${order.order_number}`,
+          order_id: payInit.gateway_order_id,
+          handler: async function (response) {
+            await VSK.apiFetch('/api/payments/verify/', {
+              method: 'POST',
+              body: JSON.stringify({
+                order_number: order.order_number,
+                gateway: 'razorpay',
+                gateway_order_id: response.razorpay_order_id,
+                gateway_payment_id: response.razorpay_payment_id,
+                gateway_signature: response.razorpay_signature,
+              }),
+            });
+            showConfirmation(order, 'Razorpay payment verified and confirmed!');
+          },
+        });
+        rzp.open();
+        btn.disabled = false;
+        btn.textContent = 'Place Order & Pay Securely';
+        return;
+      }
+
+      // Sandbox test verification when live gateway keys are not configured in .env
+      if (payInit.test_simulation) {
+        await VSK.apiFetch('/api/payments/verify/', {
+          method: 'POST',
+          body: JSON.stringify({
+            order_number: order.order_number,
+            gateway: pm,
+            gateway_order_id: payInit.gateway_order_id,
+            simulate_success: true,
+          }),
+        });
+        showConfirmation(order, `Order confirmed using sandbox ${pm.toUpperCase()} test verification (live gateway keys not set).`);
+        return;
+      }
+
+      showConfirmation(order, 'Order placed! Complete payment verification on your order page.');
+    } catch (e) {
+      VSK.showToast(e.message, 'error');
+      btn.disabled = false;
+      btn.textContent = 'Place Order & Pay Securely';
+    }
+  }
+
+  function showConfirmation(order, note) {
+    document.getElementById('confirmation-msg').textContent = `Order ${order.order_number} (₹${order.total_amount}) — ${note}`;
+    document.getElementById('confirmation-actions').innerHTML = `
+      <a href="/orders/${order.order_number}/" class="px-6 py-3 rounded-xl btn-primary-green text-sm font-bold">Track Order Timeline</a>
+      <a href="/orders/${order.order_number}/invoice/" class="px-6 py-3 rounded-xl btn-sky text-sm font-bold">Download PDF Invoice</a>
+    `;
+    document.getElementById('nav-cart-count').textContent = '0';
+    goStep(6);
+  }
+</script>
+{% endblock %}

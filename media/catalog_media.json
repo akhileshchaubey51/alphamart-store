@@ -1,0 +1,1797 @@
+{
+  "products": [
+    {
+      "source_id": 78,
+      "title": "Apple MacBook Pro 14 Inch Space Grey",
+      "category": "laptops",
+      "brand": "Apple",
+      "description": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display.",
+      "price_usd": 1999.99,
+      "discount_pct": 4.69,
+      "rating": 3.65,
+      "stock": 24,
+      "sku": "LAP-APP-APP-078",
+      "tags": [
+        "laptops",
+        "apple"
+      ],
+      "warranty": "3 year warranty",
+      "shipping": "Ships in 2 weeks",
+      "return_policy": "90 days return policy",
+      "weight": 9,
+      "dimensions": {
+        "width": 20.03,
+        "height": 9.54,
+        "depth": 14.82
+      },
+      "images": [
+        {
+          "local_path": "products/laptops-78_1.webp",
+          "source_url": "https://images.pexels.com/photos/11129922/pexels-photo-11129922.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/laptops-78_2.webp",
+          "source_url": "https://images.pexels.com/photos/3822336/pexels-photo-3822336.png?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 598
+        }
+      ]
+    },
+    {
+      "source_id": 79,
+      "title": "Asus Zenbook Pro Dual Screen Laptop",
+      "category": "laptops",
+      "brand": "Asus",
+      "description": "The Asus Zenbook Pro Dual Screen Laptop is a high-performance device with dual screens, providing productivity and versatility for creative professionals.",
+      "price_usd": 1799.99,
+      "discount_pct": 11.14,
+      "rating": 3.95,
+      "stock": 45,
+      "sku": "LAP-ASU-ASU-079",
+      "tags": [
+        "laptops"
+      ],
+      "warranty": "3 year warranty",
+      "shipping": "Ships in 1 month",
+      "return_policy": "7 days return policy",
+      "weight": 9,
+      "dimensions": {
+        "width": 16.6,
+        "height": 11.49,
+        "depth": 10.89
+      },
+      "images": [
+        {
+          "local_path": "products/laptops-79_1.webp",
+          "source_url": "https://images.pexels.com/photos/6893890/pexels-photo-6893890.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        },
+        {
+          "local_path": "products/laptops-79_2.webp",
+          "source_url": "https://images.pexels.com/photos/34140/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 80,
+      "title": "Huawei Matebook X Pro",
+      "category": "laptops",
+      "brand": "Huawei",
+      "description": "The Huawei Matebook X Pro is a slim and stylish laptop with a high-resolution touchscreen display, offering a premium experience for users on the go.",
+      "price_usd": 1399.99,
+      "discount_pct": 9.38,
+      "rating": 4.98,
+      "stock": 75,
+      "sku": "LAP-HUA-HUA-080",
+      "tags": [
+        "laptops"
+      ],
+      "warranty": "No warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "60 days return policy",
+      "weight": 9,
+      "dimensions": {
+        "width": 18.21,
+        "height": 22.83,
+        "depth": 17.26
+      },
+      "images": [
+        {
+          "local_path": "products/laptops-80_1.webp",
+          "source_url": "https://images.pexels.com/photos/7709093/pexels-photo-7709093.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        },
+        {
+          "local_path": "products/laptops-80_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/DWLWL9USBG.jpg",
+          "width": 900,
+          "height": 598
+        }
+      ]
+    },
+    {
+      "source_id": 81,
+      "title": "Lenovo Yoga 920",
+      "category": "laptops",
+      "brand": "Lenovo",
+      "description": "The Lenovo Yoga 920 is a 2-in-1 convertible laptop with a flexible hinge, allowing you to use it as a laptop or tablet, offering versatility and portability.",
+      "price_usd": 1099.99,
+      "discount_pct": 6.55,
+      "rating": 2.86,
+      "stock": 40,
+      "sku": "LAP-LEN-LEN-081",
+      "tags": [
+        "laptops"
+      ],
+      "warranty": "6 months warranty",
+      "shipping": "Ships in 2 weeks",
+      "return_policy": "No return policy",
+      "weight": 9,
+      "dimensions": {
+        "width": 20.84,
+        "height": 22.68,
+        "depth": 17.39
+      },
+      "images": [
+        {
+          "local_path": "products/laptops-81_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/UNB7V2H5L4.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/laptops-81_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/DUAHA1V312.jpg",
+          "width": 900,
+          "height": 607
+        }
+      ]
+    },
+    {
+      "source_id": 99,
+      "title": "Amazon Echo Plus",
+      "category": "mobile-accessories",
+      "brand": "Amazon",
+      "description": "The Amazon Echo Plus is a smart speaker with built-in Alexa voice control. It features premium sound quality and serves as a hub for controlling smart home devices.",
+      "price_usd": 99.99,
+      "discount_pct": 12.07,
+      "rating": 4.99,
+      "stock": 61,
+      "sku": "MOB-AMA-AMA-099",
+      "tags": [
+        "electronics",
+        "smart speakers"
+      ],
+      "warranty": "6 months warranty",
+      "shipping": "Ships in 1 week",
+      "return_policy": "7 days return policy",
+      "weight": 5,
+      "dimensions": {
+        "width": 12.68,
+        "height": 15.24,
+        "depth": 27.46
+      },
+      "images": [
+        {
+          "local_path": "products/mobile-accessories-99_1.webp",
+          "source_url": "https://images.pexels.com/photos/3394665/pexels-photo-3394665.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/mobile-accessories-99_2.webp",
+          "source_url": "https://images.pexels.com/photos/7772548/pexels-photo-7772548.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "source_id": 100,
+      "title": "Apple Airpods",
+      "category": "mobile-accessories",
+      "brand": "Apple",
+      "description": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening.",
+      "price_usd": 129.99,
+      "discount_pct": 15.54,
+      "rating": 4.15,
+      "stock": 67,
+      "sku": "MOB-APP-APP-100",
+      "tags": [
+        "electronics",
+        "wireless earphones"
+      ],
+      "warranty": "3 year warranty",
+      "shipping": "Ships in 3-5 business days",
+      "return_policy": "No return policy",
+      "weight": 4,
+      "dimensions": {
+        "width": 25.79,
+        "height": 18.38,
+        "depth": 11.53
+      },
+      "images": [
+        {
+          "local_path": "products/mobile-accessories-100_1.webp",
+          "source_url": "https://images.pexels.com/photos/210927/pexels-photo-210927.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/mobile-accessories-100_2.webp",
+          "source_url": "https://images.pexels.com/photos/33797659/pexels-photo-33797659/free-photo-of-black-wireless-earbuds-on-yellow-background.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 675
+        }
+      ]
+    },
+    {
+      "source_id": 101,
+      "title": "Apple AirPods Max Silver",
+      "category": "mobile-accessories",
+      "brand": "Apple",
+      "description": "The Apple AirPods Max in Silver are premium over-ear headphones with high-fidelity audio, adaptive EQ, and active noise cancellation. Experience immersive sound in style.",
+      "price_usd": 549.99,
+      "discount_pct": 13.67,
+      "rating": 3.47,
+      "stock": 59,
+      "sku": "MOB-APP-APP-101",
+      "tags": [
+        "electronics",
+        "over-ear headphones"
+      ],
+      "warranty": "No warranty",
+      "shipping": "Ships in 2 weeks",
+      "return_policy": "No return policy",
+      "weight": 2,
+      "dimensions": {
+        "width": 24.88,
+        "height": 14.9,
+        "depth": 27.54
+      },
+      "images": [
+        {
+          "local_path": "products/mobile-accessories-101_1.webp",
+          "source_url": "https://images.pexels.com/photos/10885667/pexels-photo-10885667.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        },
+        {
+          "local_path": "products/mobile-accessories-101_2.webp",
+          "source_url": "https://images.pexels.com/photos/3585797/pexels-photo-3585797.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "source_id": 102,
+      "title": "Apple Airpower Wireless Charger",
+      "category": "mobile-accessories",
+      "brand": "Apple",
+      "description": "The Apple AirPower Wireless Charger provides a convenient way to charge your compatible Apple devices wirelessly. Simply place your devices on the charging mat for effortless charging.",
+      "price_usd": 79.99,
+      "discount_pct": 4.48,
+      "rating": 3.68,
+      "stock": 12,
+      "sku": "MOB-APP-APP-102",
+      "tags": [
+        "electronics",
+        "wireless chargers"
+      ],
+      "warranty": "2 year warranty",
+      "shipping": "Ships in 1 week",
+      "return_policy": "90 days return policy",
+      "weight": 5,
+      "dimensions": {
+        "width": 25.25,
+        "height": 25.44,
+        "depth": 10.98
+      },
+      "images": [
+        {
+          "local_path": "products/mobile-accessories-102_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/NOLZXJLYKF.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/mobile-accessories-102_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/EA89EFBCDA.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 121,
+      "title": "iPhone 5s",
+      "category": "smartphones",
+      "brand": "Apple",
+      "description": "The iPhone 5s is a classic smartphone known for its compact design and advanced features during its release. While it's an older model, it still provides a reliable user experience.",
+      "price_usd": 199.99,
+      "discount_pct": 12.91,
+      "rating": 2.83,
+      "stock": 25,
+      "sku": "SMA-APP-IPH-121",
+      "tags": [
+        "smartphones",
+        "apple"
+      ],
+      "warranty": "Lifetime warranty",
+      "shipping": "Ships in 1 month",
+      "return_policy": "60 days return policy",
+      "weight": 2,
+      "dimensions": {
+        "width": 5.29,
+        "height": 18.38,
+        "depth": 17.72
+      },
+      "images": [
+        {
+          "local_path": "products/smartphones-121_1.webp",
+          "source_url": "https://images.pexels.com/photos/4065748/pexels-photo-4065748.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/smartphones-121_2.webp",
+          "source_url": "https://images.pexels.com/photos/5202048/pexels-photo-5202048.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 122,
+      "title": "iPhone 6",
+      "category": "smartphones",
+      "brand": "Apple",
+      "description": "The iPhone 6 is a stylish and capable smartphone with a larger display and improved performance. It introduced new features and design elements, making it a popular choice in its time.",
+      "price_usd": 299.99,
+      "discount_pct": 6.69,
+      "rating": 3.41,
+      "stock": 60,
+      "sku": "SMA-APP-IPH-122",
+      "tags": [
+        "smartphones",
+        "apple"
+      ],
+      "warranty": "1 month warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "7 days return policy",
+      "weight": 7,
+      "dimensions": {
+        "width": 11,
+        "height": 9.1,
+        "depth": 9.67
+      },
+      "images": [
+        {
+          "local_path": "products/smartphones-122_1.webp",
+          "source_url": "https://images.pexels.com/photos/207589/pexels-photo-207589.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 512
+        },
+        {
+          "local_path": "products/smartphones-122_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/IU6HNPC2NT.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 123,
+      "title": "iPhone 13 Pro",
+      "category": "smartphones",
+      "brand": "Apple",
+      "description": "The iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology.",
+      "price_usd": 1099.99,
+      "discount_pct": 9.37,
+      "rating": 4.12,
+      "stock": 56,
+      "sku": "SMA-APP-IPH-123",
+      "tags": [
+        "smartphones",
+        "apple"
+      ],
+      "warranty": "3 year warranty",
+      "shipping": "Ships in 2 weeks",
+      "return_policy": "7 days return policy",
+      "weight": 8,
+      "dimensions": {
+        "width": 12.63,
+        "height": 5.28,
+        "depth": 14.29
+      },
+      "images": [
+        {
+          "local_path": "products/smartphones-123_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/DLITZEAVJJ.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/smartphones-123_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/ODN23L0AC9.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 124,
+      "title": "iPhone X",
+      "category": "smartphones",
+      "brand": "Apple",
+      "description": "The iPhone X is a flagship smartphone featuring a bezel-less OLED display, facial recognition technology (Face ID), and impressive performance. It represents a milestone in iPhone design and innovation.",
+      "price_usd": 899.99,
+      "discount_pct": 19.59,
+      "rating": 2.51,
+      "stock": 37,
+      "sku": "SMA-APP-IPH-124",
+      "tags": [
+        "smartphones",
+        "apple"
+      ],
+      "warranty": "3 months warranty",
+      "shipping": "Ships in 3-5 business days",
+      "return_policy": "7 days return policy",
+      "weight": 1,
+      "dimensions": {
+        "width": 21.88,
+        "height": 24.19,
+        "depth": 14.19
+      },
+      "images": [
+        {
+          "local_path": "products/smartphones-124_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/O4V3KXZI1T.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/smartphones-124_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/MLEPUKHYUU.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 159,
+      "title": "iPad Mini 2021 Starlight",
+      "category": "tablets",
+      "brand": "Apple",
+      "description": "The iPad Mini 2021 in Starlight is a compact and powerful tablet from Apple. Featuring a stunning Retina display, powerful A-series chip, and a sleek design, it offers a premium tablet experience.",
+      "price_usd": 499.99,
+      "discount_pct": 3.64,
+      "rating": 3.18,
+      "stock": 47,
+      "sku": "TAB-APP-IPA-159",
+      "tags": [
+        "electronics",
+        "tablets"
+      ],
+      "warranty": "2 year warranty",
+      "shipping": "Ships in 1-2 business days",
+      "return_policy": "No return policy",
+      "weight": 5,
+      "dimensions": {
+        "width": 17.03,
+        "height": 5.34,
+        "depth": 29.62
+      },
+      "images": [
+        {
+          "local_path": "products/tablets-159_1.webp",
+          "source_url": "https://images.pexels.com/photos/3921845/pexels-photo-3921845.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/tablets-159_2.webp",
+          "source_url": "https://images.pexels.com/photos/3921872/pexels-photo-3921872.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1347
+        }
+      ]
+    },
+    {
+      "source_id": 160,
+      "title": "Samsung Galaxy Tab S8 Plus Grey",
+      "category": "tablets",
+      "brand": "Samsung",
+      "description": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment.",
+      "price_usd": 599.99,
+      "discount_pct": 13.31,
+      "rating": 4.68,
+      "stock": 62,
+      "sku": "TAB-SAM-SAM-160",
+      "tags": [
+        "electronics",
+        "tablets"
+      ],
+      "warranty": "3 months warranty",
+      "shipping": "Ships in 2 weeks",
+      "return_policy": "7 days return policy",
+      "weight": 1,
+      "dimensions": {
+        "width": 6.11,
+        "height": 25.85,
+        "depth": 26.85
+      },
+      "images": [
+        {
+          "local_path": "products/tablets-160_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/4SGERWWL1U.jpg",
+          "width": 900,
+          "height": 637
+        },
+        {
+          "local_path": "products/tablets-160_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/SKGNYY6PK9.jpg",
+          "width": 900,
+          "height": 598
+        }
+      ]
+    },
+    {
+      "source_id": 161,
+      "title": "Samsung Galaxy Tab White",
+      "category": "tablets",
+      "brand": "Samsung",
+      "description": "The Samsung Galaxy Tab in White is a sleek and versatile Android tablet. With a vibrant display, long-lasting battery, and a range of features, it offers a great user experience for various tasks.",
+      "price_usd": 349.99,
+      "discount_pct": 18.2,
+      "rating": 3.72,
+      "stock": 92,
+      "sku": "TAB-SAM-SAM-161",
+      "tags": [
+        "electronics",
+        "tablets"
+      ],
+      "warranty": "3 months warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "7 days return policy",
+      "weight": 5,
+      "dimensions": {
+        "width": 15.05,
+        "height": 5.37,
+        "depth": 11.82
+      },
+      "images": [
+        {
+          "local_path": "products/tablets-161_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/ULM3B2GH7R.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/tablets-161_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/YIX2REG1VX.jpg",
+          "width": 900,
+          "height": 599
+        }
+      ]
+    },
+    {
+      "source_id": 88,
+      "title": "Nike Air Jordan 1 Red And Black",
+      "category": "mens-shoes",
+      "brand": "Nike",
+      "description": "The Nike Air Jordan 1 in Red and Black is an iconic basketball sneaker known for its stylish design and high-performance features, making it a favorite among sneaker enthusiasts and athletes.",
+      "price_usd": 149.99,
+      "discount_pct": 4.12,
+      "rating": 4.77,
+      "stock": 12,
+      "sku": "MEN-NIK-NIK-088",
+      "tags": [
+        "footwear",
+        "athletic shoes"
+      ],
+      "warranty": "1 year warranty",
+      "shipping": "Ships in 1 week",
+      "return_policy": "No return policy",
+      "weight": 3,
+      "dimensions": {
+        "width": 17.44,
+        "height": 9.52,
+        "depth": 27
+      },
+      "images": [
+        {
+          "local_path": "products/mens-shoes-88_1.webp",
+          "source_url": "https://images.pexels.com/photos/1456733/pexels-photo-1456733.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/mens-shoes-88_2.webp",
+          "source_url": "https://images.pexels.com/photos/9507137/pexels-photo-9507137.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "source_id": 89,
+      "title": "Nike Baseball Cleats",
+      "category": "mens-shoes",
+      "brand": "Nike",
+      "description": "Nike Baseball Cleats are designed for maximum traction and performance on the baseball field. They provide stability and support for players during games and practices.",
+      "price_usd": 79.99,
+      "discount_pct": 18.04,
+      "rating": 3.88,
+      "stock": 12,
+      "sku": "MEN-NIK-NIK-089",
+      "tags": [
+        "footwear",
+        "sports cleats"
+      ],
+      "warranty": "6 months warranty",
+      "shipping": "Ships in 2 weeks",
+      "return_policy": "No return policy",
+      "weight": 9,
+      "dimensions": {
+        "width": 11.75,
+        "height": 26.65,
+        "depth": 19.6
+      },
+      "images": [
+        {
+          "local_path": "products/mens-shoes-89_1.webp",
+          "source_url": "https://images.pexels.com/photos/1027130/pexels-photo-1027130.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        },
+        {
+          "local_path": "products/mens-shoes-89_2.webp",
+          "source_url": "https://images.pexels.com/photos/5560288/pexels-photo-5560288.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 90,
+      "title": "Puma Future Rider Trainers",
+      "category": "mens-shoes",
+      "brand": "Puma",
+      "description": "The Puma Future Rider Trainers offer a blend of retro style and modern comfort. Perfect for casual wear, these trainers provide a fashionable and comfortable option for everyday use.",
+      "price_usd": 89.99,
+      "discount_pct": 4.2,
+      "rating": 4.9,
+      "stock": 90,
+      "sku": "MEN-PUM-PUM-090",
+      "tags": [
+        "footwear",
+        "casual shoes"
+      ],
+      "warranty": "5 year warranty",
+      "shipping": "Ships in 1-2 business days",
+      "return_policy": "90 days return policy",
+      "weight": 6,
+      "dimensions": {
+        "width": 17.45,
+        "height": 15.58,
+        "depth": 23.13
+      },
+      "images": [
+        {
+          "local_path": "products/mens-shoes-90_1.webp",
+          "source_url": "https://images.pexels.com/photos/7543637/pexels-photo-7543637.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        },
+        {
+          "local_path": "products/mens-shoes-90_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/53ZL5GR6DC.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 91,
+      "title": "Sports Sneakers Off White & Red",
+      "category": "mens-shoes",
+      "brand": "Off White",
+      "description": "The Sports Sneakers in Off White and Red combine style and functionality, making them a fashionable choice for sports enthusiasts. The red and off-white color combination adds a bold and energetic touch.",
+      "price_usd": 119.99,
+      "discount_pct": 4.97,
+      "rating": 4.77,
+      "stock": 17,
+      "sku": "MEN-OFF-SPO-091",
+      "tags": [
+        "footwear",
+        "athletic shoes"
+      ],
+      "warranty": "1 week warranty",
+      "shipping": "Ships in 3-5 business days",
+      "return_policy": "30 days return policy",
+      "weight": 7,
+      "dimensions": {
+        "width": 14.37,
+        "height": 23.44,
+        "depth": 12.84
+      },
+      "images": [
+        {
+          "local_path": "products/mens-shoes-91_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/1U68PK9DJ0.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/mens-shoes-91_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/BVJ82E1ILO.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 93,
+      "title": "Brown Leather Belt Watch",
+      "category": "mens-watches",
+      "brand": "Fashion Timepieces",
+      "description": "The Brown Leather Belt Watch is a stylish timepiece with a classic design. Featuring a genuine leather strap and a sleek dial, it adds a touch of sophistication to your look.",
+      "price_usd": 89.99,
+      "discount_pct": 5.99,
+      "rating": 4.19,
+      "stock": 32,
+      "sku": "MEN-FAS-BRO-093",
+      "tags": [
+        "watches",
+        "leather watches"
+      ],
+      "warranty": "1 year warranty",
+      "shipping": "Ships in 1 month",
+      "return_policy": "30 days return policy",
+      "weight": 10,
+      "dimensions": {
+        "width": 16.65,
+        "height": 6.15,
+        "depth": 20.18
+      },
+      "images": [
+        {
+          "local_path": "products/mens-watches-93_1.webp",
+          "source_url": "https://images.pexels.com/photos/3809175/pexels-photo-3809175.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/mens-watches-93_2.webp",
+          "source_url": "https://images.pexels.com/photos/5081914/pexels-photo-5081914.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "source_id": 94,
+      "title": "Longines Master Collection",
+      "category": "mens-watches",
+      "brand": "Longines",
+      "description": "The Longines Master Collection is an elegant and refined watch known for its precision and craftsmanship. With a timeless design, it's a symbol of luxury and sophistication.",
+      "price_usd": 1499.99,
+      "discount_pct": 17.24,
+      "rating": 3.87,
+      "stock": 100,
+      "sku": "MEN-LON-LON-094",
+      "tags": [
+        "watches",
+        "luxury watches"
+      ],
+      "warranty": "1 week warranty",
+      "shipping": "Ships in 1-2 business days",
+      "return_policy": "7 days return policy",
+      "weight": 4,
+      "dimensions": {
+        "width": 15.39,
+        "height": 10.06,
+        "depth": 20.32
+      },
+      "images": [
+        {
+          "local_path": "products/mens-watches-94_1.webp",
+          "source_url": "https://images.pexels.com/photos/380782/pexels-photo-380782.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        },
+        {
+          "local_path": "products/mens-watches-94_2.webp",
+          "source_url": "https://images.pexels.com/photos/31406895/pexels-photo-31406895.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 95,
+      "title": "Rolex Cellini Date Black Dial",
+      "category": "mens-watches",
+      "brand": "Rolex",
+      "description": "The Rolex Cellini Date with Black Dial is a classic and prestigious watch. With a black dial and date complication, it exudes sophistication and is a symbol of Rolex's heritage.",
+      "price_usd": 8999.99,
+      "discount_pct": 8.88,
+      "rating": 4.97,
+      "stock": 40,
+      "sku": "MEN-ROL-ROL-095",
+      "tags": [
+        "watches",
+        "luxury watches"
+      ],
+      "warranty": "3 months warranty",
+      "shipping": "Ships in 1 week",
+      "return_policy": "90 days return policy",
+      "weight": 2,
+      "dimensions": {
+        "width": 13.46,
+        "height": 26.1,
+        "depth": 17.9
+      },
+      "images": [
+        {
+          "local_path": "products/mens-watches-95_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/S6JWBGXSUM.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/mens-watches-95_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/X6BW9YMWXV.jpg",
+          "width": 900,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "source_id": 96,
+      "title": "Rolex Cellini Moonphase",
+      "category": "mens-watches",
+      "brand": "Rolex",
+      "description": "The Rolex Cellini Moonphase is a masterpiece of horology, featuring a moon phase complication and exquisite design. It reflects Rolex's commitment to precision and elegance.",
+      "price_usd": 12999.99,
+      "discount_pct": 17.52,
+      "rating": 2.58,
+      "stock": 36,
+      "sku": "MEN-ROL-ROL-096",
+      "tags": [
+        "watches",
+        "luxury watches"
+      ],
+      "warranty": "6 months warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "7 days return policy",
+      "weight": 2,
+      "dimensions": {
+        "width": 26.06,
+        "height": 25.19,
+        "depth": 13.17
+      },
+      "images": [
+        {
+          "local_path": "products/mens-watches-96_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/IVZDQN85VY.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/mens-watches-96_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/XW2IM1GSYM.jpg",
+          "width": 900,
+          "height": 578
+        }
+      ]
+    },
+    {
+      "source_id": 190,
+      "title": "IWC Ingenieur Automatic Steel",
+      "category": "womens-watches",
+      "brand": "IWC",
+      "description": "The IWC Ingenieur Automatic Steel watch is a durable and sophisticated timepiece. With a stainless steel case and automatic movement, it combines precision and style for watch enthusiasts.",
+      "price_usd": 4999.99,
+      "discount_pct": 9.45,
+      "rating": 2.93,
+      "stock": 90,
+      "sku": "WOM-IWC-ING-190",
+      "tags": [
+        "watches",
+        "luxury watches"
+      ],
+      "warranty": "1 year warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "No return policy",
+      "weight": 3,
+      "dimensions": {
+        "width": 24.77,
+        "height": 24.66,
+        "depth": 6.09
+      },
+      "images": [
+        {
+          "local_path": "products/womens-watches-190_1.webp",
+          "source_url": "https://images.pexels.com/photos/15847618/pexels-photo-15847618.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1249
+        },
+        {
+          "local_path": "products/womens-watches-190_2.webp",
+          "source_url": "https://images.pexels.com/photos/15107947/pexels-photo-15107947.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "source_id": 191,
+      "title": "Rolex Cellini Moonphase",
+      "category": "womens-watches",
+      "brand": "Rolex",
+      "description": "The Rolex Cellini Moonphase watch is a masterpiece of horology. Featuring a moon phase complication, it showcases the craftsmanship and elegance that Rolex is renowned for.",
+      "price_usd": 15999.99,
+      "discount_pct": 4.11,
+      "rating": 3.83,
+      "stock": 52,
+      "sku": "WOM-ROL-ROL-191",
+      "tags": [
+        "watches",
+        "luxury watches"
+      ],
+      "warranty": "1 month warranty",
+      "shipping": "Ships in 1 week",
+      "return_policy": "30 days return policy",
+      "weight": 10,
+      "dimensions": {
+        "width": 12.5,
+        "height": 20.63,
+        "depth": 25.04
+      },
+      "images": [
+        {
+          "local_path": "products/womens-watches-191_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/3B930640FA.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/womens-watches-191_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/TM8ZAYA2ZI.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 192,
+      "title": "Rolex Datejust Women",
+      "category": "womens-watches",
+      "brand": "Rolex",
+      "description": "The Rolex Datejust Women's watch is an iconic timepiece designed for women. With a timeless design and a date complication, it offers both elegance and functionality.",
+      "price_usd": 10999.99,
+      "discount_pct": 15.94,
+      "rating": 2.86,
+      "stock": 12,
+      "sku": "WOM-ROL-ROL-192",
+      "tags": [
+        "watches",
+        "luxury watches",
+        "women's watches"
+      ],
+      "warranty": "5 year warranty",
+      "shipping": "Ships in 2 weeks",
+      "return_policy": "No return policy",
+      "weight": 3,
+      "dimensions": {
+        "width": 23.23,
+        "height": 7.19,
+        "depth": 28.95
+      },
+      "images": [
+        {
+          "local_path": "products/womens-watches-192_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/L9R4MMVFVJ.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/womens-watches-192_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/4O94P417GK.jpg",
+          "width": 900,
+          "height": 506
+        }
+      ]
+    },
+    {
+      "source_id": 193,
+      "title": "Watch Gold for Women",
+      "category": "womens-watches",
+      "brand": "Fashion Gold",
+      "description": "The Gold Women's Watch is a stunning accessory that combines luxury and style. Featuring a gold-plated case and a chic design, it adds a touch of glamour to any outfit.",
+      "price_usd": 799.99,
+      "discount_pct": 18.34,
+      "rating": 4.24,
+      "stock": 12,
+      "sku": "WOM-FAS-WAT-193",
+      "tags": [
+        "watches",
+        "women's watches"
+      ],
+      "warranty": "2 year warranty",
+      "shipping": "Ships in 1-2 business days",
+      "return_policy": "60 days return policy",
+      "weight": 1,
+      "dimensions": {
+        "width": 18.85,
+        "height": 28.59,
+        "depth": 7.21
+      },
+      "images": [
+        {
+          "local_path": "products/womens-watches-193_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/EB47601A92.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/womens-watches-193_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/DK8YWMVJT0.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 172,
+      "title": "Blue Women's Handbag",
+      "category": "womens-bags",
+      "brand": "Fashionista",
+      "description": "The Blue Women's Handbag is a stylish and spacious accessory for everyday use. With a vibrant blue color and multiple compartments, it combines fashion and functionality.",
+      "price_usd": 49.99,
+      "discount_pct": 17.88,
+      "rating": 2.92,
+      "stock": 76,
+      "sku": "WOM-FAS-BLU-172",
+      "tags": [
+        "fashion accessories",
+        "handbags"
+      ],
+      "warranty": "1 year warranty",
+      "shipping": "Ships in 1 week",
+      "return_policy": "7 days return policy",
+      "weight": 7,
+      "dimensions": {
+        "width": 14.12,
+        "height": 11.89,
+        "depth": 25.69
+      },
+      "images": [
+        {
+          "local_path": "products/womens-bags-172_1.webp",
+          "source_url": "https://images.pexels.com/photos/7953286/pexels-photo-7953286.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1349
+        },
+        {
+          "local_path": "products/womens-bags-172_2.webp",
+          "source_url": "https://images.pexels.com/photos/9327162/pexels-photo-9327162.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 173,
+      "title": "Heshe Women's Leather Bag",
+      "category": "womens-bags",
+      "brand": "Heshe",
+      "description": "The Heshe Women's Leather Bag is a luxurious and high-quality leather bag for the sophisticated woman. With a timeless design and durable craftsmanship, it's a versatile accessory.",
+      "price_usd": 129.99,
+      "discount_pct": 3.87,
+      "rating": 4.92,
+      "stock": 99,
+      "sku": "WOM-HES-HES-173",
+      "tags": [
+        "fashion accessories",
+        "leather bags"
+      ],
+      "warranty": "5 year warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "90 days return policy",
+      "weight": 3,
+      "dimensions": {
+        "width": 28.66,
+        "height": 20.56,
+        "depth": 6.62
+      },
+      "images": [
+        {
+          "local_path": "products/womens-bags-173_1.webp",
+          "source_url": "https://images.pexels.com/photos/5352628/pexels-photo-5352628.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        },
+        {
+          "local_path": "products/womens-bags-173_2.webp",
+          "source_url": "https://images.pexels.com/photos/6633602/pexels-photo-6633602.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "source_id": 174,
+      "title": "Prada Women Bag",
+      "category": "womens-bags",
+      "brand": "Prada",
+      "description": "The Prada Women Bag is an iconic designer bag that exudes elegance and luxury. Crafted with precision and featuring the Prada logo, it's a statement piece for fashion enthusiasts.",
+      "price_usd": 599.99,
+      "discount_pct": 14.09,
+      "rating": 2.71,
+      "stock": 75,
+      "sku": "WOM-PRA-PRA-174",
+      "tags": [
+        "fashion accessories",
+        "designer bags"
+      ],
+      "warranty": "3 year warranty",
+      "shipping": "Ships in 1-2 business days",
+      "return_policy": "60 days return policy",
+      "weight": 4,
+      "dimensions": {
+        "width": 21.84,
+        "height": 22.19,
+        "depth": 13.41
+      },
+      "images": [
+        {
+          "local_path": "products/womens-bags-174_1.webp",
+          "source_url": "https://images.pexels.com/photos/36182255/pexels-photo-36182255.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "local_path": "products/womens-bags-174_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/Z9ESJO45V5.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 175,
+      "title": "White Faux Leather Backpack",
+      "category": "womens-bags",
+      "brand": "Urban Chic",
+      "description": "The White Faux Leather Backpack is a trendy and practical backpack for the modern woman. With a sleek white design and ample storage space, it's perfect for both casual and on-the-go styles.",
+      "price_usd": 39.99,
+      "discount_pct": 15.2,
+      "rating": 3.36,
+      "stock": 39,
+      "sku": "WOM-URB-WHI-175",
+      "tags": [
+        "fashion accessories",
+        "backpacks"
+      ],
+      "warranty": "2 year warranty",
+      "shipping": "Ships in 1 week",
+      "return_policy": "90 days return policy",
+      "weight": 7,
+      "dimensions": {
+        "width": 14.31,
+        "height": 23.29,
+        "depth": 28.91
+      },
+      "images": [
+        {
+          "local_path": "products/womens-bags-175_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/BKSLYECRJN.jpg",
+          "width": 900,
+          "height": 559
+        },
+        {
+          "local_path": "products/womens-bags-175_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/WMA6XJ29UW.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 154,
+      "title": "Black Sun Glasses",
+      "category": "sunglasses",
+      "brand": "Fashion Shades",
+      "description": "The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.",
+      "price_usd": 29.99,
+      "discount_pct": 4.94,
+      "rating": 4.41,
+      "stock": 60,
+      "sku": "SUN-FAS-BLA-154",
+      "tags": [
+        "eyewear",
+        "sunglasses"
+      ],
+      "warranty": "No warranty",
+      "shipping": "Ships in 1-2 business days",
+      "return_policy": "7 days return policy",
+      "weight": 1,
+      "dimensions": {
+        "width": 18.51,
+        "height": 15.69,
+        "depth": 10.11
+      },
+      "images": [
+        {
+          "local_path": "products/sunglasses-154_1.webp",
+          "source_url": "https://images.pexels.com/photos/11792272/pexels-photo-11792272.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1352
+        },
+        {
+          "local_path": "products/sunglasses-154_2.webp",
+          "source_url": "https://images.pexels.com/photos/17990935/pexels-photo-17990935.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "source_id": 155,
+      "title": "Classic Sun Glasses",
+      "category": "sunglasses",
+      "brand": "Fashion Shades",
+      "description": "The Classic Sun Glasses offer a timeless design with a neutral frame and UV-protected lenses. These sunglasses are versatile and suitable for various occasions.",
+      "price_usd": 24.99,
+      "discount_pct": 4.94,
+      "rating": 3.86,
+      "stock": 12,
+      "sku": "SUN-FAS-CLA-155",
+      "tags": [
+        "eyewear",
+        "sunglasses"
+      ],
+      "warranty": "6 months warranty",
+      "shipping": "Ships in 1 month",
+      "return_policy": "90 days return policy",
+      "weight": 8,
+      "dimensions": {
+        "width": 19.87,
+        "height": 16.73,
+        "depth": 11.07
+      },
+      "images": [
+        {
+          "local_path": "products/sunglasses-155_1.webp",
+          "source_url": "https://images.pexels.com/photos/6650000/pexels-photo-6650000.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        },
+        {
+          "local_path": "products/sunglasses-155_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/EVAARS1W4M.jpg",
+          "width": 900,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "source_id": 156,
+      "title": "Green and Black Glasses",
+      "category": "sunglasses",
+      "brand": "Fashion Shades",
+      "description": "The Green and Black Glasses feature a bold combination of green and black colors, adding a touch of vibrancy to your eyewear collection. They are both stylish and eye-catching.",
+      "price_usd": 34.99,
+      "discount_pct": 1.01,
+      "rating": 4.55,
+      "stock": 24,
+      "sku": "SUN-FAS-GRE-156",
+      "tags": [
+        "eyewear",
+        "sunglasses"
+      ],
+      "warranty": "1 year warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "30 days return policy",
+      "weight": 7,
+      "dimensions": {
+        "width": 26.13,
+        "height": 9.8,
+        "depth": 25.94
+      },
+      "images": [
+        {
+          "local_path": "products/sunglasses-156_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/1V4XONID9H.jpg",
+          "width": 900,
+          "height": 598
+        },
+        {
+          "local_path": "products/sunglasses-156_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/UBLCZML3J9.jpg",
+          "width": 900,
+          "height": 637
+        }
+      ]
+    },
+    {
+      "source_id": 157,
+      "title": "Party Glasses",
+      "category": "sunglasses",
+      "brand": "Fashion Fun",
+      "description": "The Party Glasses are designed to add flair to your party outfit. With unique shapes or colorful frames, they're perfect for adding a playful touch to your look during celebrations.",
+      "price_usd": 19.99,
+      "discount_pct": 11.22,
+      "rating": 2.79,
+      "stock": 86,
+      "sku": "SUN-FAS-PAR-157",
+      "tags": [
+        "eyewear",
+        "party glasses"
+      ],
+      "warranty": "3 months warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "7 days return policy",
+      "weight": 9,
+      "dimensions": {
+        "width": 19.59,
+        "height": 22.06,
+        "depth": 27.53
+      },
+      "images": [
+        {
+          "local_path": "products/sunglasses-157_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/L7K9CWSORY.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/sunglasses-157_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/D7FBB0ACB5.jpg",
+          "width": 900,
+          "height": 594
+        }
+      ]
+    },
+    {
+      "source_id": 118,
+      "title": "Attitude Super Leaves Hand Soap",
+      "category": "skin-care",
+      "brand": "Attitude",
+      "description": "Attitude Super Leaves Hand Soap is a natural and nourishing hand soap enriched with the goodness of super leaves. It cleanses and moisturizes your hands, leaving them feeling fresh and soft.",
+      "price_usd": 8.99,
+      "discount_pct": 18.49,
+      "rating": 3.19,
+      "stock": 94,
+      "sku": "SKI-ATT-ATT-118",
+      "tags": [
+        "personal care",
+        "hand soap"
+      ],
+      "warranty": "6 months warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "60 days return policy",
+      "weight": 1,
+      "dimensions": {
+        "width": 14.05,
+        "height": 8.3,
+        "depth": 16.62
+      },
+      "images": [
+        {
+          "local_path": "products/skin-care-118_1.webp",
+          "source_url": "https://images.pexels.com/photos/10897819/pexels-photo-10897819.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        },
+        {
+          "local_path": "products/skin-care-118_2.webp",
+          "source_url": "https://images.pexels.com/photos/16008945/pexels-photo-16008945.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "source_id": 119,
+      "title": "Olay Ultra Moisture Shea Butter Body Wash",
+      "category": "skin-care",
+      "brand": "Olay",
+      "description": "Olay Ultra Moisture Shea Butter Body Wash is a luxurious body wash that hydrates and nourishes your skin with the moisturizing power of shea butter. Enjoy a rich lather and silky-smooth skin.",
+      "price_usd": 12.99,
+      "discount_pct": 16.39,
+      "rating": 4.51,
+      "stock": 34,
+      "sku": "SKI-OLA-OLA-119",
+      "tags": [
+        "personal care",
+        "body wash"
+      ],
+      "warranty": "1 year warranty",
+      "shipping": "Ships in 1-2 business days",
+      "return_policy": "30 days return policy",
+      "weight": 4,
+      "dimensions": {
+        "width": 25.23,
+        "height": 28.33,
+        "depth": 11.89
+      },
+      "images": [
+        {
+          "local_path": "products/skin-care-119_1.webp",
+          "source_url": "https://images.pexels.com/photos/35899861/pexels-photo-35899861.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 596
+        },
+        {
+          "local_path": "products/skin-care-119_2.webp",
+          "source_url": "https://images.pexels.com/photos/16233812/pexels-photo-16233812.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "source_id": 120,
+      "title": "Vaseline Men Body and Face Lotion",
+      "category": "skin-care",
+      "brand": "Vaseline",
+      "description": "Vaseline Men Body and Face Lotion is a specially formulated lotion designed to provide long-lasting moisture to men's skin. It absorbs quickly and helps keep the skin hydrated and healthy.",
+      "price_usd": 9.99,
+      "discount_pct": 13.39,
+      "rating": 3.16,
+      "stock": 95,
+      "sku": "SKI-VAS-VAS-120",
+      "tags": [
+        "personal care",
+        "body lotion"
+      ],
+      "warranty": "Lifetime warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "90 days return policy",
+      "weight": 4,
+      "dimensions": {
+        "width": 21.83,
+        "height": 17.38,
+        "depth": 24.76
+      },
+      "images": [
+        {
+          "local_path": "products/skin-care-120_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/LRSAT4NCLS.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/skin-care-120_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/CC9TYE8VJY.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 6,
+      "title": "Calvin Klein CK One",
+      "category": "fragrances",
+      "brand": "Calvin Klein",
+      "description": "CK One by Calvin Klein is a classic unisex fragrance, known for its fresh and clean scent. It's a versatile fragrance suitable for everyday wear.",
+      "price_usd": 49.99,
+      "discount_pct": 1.89,
+      "rating": 4.37,
+      "stock": 29,
+      "sku": "FRA-CAL-CAL-006",
+      "tags": [
+        "fragrances",
+        "perfumes"
+      ],
+      "warranty": "1 week warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "90 days return policy",
+      "weight": 7,
+      "dimensions": {
+        "width": 29.36,
+        "height": 27.76,
+        "depth": 20.72
+      },
+      "images": [
+        {
+          "local_path": "products/fragrances-6_1.webp",
+          "source_url": "https://images.pexels.com/photos/17747929/pexels-photo-17747929.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1125
+        },
+        {
+          "local_path": "products/fragrances-6_2.webp",
+          "source_url": "https://images.pexels.com/photos/38949831/pexels-photo-38949831.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1347
+        }
+      ]
+    },
+    {
+      "source_id": 7,
+      "title": "Chanel Coco Noir Eau De",
+      "category": "fragrances",
+      "brand": "Chanel",
+      "description": "Coco Noir by Chanel is an elegant and mysterious fragrance, featuring notes of grapefruit, rose, and sandalwood. Perfect for evening occasions.",
+      "price_usd": 129.99,
+      "discount_pct": 16.51,
+      "rating": 4.26,
+      "stock": 58,
+      "sku": "FRA-CHA-CHA-007",
+      "tags": [
+        "fragrances",
+        "perfumes"
+      ],
+      "warranty": "3 year warranty",
+      "shipping": "Ships overnight",
+      "return_policy": "No return policy",
+      "weight": 7,
+      "dimensions": {
+        "width": 24.5,
+        "height": 25.7,
+        "depth": 25.98
+      },
+      "images": [
+        {
+          "local_path": "products/fragrances-7_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/KFMR70XLYS.jpg",
+          "width": 900,
+          "height": 675
+        },
+        {
+          "local_path": "products/fragrances-7_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/0BZ1W3NNQK.jpg",
+          "width": 900,
+          "height": 598
+        }
+      ]
+    },
+    {
+      "source_id": 8,
+      "title": "Dior J'adore",
+      "category": "fragrances",
+      "brand": "Dior",
+      "description": "J'adore by Dior is a luxurious and floral fragrance, known for its blend of ylang-ylang, rose, and jasmine. It embodies femininity and sophistication.",
+      "price_usd": 89.99,
+      "discount_pct": 14.72,
+      "rating": 3.8,
+      "stock": 98,
+      "sku": "FRA-DIO-DIO-008",
+      "tags": [
+        "fragrances",
+        "perfumes"
+      ],
+      "warranty": "1 week warranty",
+      "shipping": "Ships in 2 weeks",
+      "return_policy": "7 days return policy",
+      "weight": 4,
+      "dimensions": {
+        "width": 27.67,
+        "height": 28.28,
+        "depth": 11.83
+      },
+      "images": [
+        {
+          "local_path": "products/fragrances-8_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/CV6AI5T3K5.jpg",
+          "width": 900,
+          "height": 601
+        },
+        {
+          "local_path": "products/fragrances-8_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/N4U1VUOPNX.jpg",
+          "width": 900,
+          "height": 1126
+        }
+      ]
+    },
+    {
+      "source_id": 9,
+      "title": "Dolce Shine Eau de",
+      "category": "fragrances",
+      "brand": "Dolce & Gabbana",
+      "description": "Dolce Shine by Dolce & Gabbana is a vibrant and fruity fragrance, featuring notes of mango, jasmine, and blonde woods. It's a joyful and youthful scent.",
+      "price_usd": 69.99,
+      "discount_pct": 0.62,
+      "rating": 3.96,
+      "stock": 12,
+      "sku": "FRA-DOL-DOL-009",
+      "tags": [
+        "fragrances",
+        "perfumes"
+      ],
+      "warranty": "3 year warranty",
+      "shipping": "Ships in 1 month",
+      "return_policy": "7 days return policy",
+      "weight": 6,
+      "dimensions": {
+        "width": 27.28,
+        "height": 29.88,
+        "depth": 18.3
+      },
+      "images": [
+        {
+          "local_path": "products/fragrances-9_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/Y4IBN1USSQ.jpg",
+          "width": 900,
+          "height": 600
+        },
+        {
+          "local_path": "products/fragrances-9_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/QGRV9ZQ8U6.jpg",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "source_id": 43,
+      "title": "Decoration Swing",
+      "category": "home-decoration",
+      "brand": "VerdantSky Studio",
+      "description": "The Decoration Swing is a charming addition to your home decor. Crafted with intricate details, it adds a touch of elegance and whimsy to any room.",
+      "price_usd": 59.99,
+      "discount_pct": 10.41,
+      "rating": 3.16,
+      "stock": 47,
+      "sku": "HOM-BRD-DEC-043",
+      "tags": [
+        "home decor",
+        "swing"
+      ],
+      "warranty": "1 week warranty",
+      "shipping": "Ships in 1 month",
+      "return_policy": "90 days return policy",
+      "weight": 4,
+      "dimensions": {
+        "width": 23.84,
+        "height": 15.19,
+        "depth": 26.05
+      },
+      "images": [
+        {
+          "local_path": "products/home-decoration-43_1.webp",
+          "source_url": "https://images.pexels.com/photos/22711217/pexels-photo-22711217/free-photo-of-armchair-and-monitor-on-table.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        },
+        {
+          "local_path": "products/home-decoration-43_2.webp",
+          "source_url": "https://images.pexels.com/photos/18294729/pexels-photo-18294729/free-photo-of-plant-and-lamp.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "source_id": 44,
+      "title": "Family Tree Photo Frame",
+      "category": "home-decoration",
+      "brand": "VerdantSky Studio",
+      "description": "The Family Tree Photo Frame is a sentimental and stylish way to display your cherished family memories. With multiple photo slots, it tells the story of your loved ones.",
+      "price_usd": 29.99,
+      "discount_pct": 14.87,
+      "rating": 4.53,
+      "stock": 77,
+      "sku": "HOM-BRD-FAM-044",
+      "tags": [
+        "home decor",
+        "photo frame"
+      ],
+      "warranty": "1 month warranty",
+      "shipping": "Ships in 2 weeks",
+      "return_policy": "No return policy",
+      "weight": 1,
+      "dimensions": {
+        "width": 17.27,
+        "height": 14.81,
+        "depth": 29.11
+      },
+      "images": [
+        {
+          "local_path": "products/home-decoration-44_1.webp",
+          "source_url": "https://images.pexels.com/photos/3936163/pexels-photo-3936163.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1601
+        },
+        {
+          "local_path": "products/home-decoration-44_2.webp",
+          "source_url": "https://images.pexels.com/photos/35669377/pexels-photo-35669377/free-photo-of-playful-ceramic-planters-with-face-designs.jpeg?auto=compress&cs=tinysrgb&w=960",
+          "width": 900,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "source_id": 45,
+      "title": "House Showpiece Plant",
+      "category": "home-decoration",
+      "brand": "VerdantSky Studio",
+      "description": "The House Showpiece Plant is an artificial plant that brings a touch of nature to your home without the need for maintenance. It adds greenery and style to any space.",
+      "price_usd": 39.99,
+      "discount_pct": 7.46,
+      "rating": 4.67,
+      "stock": 28,
+      "sku": "HOM-BRD-HOU-045",
+      "tags": [
+        "home decor",
+        "artificial plants"
+      ],
+      "warranty": "1 year warranty",
+      "shipping": "Ships in 1 week",
+      "return_policy": "No return policy",
+      "weight": 8,
+      "dimensions": {
+        "width": 8.55,
+        "height": 14.62,
+        "depth": 17.25
+      },
+      "images": [
+        {
+          "local_path": "products/home-decoration-45_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/184CEE6460.jpg",
+          "width": 900,
+          "height": 599
+        },
+        {
+          "local_path": "products/home-decoration-45_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/XZWQWSIHM5.jpg",
+          "width": 900,
+          "height": 379
+        }
+      ]
+    },
+    {
+      "source_id": 46,
+      "title": "Plant Pot",
+      "category": "home-decoration",
+      "brand": "VerdantSky Studio",
+      "description": "The Plant Pot is a stylish container for your favorite plants. With a sleek design, it complements your indoor or outdoor garden, adding a modern touch to your plant display.",
+      "price_usd": 14.99,
+      "discount_pct": 6.84,
+      "rating": 3.01,
+      "stock": 59,
+      "sku": "HOM-BRD-PLA-046",
+      "tags": [
+        "home decor",
+        "plant accessories"
+      ],
+      "warranty": "Lifetime warranty",
+      "shipping": "Ships in 3-5 business days",
+      "return_policy": "30 days return policy",
+      "weight": 9,
+      "dimensions": {
+        "width": 9.83,
+        "height": 20.28,
+        "depth": 13.49
+      },
+      "images": [
+        {
+          "local_path": "products/home-decoration-46_1.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/6QHJ61570D.jpg",
+          "width": 900,
+          "height": 602
+        },
+        {
+          "local_path": "products/home-decoration-46_2.webp",
+          "source_url": "https://cdn.stocksnap.io/img-thumbs/960w/59EKVT8ZF3.jpg",
+          "width": 900,
+          "height": 675
+        }
+      ]
+    }
+  ],
+  "banners": {}
+}

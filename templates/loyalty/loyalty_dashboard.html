@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Rewards Club &amp; Loyalty — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+  <div class="bg-luxury-cream rounded-3xl border border-amber-300 p-8 grid md:grid-cols-3 gap-6 items-center shadow-sm">
+    <div>
+      <span class="px-4 py-1 rounded-full bg-[#1F2937] text-amber-400 text-sm font-extrabold shadow-xs">{{ loyalty.tier }} Tier</span>
+      <h1 class="text-4xl font-extrabold text-[#1F2937] mt-3">{{ loyalty.points_balance }} <span class="text-xl font-bold text-[#D97706]">pts</span></h1>
+      <p class="text-sm text-[#1F2937]/80 mt-1">Lifetime earned: {{ loyalty.lifetime_points }} pts • Tier Discount: {{ loyalty.tier_discount_percent }}%</p>
+    </div>
+    <div class="bg-white/95 rounded-2xl p-5 border border-amber-200 space-y-2 shadow-xs">
+      <p class="text-sm font-bold text-[#1F2937] uppercase">Your Referral Code</p>
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-2xl font-extrabold text-[#D97706] tracking-wider">{{ profile.referral_code }}</p>
+        <button type="button" onclick="navigator.clipboard.writeText('{{ profile.referral_code }}'); VSK.showToast('Referral code copied!');" class="btn-3d px-3.5 py-1.5 rounded-xl btn-luxury-gold text-sm font-bold">Copy</button>
+      </div>
+      <p class="text-sm text-slate-600">Invite friends to earn {{ rule.referral_referrer_points }} pts per signup!</p>
+    </div>
+    <div class="bg-[#F5EFE6] rounded-2xl p-5 border border-amber-300 space-y-2 shadow-xs">
+      <p class="text-sm font-bold text-[#1F2937] uppercase">Program Rules</p>
+      <p class="text-base text-[#1F2937]">Earn <strong>{{ rule.points_per_100_inr }} pts</strong> per ₹100 spent. Redeem from {{ rule.min_redeem_points }} pts (₹{{ rule.point_value_inr }}/pt) in your <a href="{% url 'cart' %}" class="text-[#14532D] font-bold underline">Shopping Cart</a>.</p>
+    </div>
+  </div>
+
+  <div class="dashboard-card p-6 sm:p-8 space-y-4">
+    <h2 class="text-2xl font-extrabold text-slate-900">Reward Ledger</h2>
+    <div class="divide-y divide-slate-100 text-base">
+      {% for tx in transactions %}
+      <div class="py-3.5 flex items-center justify-between gap-4">
+        <div>
+          <p class="font-bold text-slate-900">{{ tx.description }}</p>
+          <p class="text-sm text-slate-500">{{ tx.get_tx_type_display }} • {{ tx.created_at|date:"d M Y, h:i A" }}</p>
+        </div>
+        <span class="text-lg font-extrabold {% if tx.points > 0 %}text-green-600{% else %}text-amber-600{% endif %}">
+          {% if tx.points > 0 %}+{% endif %}{{ tx.points }} pts
+        </span>
+      </div>
+      {% empty %}
+      <p class="text-base text-slate-500">No transactions yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

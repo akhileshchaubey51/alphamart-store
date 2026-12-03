@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My Orders — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+  <div class="flex items-center justify-between">
+    <h1 class="text-3xl font-extrabold text-slate-900">Your Orders</h1>
+    <a href="{% url 'product_list' %}" class="text-sm font-semibold text-sky-600 hover:underline">Continue Shopping →</a>
+  </div>
+
+  {% if orders %}
+  <div class="space-y-4">
+    {% for order in orders %}
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="font-extrabold text-slate-900">{{ order.order_number }}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700">{{ order.status }}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-700">{{ order.payment_status }}</span>
+        </div>
+        <p class="text-xs text-slate-500">Placed on {{ order.created_at|date:"d M Y, h:i A" }} • {{ order.items.count }} item(s)</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-lg font-extrabold text-slate-900">₹{{ order.total_amount }}</span>
+        <a href="{% url 'order_detail' order.order_number %}" class="btn-3d px-4 py-2.5 rounded-xl btn-primary-green text-sm font-bold">Track &amp; Details</a>
+        <a href="{% url 'order_invoice' order.order_number %}" class="btn-3d px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-sm font-bold">Invoice</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="dashboard-card bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-4">
+    <h2 class="text-xl font-bold text-slate-900">No orders placed yet</h2>
+    <a href="{% url 'product_list' %}" class="btn-3d inline-block px-7 py-3.5 rounded-2xl btn-primary-green text-base font-bold">Start Shopping</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

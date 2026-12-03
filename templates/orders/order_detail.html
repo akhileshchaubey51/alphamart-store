@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.order_number }} — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <span class="text-xs font-bold uppercase text-green-600">Live Order Tracking</span>
+      <h1 class="text-3xl font-extrabold text-slate-900">Order {{ order.order_number }}</h1>
+      <p class="text-sm text-slate-500">Placed {{ order.created_at|date:"d M Y, h:i A" }} • Payment: <strong>{{ order.payment_status }}</strong></p>
+    </div>
+    <div class="flex flex-wrap gap-2.5">
+      <a href="{% url 'order_invoice' order.order_number %}" class="px-4 py-2.5 rounded-xl btn-sky text-xs font-bold flex items-center gap-1.5">
+        <i data-lucide="download" class="w-4 h-4"></i> Download Invoice PDF
+      </a>
+      <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hello%20Support%2C%20I%20have%20an%20enquiry%20regarding%20order%20{{ order.order_number }}." target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-[#25D366] text-white text-xs font-bold flex items-center gap-1.5">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> Order Support
+      </a>
+    </div>
+  </div>
+
+  <!-- Visual Order Tracking Timeline -->
+  <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+      <h2 class="text-lg font-extrabold text-slate-900">Shipment Timeline</h2>
+      {% if order.shipment %}
+      <span class="text-xs font-semibold text-sky-700 bg-sky-50 px-3 py-1 rounded-full">Tracking: {{ order.shipment.tracking_number }} • ETA: {{ order.shipment.estimated_delivery }}</span>
+      {% endif %}
+    </div>
+
+    {% if current_idx >= 0 %}
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+      {% for step in timeline_steps %}
+      <div class="p-3 rounded-2xl border text-center {% if forloop.counter0 <= current_idx %}bg-softGreen border-green-400 text-green-900{% else %}bg-slate-50 border-slate-200 text-slate-400{% endif %}">
+        <div class="w-7 h-7 mx-auto mb-1.5 rounded-full flex items-center justify-center text-xs font-bold {% if forloop.counter0 <= current_idx %}bg-green-600 text-white{% else %}bg-slate-200 text-slate-500{% endif %}">
+          {% if forloop.counter0 <= current_idx %}✓{% else %}{{ forloop.counter }}{% endif %}
+        </div>
+        <p class="text-xs font-bold">{{ step }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">
+      Current Order Status: {{ order.status }}
+    </div>
+    {% endif %}
+
+    {% if order.status_history %}
+    <div class="mt-6 border-t border-slate-100 pt-4 space-y-2">
+      <p class="text-xs font-bold text-slate-500 uppercase">Activity Log</p>
+      {% for ev in order.status_history reversed %}
+      <div class="flex items-center justify-between text-xs text-slate-600">
+        <span><strong>{{ ev.status }}</strong> — {{ ev.note }}</span>
+        <span class="text-slate-400">{{ ev.timestamp|slice:":16" }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="grid lg:grid-cols-12 gap-8">
+    <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
+      <h2 class="text-lg font-extrabold text-slate-900">Items Ordered</h2>
+      <div class="divide-y divide-slate-100">
+        {% for item in order.items.all %}
+        <div class="py-3.5 flex items-center gap-4">
+          <img src="{{ item.image_url|default:'/static/images/product-placeholder.svg' }}" class="w-16 h-16 rounded-xl object-contain bg-slate-50 border border-slate-100">
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-slate-900 text-sm">{{ item.product_title }}</p>
+            <p class="text-xs text-slate-500">SKU: {{ item.sku }}{% if item.variant_name %} • {{ item.variant_name }}{% endif %} • Qty: {{ item.quantity }}</p>
+          </div>
+          <span class="font-bold text-slate-900 text-sm">₹{{ item.line_total }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="lg:col-span-4 space-y-4">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-2 text-sm">
+        <h3 class="font-extrabold text-slate-900 mb-2">Payment Breakdown</h3>
+        <div class="flex justify-between text-slate-600"><span>Subtotal</span><span>₹{{ order.subtotal }}</span></div>
+        <div class="flex justify-between text-green-600"><span>Discounts</span><span>-₹{{ order.discount_amount|add:order.loyalty_discount }}</span></div>
+        <div class="flex justify-between text-slate-600"><span>Shipping</span><span>₹{{ order.shipping_amount }}</span></div>
+        <div class="flex justify-between text-slate-600"><span>Tax (GST)</span><span>₹{{ order.tax_amount }}</span></div>
+        <div class="flex justify-between font-extrabold text-base text-slate-900 border-t border-slate-100 pt-2">
+          <span>Total</span><span class="text-green-600">₹{{ order.total_amount }}</span>
+        </div>
+      </div>
+
+      {% if user.is_authenticated and order.can_cancel %}
+      <button type="button" onclick="cancelOrder()" class="w-full py-3 rounded-2xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-sm">Cancel Eligible Order</button>
+      {% endif %}
+      {% if user.is_authenticated and order.can_return %}
+      <button type="button" onclick="requestReturn()" class="w-full py-3 rounded-2xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-sm">Request Return / Refund</button>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  async function cancelOrder() {
+    if (!confirm('Are you sure you want to cancel this order?')) return;
+    try {
+      await VSK.apiFetch('/api/orders/{{ order.order_number }}/cancel/', { method: 'POST', body: JSON.stringify({ reason: 'Customer requested cancellation' }) });
+      VSK.showToast('Order cancelled and stock restored.');
+      setTimeout(() => window.location.reload(), 500);
+    } catch (e) { VSK.showToast(e.message, 'error'); }
+  }
+  async function requestReturn() {
+    const reason = prompt('Please enter the reason for return:');
+    if (!reason) return;
+    try {
+      await VSK.apiFetch('/api/orders/{{ order.order_number }}/return/', { method: 'POST', body: JSON.stringify({ reason }) });
+      VSK.showToast('Return request submitted!');
+      setTimeout(() => window.location.reload(), 500);
+    } catch (e) { VSK.showToast(e.message, 'error'); }
+  }
+</script>
+{% endblock %}

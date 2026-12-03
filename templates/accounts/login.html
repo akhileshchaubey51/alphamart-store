@@ -1,0 +1,100 @@
+{% extends "accounts/auth_base.html" %}
+{% block title %}Sign In — {{ SITE_NAME }}{% endblock %}
+
+{% block welcome_title %}Hello, Welcome{% endblock %}
+{% block welcome_desc %}Don't have an account yet? Create your {{ SITE_NAME }} account to start shopping.{% endblock %}
+{% block welcome_action %}
+<a id="welcome-register-btn" href="{% url 'account_register' %}" class="btn-welcome-outline">Register</a>
+{% endblock %}
+
+{% block form_tabs %}
+<div class="auth-mode-tabs">
+  <a href="{% url 'account_login' %}" class="auth-mode-tab active">Login</a>
+  <a id="tab-register-link" href="{% url 'account_register' %}" class="auth-mode-tab">Register</a>
+</div>
+{% endblock %}
+
+{% block form_title %}Login{% endblock %}
+
+{% block content %}
+<form id="login-form">
+  <div class="mb-3">
+    <label class="field-label">Email Address *</label>
+    <div class="input-group">
+      <span class="input-group-text input-icon-pill"><i class="bi bi-envelope-fill"></i></span>
+      <input id="login-identifier" type="email" required placeholder="you@example.com" class="form-control auth-pill-input with-icon yeti-track-input">
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="field-label">Password *</label>
+    <div class="input-group">
+      <span class="input-group-text input-icon-pill"><i class="bi bi-lock-fill"></i></span>
+      <input id="login-password" type="password" minlength="8" required placeholder="Enter password" class="form-control auth-pill-input with-icon border-end-0 yeti-pw-input">
+      <button type="button" class="btn btn-outline-secondary btn-peek-pill" onclick="togglePasswordPeek('login-password', 'loginPeekIcon')">
+        <i class="bi bi-eye" id="loginPeekIcon"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-4 px-2">
+    <div class="form-check">
+      <input type="checkbox" class="form-check-input" id="rememberMe" checked>
+      <label class="form-check-label small text-muted" for="rememberMe">Remember me</label>
+    </div>
+    <a href="{% url 'password_reset' %}" class="small fw-semibold text-decoration-none" style="color: #0284C7;">Forgot Password?</a>
+  </div>
+
+  <button type="submit" id="loginSubmitBtn" class="btn-brand-gradient mb-3">Login</button>
+</form>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const nextParam = new URLSearchParams(window.location.search).get('next') || '';
+    if (nextParam.startsWith('/') && !nextParam.startsWith('//')) {
+      const regUrl = `/account/register/?next=${encodeURIComponent(nextParam)}`;
+      const b1 = document.getElementById('welcome-register-btn');
+      const b2 = document.getElementById('tab-register-link');
+      if (b1) b1.href = regUrl;
+      if (b2) b2.href = regUrl;
+    }
+  });
+
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('login-identifier').value.trim();
+    const password = document.getElementById('login-password').value;
+    const btn = document.getElementById('loginSubmitBtn');
+
+    if (!email.includes('@')) {
+      showFeedbackBanner(false, 'Invalid Email 😭', 'Please enter a valid email address with "@".');
+      return;
+    }
+
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing In...';
+
+    try {
+      const resp = await fetch('/api/auth/login/', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfCookie() },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.detail || 'Invalid email or password.');
+
+      showFeedbackBanner(true, 'Login Successful! 😊', 'Welcome back! Redirecting to your account...');
+      const dest = (data.user && data.user.is_staff) ? '/admin-dashboard/' : postAuthRedirect('/account/dashboard/');
+      setTimeout(() => { window.location.href = dest; }, 650);
+    } catch (err) {
+      showFeedbackBanner(false, 'Login Failed 😭', err.message);
+      btn.disabled = false;
+      btn.innerHTML = orig;
+    }
+  });
+</script>
+{% endblock %}

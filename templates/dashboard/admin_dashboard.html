@@ -1,0 +1,707 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Operations Console — {{ SITE_NAME }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandGreen: '#166534',
+            darkGreen: '#14532D',
+            freshGreen: '#22C55E',
+            mintGreen: '#DDF7E8',
+            softGreen: '#F0FDF4',
+            lightGreen: '#DCFCE7',
+            brandOrange: '#F97316',
+            lightOrange: '#FFEDD5',
+            brandNavy: '#0F172A',
+            skyBlue: '#1E3A5F',
+            deepSky: '#0F172A',
+            softSky: '#FFEDD5',
+          },
+          fontFamily: {
+            sans: ['Calibri', 'Carlito', 'Segoe UI', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="{% static 'css/design-system.css' %}">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="{% static 'js/motion.js' %}" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex">
+
+  <!-- Dedicated Admin Sidebar -->
+  <aside id="admin-sidebar" class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-white border-r border-slate-200 z-30">
+    <div class="px-6 py-5 border-b border-slate-100 flex items-center gap-3 bg-gradient-to-r from-[#DDF7E8] to-[#FFF7ED]">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#14532D] via-[#16A34A] to-[#F97316] text-white flex items-center justify-center shadow-sm">
+        <i data-lucide="shield-check" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <span class="text-xl font-extrabold text-slate-900 block leading-none">{{ SITE_NAME }}</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-green-700">Admin Console</span>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-1.5 text-base font-bold text-slate-700">
+      <button type="button" data-admin-tab="sec-overview" onclick="showAdminSection('sec-overview')" class="admin-nav-btn w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl bg-softGreen text-green-800"><i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>Overview &amp; Analytics</span></button>
+      <button type="button" data-admin-tab="sec-launch" onclick="showAdminSection('sec-launch')" class="admin-nav-btn w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-slate-100 transition"><i data-lucide="plus-circle" class="w-5 h-5 text-green-600"></i><span>Launch Product / Category</span></button>
+      <button type="button" data-admin-tab="sec-products" onclick="showAdminSection('sec-products')" class="admin-nav-btn w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-slate-100 transition"><i data-lucide="boxes" class="w-5 h-5 text-sky-600"></i><span>Catalog &amp; Merchandising</span></button>
+      <button type="button" data-admin-tab="sec-flash-sale" onclick="showAdminSection('sec-flash-sale')" class="admin-nav-btn w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-slate-100 transition"><i data-lucide="zap" class="w-5 h-5 text-amber-500"></i><span>Flash Sales &amp; Banners</span></button>
+      <button type="button" data-admin-tab="sec-orders" onclick="showAdminSection('sec-orders')" class="admin-nav-btn w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-slate-100 transition"><i data-lucide="truck" class="w-5 h-5 text-green-600"></i><span>Order Management</span></button>
+      <button type="button" data-admin-tab="sec-customers" onclick="showAdminSection('sec-customers')" class="admin-nav-btn w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-slate-100 transition"><i data-lucide="users" class="w-5 h-5 text-sky-600"></i><span>Customer Directory</span></button>
+      <button type="button" data-admin-tab="sec-settings" onclick="showAdminSection('sec-settings')" class="admin-nav-btn w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-slate-100 transition"><i data-lucide="sliders" class="w-5 h-5 text-slate-600"></i><span>Coupons, AI &amp; Support</span></button>
+      <button type="button" data-admin-tab="all" onclick="showAdminSection('all')" class="admin-nav-btn w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-slate-100 text-slate-500 transition"><i data-lucide="layers" class="w-5 h-5"></i><span>All Sections View</span></button>
+      <div class="pt-4 mt-4 border-t border-slate-200 space-y-2.5">
+        <a href="/django-admin/" class="btn-3d flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-[#0F172A] text-white text-base font-extrabold"><i data-lucide="database" class="w-5 h-5 text-orange-400"></i><span>Database Admin</span></a>
+        <a href="{% url 'home' %}" target="_blank" class="btn-3d flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-mintGreen border border-green-300 text-[#14532D] text-base font-extrabold"><i data-lucide="external-link" class="w-5 h-5 text-[#14532D]"></i><span>Live Storefront ↗</span></a>
+      </div>
+    </nav>
+
+    <div class="p-4 border-t border-slate-200 bg-orange-50/40 space-y-2.5">
+      <div class="text-sm font-bold text-[#0F172A] truncate">{{ request.user.email }}</div>
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-bold text-[#14532D] bg-lightGreen px-3 py-1 rounded-full">Administrator</span>
+        <a href="{% url 'account_logout' %}" class="btn-3d px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-extrabold">Sign Out</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Admin Workspace -->
+  <div class="flex-1 lg:pl-72 flex flex-col min-w-0">
+    <!-- Clean Admin Top Bar with Larger 3D Animated Action Boxes -->
+    <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="document.getElementById('mobile-admin-nav').classList.toggle('hidden')" class="lg:hidden p-2.5 rounded-xl border border-slate-200">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">Store Operations &amp; Database Console</h1>
+          <p class="text-sm sm:text-base text-slate-500">Unified Control Center for products, categories, flash sales, customers &amp; orders.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3.5">
+        <input id="admin-quick-filter" type="search" oninput="filterAdminTables(this.value)" placeholder="Filter products, orders, customers..." class="w-64 sm:w-72 px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-base">
+        <a href="/django-admin/" class="btn-3d inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#0F172A] to-[#1E3A5F] text-white text-base font-extrabold">
+          <i data-lucide="database" class="w-5 h-5 text-orange-400"></i>
+          <span>DB Admin</span>
+        </a>
+        <a href="{% url 'home' %}" target="_blank" class="btn-3d inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#14532D] to-[#22C55E] text-white text-base font-extrabold">
+          <i data-lucide="globe" class="w-5 h-5"></i>
+          <span>Storefront ↗</span>
+        </a>
+        <a href="{% url 'account_logout' %}" class="btn-3d inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-orange-600 text-white text-base font-extrabold">
+          <i data-lucide="log-out" class="w-5 h-5"></i>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Mobile Admin Drawer -->
+    <div id="mobile-admin-nav" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex flex-wrap gap-2 text-sm font-bold">
+      <button type="button" onclick="showAdminSection('sec-overview')" class="px-3 py-1.5 rounded-lg bg-softGreen text-green-800">Overview</button>
+      <button type="button" onclick="showAdminSection('sec-launch')" class="px-3 py-1.5 rounded-lg bg-slate-100">Launch</button>
+      <button type="button" onclick="showAdminSection('sec-products')" class="px-3 py-1.5 rounded-lg bg-slate-100">Catalog</button>
+      <button type="button" onclick="showAdminSection('sec-flash-sale')" class="px-3 py-1.5 rounded-lg bg-slate-100">Flash Sale</button>
+      <button type="button" onclick="showAdminSection('sec-orders')" class="px-3 py-1.5 rounded-lg bg-slate-100">Orders</button>
+      <button type="button" onclick="showAdminSection('sec-customers')" class="px-3 py-1.5 rounded-lg bg-slate-100">Customers</button>
+      <button type="button" onclick="showAdminSection('sec-settings')" class="px-3 py-1.5 rounded-lg bg-slate-100">Settings</button>
+    </div>
+
+    <main class="flex-1 p-4 sm:p-8 space-y-8 max-w-[1600px] w-full mx-auto">
+      <!-- Overview KPI Cards -->
+      <section id="sec-overview" class="space-y-6">
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="kpi-card p-6 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center shrink-0"><i data-lucide="indian-rupee" class="w-6 h-6"></i></div>
+            <div>
+              <p class="text-sm font-bold text-slate-500">Total Revenue</p>
+              <p class="text-2xl font-extrabold text-green-600">₹{{ total_revenue }}</p>
+            </div>
+          </div>
+          <div class="kpi-card p-6 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0"><i data-lucide="shopping-bag" class="w-6 h-6"></i></div>
+            <div>
+              <p class="text-sm font-bold text-slate-500">Total Orders</p>
+              <p class="text-2xl font-extrabold text-slate-900">{{ total_orders }} <span class="text-sm font-bold text-sky-600">({{ pending_orders }} active)</span></p>
+            </div>
+          </div>
+          <div class="kpi-card p-6 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-mintGreen text-green-700 flex items-center justify-center shrink-0"><i data-lucide="users" class="w-6 h-6"></i></div>
+            <div>
+              <p class="text-sm font-bold text-slate-500">Customers</p>
+              <p class="text-2xl font-extrabold text-slate-900">{{ total_customers }}</p>
+            </div>
+          </div>
+          <div class="kpi-card p-6 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-softSky text-sky-700 flex items-center justify-center shrink-0"><i data-lucide="boxes" class="w-6 h-6"></i></div>
+            <div>
+              <p class="text-sm font-bold text-slate-500">Products / Low Stock</p>
+              <p class="text-2xl font-extrabold text-slate-900">{{ total_products }} / <span class="text-amber-600">{{ low_stock_count }}</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="dashboard-card p-6 sm:p-7">
+            <h2 class="text-xl font-extrabold text-slate-900 mb-4">Monthly Revenue (₹)</h2>
+            <canvas id="monthlyRevenueChart" height="165"></canvas>
+          </div>
+          <div class="dashboard-card p-6 sm:p-7">
+            <h2 class="text-xl font-extrabold text-slate-900 mb-4">7-Day Sales Momentum (₹)</h2>
+            <canvas id="weeklySalesChart" height="165"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Launch New Category, Brand & Product -->
+      <section id="sec-launch" class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="dashboard-card p-6 sm:p-7 space-y-3.5">
+            <h2 class="text-xl font-extrabold text-slate-900">1. Add New Category (e.g. Tables)</h2>
+            <form onsubmit="event.preventDefault(); createCategory();" class="space-y-3">
+              <input id="adm-cat-name" type="text" required placeholder="Category Name (e.g. Tables &amp; Furniture)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+              <input id="adm-cat-desc" type="text" placeholder="Short description (optional)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+              <div>
+                <label class="block text-sm font-bold text-slate-600 mb-1">Category Photo (Optional)</label>
+                <input id="adm-cat-img" type="file" accept="image/*" class="w-full text-sm text-slate-600">
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl btn-sky text-base font-bold">+ Create Category</button>
+            </form>
+          </div>
+
+          <div class="dashboard-card p-6 sm:p-7 space-y-3.5">
+            <h2 class="text-xl font-extrabold text-slate-900">2. Add New Brand</h2>
+            <form onsubmit="event.preventDefault(); createBrand();" class="flex gap-2">
+              <input id="adm-brand-name" type="text" required placeholder="Brand Name (e.g. Ikea, Sony)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+              <button type="submit" class="px-5 py-2.5 rounded-xl btn-primary-green text-base font-bold">+ Add</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 dashboard-card p-6 sm:p-7 space-y-4">
+          <h2 class="text-xl font-extrabold text-slate-900">3. Launch / Insert New Product</h2>
+          <form onsubmit="event.preventDefault(); createProduct();" class="space-y-3.5">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="adm-prod-title" type="text" required placeholder="Product Title (e.g. Solid Oak Study Table)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+              <input id="adm-prod-sku" type="text" placeholder="SKU (auto-generated if blank)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <select id="adm-prod-cat" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base bg-white">
+                {% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+              </select>
+              <select id="adm-prod-brand" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base bg-white">
+                {% for b in brands %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <input id="adm-prod-orig" type="number" required placeholder="MRP ₹" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+              <input id="adm-prod-price" type="number" required placeholder="Sale Price ₹" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+              <input id="adm-prod-stock" type="number" value="25" required placeholder="Stock" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+            </div>
+            <textarea id="adm-prod-desc" rows="2" placeholder="Product description..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base"></textarea>
+            <div>
+              <label class="block text-sm font-bold text-slate-600 mb-1">Upload Product Photo</label>
+              <input id="adm-prod-img" type="file" accept="image/*" class="w-full text-sm text-slate-600">
+            </div>
+            <div class="flex flex-wrap gap-5 pt-1 text-base font-bold text-slate-700">
+              <label class="flex items-center gap-2 cursor-pointer"><input id="adm-flag-trending" type="checkbox" checked class="w-4 h-4 rounded text-green-600"> 🔥 Put in Trending</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="adm-flag-new" type="checkbox" checked class="w-4 h-4 rounded text-green-600"> ✨ Latest / New Arrival</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="adm-flag-best" type="checkbox" class="w-4 h-4 rounded text-green-600"> ⭐ Best Seller</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="adm-flag-feat" type="checkbox" class="w-4 h-4 rounded text-green-600"> Featured</label>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl btn-primary-green text-base font-extrabold">Publish Product to Live Store →</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Live Merchandising & Inventory Table -->
+      <section id="sec-products" class="dashboard-card p-6 sm:p-7 space-y-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Catalog Merchandising &amp; Inventory</h2>
+          <p class="text-base text-slate-600">Toggle Trending, Latest, Best Seller, or update Stock &amp; Price inline.</p>
+        </div>
+        <div class="overflow-x-auto max-h-[500px] overflow-y-auto rounded-2xl border border-slate-100">
+          <table class="premium-table w-full text-base text-left">
+            <thead class="bg-softGreen sticky top-0 z-10 border-b border-green-100">
+              <tr>
+                <th class="p-3.5">Product</th>
+                <th class="p-3.5">Sale Price (₹)</th>
+                <th class="p-3.5">Stock</th>
+                <th class="p-3.5">Placement Flags</th>
+                <th class="p-3.5">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {% for p in products %}
+              <tr class="admin-filter-row" data-search="{{ p.title|lower }} {{ p.category.name|lower }} {{ p.sku|lower }}">
+                <td class="p-3.5 min-w-[240px]">
+                  <div class="flex items-center gap-3">
+                    <img src="{{ p.primary_image_url }}" class="w-14 h-14 rounded-xl object-cover bg-slate-50 border border-slate-200 shrink-0">
+                    <div class="min-w-0">
+                      <a href="{% url 'product_detail' p.slug %}" target="_blank" class="font-bold text-base text-slate-900 hover:text-green-600 block truncate max-w-[240px]">{{ p.title }}</a>
+                      <span class="text-sm text-slate-500">{{ p.category.name }} • {{ p.sku }}</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="p-3.5">
+                  <input id="adm-price-{{ p.id }}" type="number" value="{{ p.discounted_price|floatformat:0 }}" class="w-28 px-3 py-2 rounded-xl border border-slate-200 text-base font-bold">
+                </td>
+                <td class="p-3.5">
+                  <input id="adm-stock-{{ p.id }}" type="number" value="{{ p.total_stock }}" class="w-24 px-3 py-2 rounded-xl border border-slate-200 text-base font-bold">
+                </td>
+                <td class="p-3.5">
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="toggleFlag({{ p.id }}, 'is_trending', {% if p.is_trending %}false{% else %}true{% endif %})" class="px-3 py-1.5 rounded-xl text-sm font-bold border {% if p.is_trending %}bg-green-600 text-white border-green-600{% else %}bg-slate-50 text-slate-700 border-slate-200{% endif %}">🔥 Trending</button>
+                    <button type="button" onclick="toggleFlag({{ p.id }}, 'is_new_arrival', {% if p.is_new_arrival %}false{% else %}true{% endif %})" class="px-3 py-1.5 rounded-xl text-sm font-bold border {% if p.is_new_arrival %}bg-sky-600 text-white border-sky-600{% else %}bg-slate-50 text-slate-700 border-slate-200{% endif %}">✨ Latest</button>
+                    <button type="button" onclick="toggleFlag({{ p.id }}, 'is_best_seller', {% if p.is_best_seller %}false{% else %}true{% endif %})" class="px-3 py-1.5 rounded-xl text-sm font-bold border {% if p.is_best_seller %}bg-amber-500 text-white border-amber-500{% else %}bg-slate-50 text-slate-700 border-slate-200{% endif %}">⭐ Best</button>
+                    <button type="button" onclick="toggleFlag({{ p.id }}, 'is_featured', {% if p.is_featured %}false{% else %}true{% endif %})" class="px-3 py-1.5 rounded-xl text-sm font-bold border {% if p.is_featured %}bg-emerald-700 text-white border-emerald-700{% else %}bg-slate-50 text-slate-700 border-slate-200{% endif %}">Featured</button>
+                  </div>
+                </td>
+                <td class="p-3.5 whitespace-nowrap space-x-2">
+                  <button type="button" onclick="saveInlinePriceStock({{ p.id }})" class="px-3.5 py-2 rounded-xl btn-primary-green text-sm font-bold">Save</button>
+                  <button type="button" onclick="deactivateProduct({{ p.id }})" class="text-sm font-bold text-red-600 hover:underline">Archive</button>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Flash Sale & Promotional Banner Launcher -->
+      <section id="sec-flash-sale" class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 dashboard-card p-6 sm:p-7 space-y-4">
+          <h2 class="text-xl font-extrabold text-slate-900">Flash Sale Campaign Manager</h2>
+          <p class="text-base text-slate-600">Select which products appear in the Homepage Flash Sale section and set the countdown duration.</p>
+          <form onsubmit="event.preventDefault(); saveFlashSale();" class="space-y-3.5">
+            <input id="fs-id" type="hidden" value="{{ active_flash_sale.id|default:'' }}">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="fs-title" type="text" required value="{{ active_flash_sale.title|default:'Weekend Flash Drop' }}" placeholder="Flash Sale Title" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+              <input id="fs-badge" type="text" required value="{{ active_flash_sale.discount_badge|default:'UP TO 40% OFF' }}" placeholder="Badge (e.g. UP TO 40% OFF)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <input id="fs-subtitle" type="text" value="{{ active_flash_sale.subtitle|default:'Limited-time deals live now.' }}" placeholder="Subtitle" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+              <input id="fs-hours" type="number" min="1" value="48" placeholder="Hours" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+            </div>
+            <div>
+              <p class="text-sm font-bold text-slate-600 uppercase mb-2">Select Products to Put on Flash Sale:</p>
+              <div class="max-h-52 overflow-y-auto grid sm:grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                {% for p in products %}
+                <label class="flex items-center gap-2 text-sm font-semibold text-slate-800 cursor-pointer">
+                  <input type="checkbox" name="fs_prod" value="{{ p.id }}" {% if p.id in flash_sale_product_ids %}checked{% endif %} class="w-4 h-4 rounded text-green-600">
+                  <span class="truncate">{{ p.title }} (₹{{ p.discounted_price }})</span>
+                </label>
+                {% endfor %}
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl btn-sky text-base font-extrabold">Update Live Flash Sale →</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-5 dashboard-card p-6 sm:p-7 space-y-4">
+          <h2 class="text-xl font-extrabold text-slate-900">Launch Promotional Banner</h2>
+          <form onsubmit="event.preventDefault(); saveBanner();" class="space-y-3">
+            <input id="bn-title" type="text" required placeholder="Banner Title (e.g. Mega Table &amp; Desk Sale)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+            <input id="bn-sub" type="text" placeholder="Banner Subtitle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="bn-badge" type="text" value="New Launch" placeholder="Badge" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+              <input id="bn-url" type="text" value="/products/" placeholder="Target URL" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl btn-primary-green text-base font-bold">+ Publish Banner</button>
+          </form>
+          <div class="space-y-2 text-sm pt-2">
+            {% for b in banners %}
+            <div class="p-3 rounded-xl bg-softGreen border border-green-100 flex justify-between items-center">
+              <strong class="text-slate-900">{{ b.title }}</strong><span class="px-2.5 py-0.5 rounded-full bg-white text-green-700 font-bold text-xs">{{ b.badge_text }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- Order Management -->
+      <section id="sec-orders" class="dashboard-card p-6 sm:p-7 space-y-4">
+        <h2 class="text-xl font-extrabold text-slate-900">Order Management</h2>
+        <div class="overflow-x-auto rounded-2xl border border-slate-100">
+          <table class="premium-table w-full text-base text-left">
+            <thead class="bg-softGreen border-b border-green-100">
+              <tr>
+                <th class="p-3.5">Order #</th>
+                <th class="p-3.5">Customer</th>
+                <th class="p-3.5">Total</th>
+                <th class="p-3.5">Payment</th>
+                <th class="p-3.5">Status</th>
+                <th class="p-3.5">Update</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {% for o in orders %}
+              <tr class="admin-filter-row" data-search="{{ o.order_number|lower }} {{ o.customer_name|lower }} {{ o.customer_email|lower }} {{ o.status|lower }}">
+                <td class="p-3.5 font-bold"><a href="{% url 'order_detail' o.order_number %}" target="_blank" class="text-sky-600 hover:underline">{{ o.order_number }}</a></td>
+                <td class="p-3.5 font-semibold text-slate-900">{{ o.customer_name }}<br><span class="text-sm font-normal text-slate-500">{{ o.customer_email }}</span></td>
+                <td class="p-3.5 font-extrabold text-green-600">₹{{ o.total_amount }}</td>
+                <td class="p-3.5 text-sm font-semibold">{{ o.payment_method|upper }} ({{ o.payment_status }})</td>
+                <td class="p-3.5"><span class="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-bold">{{ o.status }}</span></td>
+                <td class="p-3.5">
+                  <div class="flex items-center gap-2">
+                    <select id="ord-status-{{ o.id }}" class="px-3 py-1.5 rounded-xl border border-slate-200 text-sm font-semibold bg-white">
+                      {% for st in order_statuses %}
+                      <option value="{{ st }}" {% if o.status == st %}selected{% endif %}>{{ st }}</option>
+                      {% endfor %}
+                    </select>
+                    <button type="button" onclick="updateOrderStatus({{ o.id }})" class="px-3.5 py-1.5 rounded-xl btn-primary-green text-sm font-bold">Save</button>
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="6" class="p-6 text-center text-slate-500">No orders yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Customer Directory -->
+      <section id="sec-customers" class="dashboard-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Customer Management &amp; Verified Accounts</h2>
+            <p class="text-base text-slate-600">Registered customer profiles, 10-digit mobile verification, loyalty tier, and order count.</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-softSky text-sky-800 text-sm font-bold">{{ total_customers }} Registered Customers</span>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-100">
+          <table class="premium-table w-full text-base text-left">
+            <thead class="bg-softSky border-b border-sky-100">
+              <tr>
+                <th class="p-3.5">Customer</th>
+                <th class="p-3.5">Email</th>
+                <th class="p-3.5">Mobile Number</th>
+                <th class="p-3.5">Status</th>
+                <th class="p-3.5">Loyalty Tier &amp; Points</th>
+                <th class="p-3.5">Orders</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {% for c in customers %}
+              <tr class="admin-filter-row" data-search="{{ c.get_full_name|lower }} {{ c.username|lower }} {{ c.email|lower }} {{ c.phone|lower }}">
+                <td class="p-3.5 font-bold text-slate-900">{{ c.get_full_name|default:c.username }}</td>
+                <td class="p-3.5 text-slate-700">{{ c.email }}</td>
+                <td class="p-3.5 text-slate-700 font-semibold">{{ c.phone|default:"—" }}</td>
+                <td class="p-3.5">
+                  {% if c.is_email_verified %}
+                  <span class="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-bold">✓ Verified</span>
+                  {% else %}
+                  <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-sm font-bold">Pending OTP</span>
+                  {% endif %}
+                </td>
+                <td class="p-3.5">
+                  {% if c.loyalty %}
+                  <span class="px-3 py-1 rounded-full bg-mintGreen text-green-800 text-sm font-bold">{{ c.loyalty.tier }} • {{ c.loyalty.points_balance }} pts</span>
+                  {% else %}
+                  <span class="text-slate-400">Bronze • 0 pts</span>
+                  {% endif %}
+                </td>
+                <td class="p-3.5 font-extrabold text-sky-700">{{ c.orders.count }}</td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="6" class="p-6 text-center text-slate-500">No customers registered yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Coupons, AI & WhatsApp Support Settings -->
+      <section id="sec-settings" class="grid lg:grid-cols-3 gap-6">
+        <div class="dashboard-card p-6 sm:p-7 space-y-4">
+          <h2 class="text-xl font-extrabold text-slate-900">Marketing Coupons</h2>
+          <form onsubmit="event.preventDefault(); createCoupon();" class="space-y-3">
+            <input id="cp-code" type="text" required placeholder="CODE (e.g. SAVE20)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base uppercase">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="cp-type" class="px-3 py-2.5 rounded-xl border border-slate-200 text-base bg-white">
+                <option value="percent">Percent %</option>
+                <option value="fixed">Fixed ₹</option>
+              </select>
+              <input id="cp-val" type="number" required placeholder="Value" class="px-3 py-2.5 rounded-xl border border-slate-200 text-base">
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl btn-sky text-base font-bold">Create Coupon</button>
+          </form>
+          <div class="space-y-2 text-sm pt-2">
+            {% for c in coupons %}
+            <div class="flex justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100"><strong>{{ c.code }}</strong><span>{{ c.discount_value }} ({{ c.discount_type }})</span></div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="dashboard-card p-6 sm:p-7 space-y-4">
+          <h2 class="text-xl font-extrabold text-slate-900">AI &amp; Recommendation Config</h2>
+          <p class="text-sm text-slate-600">Logged AI recommendations: <strong>{{ ai_rec_count }}</strong>. API keys stay securely in `.env`.</p>
+          <label class="flex items-center gap-2.5 text-base cursor-pointer"><input id="ai-en-rec" type="checkbox" {% if ai_settings.enable_recommendations %}checked{% endif %} class="w-4 h-4 rounded text-green-600"> Enable AI Recommendations</label>
+          <label class="flex items-center gap-2.5 text-base cursor-pointer"><input id="ai-en-chat" type="checkbox" {% if ai_settings.enable_ai_assistant %}checked{% endif %} class="w-4 h-4 rounded text-green-600"> Enable AI Shopping Assistant</label>
+          <input id="ai-model-inp" type="text" value="{{ ai_settings.ai_model_name }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+          <button type="button" onclick="saveStoreSettings()" class="w-full py-3 rounded-xl btn-primary-green text-base font-bold">Save AI Settings</button>
+        </div>
+
+        <div class="dashboard-card p-6 sm:p-7 space-y-4">
+          <h2 class="text-xl font-extrabold text-slate-900">WhatsApp &amp; Support Settings</h2>
+          <div>
+            <label class="block text-sm font-bold text-slate-600 mb-1">WhatsApp Business Number</label>
+            <input id="sup-wa" type="text" value="{{ support_cfg.whatsapp_number }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-600 mb-1">Support Email</label>
+            <input id="sup-email" type="email" value="{{ support_cfg.support_email }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base">
+          </div>
+          <button type="button" onclick="saveStoreSettings()" class="w-full py-3 rounded-xl btn-sky text-base font-bold">Save Support Config</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Admin Toast Stack -->
+  <div id="admin-toast-stack" class="fixed top-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    function csrfToken() {
+      const m = document.cookie.match(/csrftoken=([^;]+)/);
+      return m ? m[1] : '';
+    }
+
+    function showToast(msg, type = 'success') {
+      const stack = document.getElementById('admin-toast-stack');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-sm font-bold ${type === 'error' ? 'bg-red-50 border-red-200 text-red-800' : 'bg-green-50 border-green-200 text-green-900'}`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = Object.assign({ 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken() }, options.headers || {});
+      const resp = await fetch(url, Object.assign({ credentials: 'same-origin' }, options, { headers }));
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.detail || `Error (${resp.status})`);
+      return data;
+    }
+
+    function filterAdminTables(q) {
+      const term = (q || '').trim().toLowerCase();
+      if (term) showAdminSection('all');
+      document.querySelectorAll('.admin-filter-row').forEach((row) => {
+        const hay = row.dataset.search || '';
+        row.style.display = !term || hay.includes(term) ? '' : 'none';
+      });
+    }
+
+    const ADMIN_SECTIONS = ['sec-overview', 'sec-launch', 'sec-products', 'sec-flash-sale', 'sec-orders', 'sec-customers', 'sec-settings'];
+
+    function showAdminSection(target) {
+      ADMIN_SECTIONS.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (!sec) return;
+        if (target === 'all' || id === target) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+      document.querySelectorAll('.admin-nav-btn').forEach((btn) => {
+        const active = btn.dataset.adminTab === target;
+        btn.classList.toggle('bg-softGreen', active);
+        btn.classList.toggle('text-green-800', active);
+      });
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', target);
+      window.history.replaceState({}, '', url.toString());
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) window.lucide.createIcons();
+      const initialTab = new URLSearchParams(window.location.search).get('tab') || 'sec-overview';
+      showAdminSection(ADMIN_SECTIONS.includes(initialTab) || initialTab === 'all' ? initialTab : 'sec-overview');
+      try {
+        const data = await apiFetch('/api/admin/analytics/', { method: 'GET' });
+        if (window.Chart) {
+          new Chart(document.getElementById('monthlyRevenueChart'), {
+            type: 'line',
+            data: {
+              labels: data.charts.monthly_labels,
+              datasets: [{ label: 'Revenue (₹)', data: data.charts.monthly_revenue, borderColor: '#16A34A', backgroundColor: 'rgba(34,197,94,0.14)', fill: true, tension: 0.35 }],
+            },
+            options: { plugins: { legend: { display: false } } },
+          });
+          new Chart(document.getElementById('weeklySalesChart'), {
+            type: 'bar',
+            data: {
+              labels: data.charts.weekly_labels,
+              datasets: [{ label: 'Sales (₹)', data: data.charts.weekly_sales, backgroundColor: '#38BDF8', borderRadius: 8 }],
+            },
+            options: { plugins: { legend: { display: false } } },
+          });
+        }
+      } catch (e) {}
+    });
+
+    async function createCategory() {
+      const fd = new FormData();
+      fd.append('name', document.getElementById('adm-cat-name').value);
+      fd.append('description', document.getElementById('adm-cat-desc').value);
+      const f = document.getElementById('adm-cat-img').files[0];
+      if (f) fd.append('image', f);
+      const resp = await fetch('/api/admin/categories/create/', { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRFToken': csrfToken() }, body: fd });
+      if (!resp.ok) { showToast('Failed to create category.', 'error'); return; }
+      showToast('Category added!');
+      window.location.reload();
+    }
+
+    async function createBrand() {
+      try {
+        await apiFetch('/api/admin/brands/create/', { method: 'POST', body: JSON.stringify({ name: document.getElementById('adm-brand-name').value }) });
+        showToast('Brand added!');
+        window.location.reload();
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    async function createProduct() {
+      const fd = new FormData();
+      fd.append('title', document.getElementById('adm-prod-title').value);
+      fd.append('sku', document.getElementById('adm-prod-sku').value);
+      fd.append('category_id', document.getElementById('adm-prod-cat').value);
+      fd.append('brand_id', document.getElementById('adm-prod-brand').value);
+      fd.append('original_price', document.getElementById('adm-prod-orig').value);
+      fd.append('discounted_price', document.getElementById('adm-prod-price').value);
+      fd.append('stock', document.getElementById('adm-prod-stock').value);
+      fd.append('description', document.getElementById('adm-prod-desc').value);
+      fd.append('is_trending', document.getElementById('adm-flag-trending').checked);
+      fd.append('is_new_arrival', document.getElementById('adm-flag-new').checked);
+      fd.append('is_best_seller', document.getElementById('adm-flag-best').checked);
+      fd.append('is_featured', document.getElementById('adm-flag-feat').checked);
+      const f = document.getElementById('adm-prod-img').files[0];
+      if (f) fd.append('image', f);
+
+      const resp = await fetch('/api/admin/products/save/', { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRFToken': csrfToken() }, body: fd });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) { showToast(data.detail || 'Could not save product.', 'error'); return; }
+      showToast('Product published live!');
+      window.location.reload();
+    }
+
+    async function toggleFlag(pid, flag, value) {
+      try {
+        await apiFetch(`/api/admin/products/${pid}/flags/`, { method: 'POST', body: JSON.stringify({ [flag]: value }) });
+        showToast('Updated product placement!');
+        window.location.reload();
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    async function saveInlinePriceStock(pid) {
+      try {
+        await apiFetch(`/api/admin/products/${pid}/flags/`, {
+          method: 'POST',
+          body: JSON.stringify({
+            discounted_price: document.getElementById(`adm-price-${pid}`).value,
+            stock: document.getElementById(`adm-stock-${pid}`).value,
+          }),
+        });
+        showToast('Price & stock updated!');
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    async function saveFlashSale() {
+      const productIds = Array.from(document.querySelectorAll('input[name="fs_prod"]:checked')).map((c) => Number(c.value));
+      try {
+        await apiFetch('/api/admin/flash-sales/save/', {
+          method: 'POST',
+          body: JSON.stringify({
+            id: document.getElementById('fs-id').value || null,
+            title: document.getElementById('fs-title').value,
+            discount_badge: document.getElementById('fs-badge').value,
+            subtitle: document.getElementById('fs-subtitle').value,
+            duration_hours: Number(document.getElementById('fs-hours').value || 48),
+            product_ids: productIds,
+          }),
+        });
+        showToast('Flash Sale updated on Homepage!');
+        window.location.reload();
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    async function saveBanner() {
+      try {
+        await apiFetch('/api/admin/banners/save/', {
+          method: 'POST',
+          body: JSON.stringify({
+            title: document.getElementById('bn-title').value,
+            subtitle: document.getElementById('bn-sub').value,
+            badge_text: document.getElementById('bn-badge').value,
+            cta_url: document.getElementById('bn-url').value,
+          }),
+        });
+        showToast('Promotional banner published!');
+        window.location.reload();
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    async function updateOrderStatus(orderId) {
+      const st = document.getElementById(`ord-status-${orderId}`).value;
+      try {
+        await apiFetch(`/api/admin/orders/${orderId}/status/`, { method: 'POST', body: JSON.stringify({ status: st }) });
+        showToast('Order status updated!');
+        setTimeout(() => window.location.reload(), 450);
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    async function deactivateProduct(id) {
+      await apiFetch(`/api/admin/products/${id}/delete/`, { method: 'DELETE' });
+      showToast('Product archived.');
+      window.location.reload();
+    }
+
+    async function createCoupon() {
+      try {
+        await apiFetch('/api/admin/coupons/create/', {
+          method: 'POST',
+          body: JSON.stringify({
+            code: document.getElementById('cp-code').value,
+            discount_type: document.getElementById('cp-type').value,
+            discount_value: document.getElementById('cp-val').value,
+          }),
+        });
+        showToast('Coupon created!');
+        window.location.reload();
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    async function saveStoreSettings() {
+      try {
+        await apiFetch('/api/admin/settings/', {
+          method: 'POST',
+          body: JSON.stringify({
+            enable_recommendations: document.getElementById('ai-en-rec').checked,
+            enable_ai_assistant: document.getElementById('ai-en-chat').checked,
+            ai_model_name: document.getElementById('ai-model-inp').value,
+            whatsapp_number: document.getElementById('sup-wa').value,
+            support_email: document.getElementById('sup-email').value,
+          }),
+        });
+        showToast('Store settings saved!');
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+  </script>
+</body>
+</html>

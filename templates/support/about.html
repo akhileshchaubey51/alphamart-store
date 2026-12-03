@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}About Us — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+  <div class="bg-mint-gradient rounded-3xl border border-green-200 p-8 sm:p-12 space-y-4">
+    <span class="px-3 py-1 rounded-full bg-white text-green-700 text-xs font-bold">About {{ SITE_NAME }}</span>
+    <h1 class="text-4xl font-extrabold text-slate-900">Intelligent, Light-First Online Commerce</h1>
+    <p class="text-base text-slate-700 leading-relaxed max-w-3xl">
+      Built with Django, REST APIs, scikit-learn product intelligence, and a calm light-green and sky-blue design language, {{ SITE_NAME }} makes online shopping faster, clearer, and genuinely personalized.
+    </p>
+  </div>
+  <div class="grid md:grid-cols-3 gap-5">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">Real AI Engine</h3><p class="text-sm text-slate-600">TF-IDF content similarity + collaborative co-occurrence backed by live database interactions.</p></div>
+    <div class="bg-white p-6 rounded-2xl border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">Transactional Safety</h3><p class="text-sm text-slate-600">Row-level inventory locking prevents overselling and validates every payment signature server-side.</p></div>
+    <div class="bg-white p-6 rounded-2xl border border-slate-200"><h3 class="font-bold text-slate-900 mb-2">Human + AI Support</h3><p class="text-sm text-slate-600">Instant AI shopping guidance paired with direct WhatsApp Click-to-Chat care.</p></div>
+  </div>
+</div>
+{% endblock %}
