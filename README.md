@@ -48,6 +48,8 @@ premium-ai-store/
 ├── static/                  # Design system CSS, GSAP motion JS, storefront JS, SVG placeholder
 ├── media/products/          # Optimized WebP real-world product photography
 ├── tests/                   # End-to-end integration test suite
+├── build.sh                 # Render production build (install, collectstatic, migrate, seed)
+├── render.yaml              # Render Web Service Blueprint configuration
 ├── requirements.txt
 ├── .env.example
 └── manage.py
@@ -55,21 +57,76 @@ premium-ai-store/
 
 ---
 
-## 3. Local Installation & Setup
-```bash
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
+## 3. How to Run the Project Locally
 
-pip install -r requirements.txt
-cp .env.example .env
-python manage.py migrate
-python manage.py seed_store
-python manage.py collectstatic --noinput
-python manage.py runserver
-```
+### Prerequisites
+- **Python 3.12+** (`python --version`)
+- **Git** (`git --version`)
+- *(Optional)* **PostgreSQL / Neon URL** — leave `DATABASE_URL` blank in `.env` to run instantly with local SQLite (`db.sqlite3`).
+
+### Step-by-Step Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/akhileshchaubey51/alphamart-store.git
+   cd alphamart-store
+   ```
+
+2. **Create and activate a virtual environment**
+   ```bash
+   python -m venv .venv
+   ```
+   - **Windows (PowerShell):**
+     ```powershell
+     .venv\Scripts\Activate.ps1
+     ```
+   - **Windows (CMD):**
+     ```cmd
+     .venv\Scripts\activate.bat
+     ```
+   - **macOS / Linux:**
+     ```bash
+     source .venv/bin/activate
+     ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Create environment config (`.env`)**
+   - **Windows:**
+     ```powershell
+     copy .env.example .env
+     ```
+   - **macOS / Linux:**
+     ```bash
+     cp .env.example .env
+     ```
+   *(By default `DEBUG=True` and empty `DATABASE_URL` uses local SQLite. To test against PostgreSQL or Neon locally, set `DATABASE_URL=postgresql://...` in `.env`.)*
+
+5. **Run database migrations & seed store catalog**
+   ```bash
+   python manage.py migrate
+   python manage.py seed_store
+   python manage.py collectstatic --noinput
+   ```
+
+6. **(Optional) Create an Admin account**
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+7. **Start the development server**
+   ```bash
+   python manage.py runserver
+   ```
+
+8. **Open in your browser**
+   - **Storefront:** [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+   - **Register / Sign In:** [http://127.0.0.1:8000/register.html](http://127.0.0.1:8000/register.html) &nbsp;|&nbsp; [http://127.0.0.1:8000/login.html](http://127.0.0.1:8000/login.html)
+   - **Admin Operations Console:** [http://127.0.0.1:8000/admin-dashboard/](http://127.0.0.1:8000/admin-dashboard/)
+   - **Django Admin:** [http://127.0.0.1:8000/django-admin/](http://127.0.0.1:8000/django-admin/)
 
 ---
 
@@ -108,10 +165,19 @@ Configure all credentials in `.env` (never commit `.env` to version control):
 ---
 
 ## 7. Running Tests & Production Deployment
+
+### Run the Test Suite
 ```bash
 python manage.py test tests -v 2
 ```
-For production deployment (e.g. Render, Railway, Fly.io, or VPS with Nginx + Gunicorn):
+
+### Deploy on Render + Neon PostgreSQL
+1. Create a free PostgreSQL database on [Neon](https://console.neon.tech) and copy its connection URI (`postgresql://...?sslmode=require`).
+2. Create a Blueprint / Web Service on [Render](https://render.com) connected to this repository (uses `render.yaml` & `./build.sh`).
+3. Set `DATABASE_URL` (plus optional `ADMIN_EMAIL` & `ADMIN_PASSWORD`) in Render's **Environment** settings.
+4. Render automatically runs `./build.sh` (`pip install`, `collectstatic`, `migrate`, `seed_store`) and starts Gunicorn (`config.wsgi:application`).
+
+For custom VPS / Railway / Fly.io hosting:
 1. Set `DEBUG=False`, a strong `SECRET_KEY`, `DATABASE_URL=postgresql://...`, and your domain in `ALLOWED_HOSTS` & `CSRF_TRUSTED_ORIGINS`.
-2. Run `python manage.py migrate` and `python manage.py collectstatic --noinput`.
-3. Launch with Gunicorn: `gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3`.
+2. Run `python manage.py migrate`, `python manage.py seed_store`, and `python manage.py collectstatic --noinput`.
+3. Launch with Gunicorn: `gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 120`.
