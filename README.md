@@ -1,6 +1,22 @@
 # AlphaMart — AI-Powered E-Commerce Platform
 
-A full-stack e-commerce platform built with **Django**, **Django REST Framework**, **PostgreSQL**, **Tailwind CSS**, **GSAP**, **Chart.js**, and **scikit-learn**, featuring real-world product photography, transactional order & inventory locking, Razorpay/Stripe/COD checkout, Python ML recommendations, a DB-grounded AI shopping assistant, WhatsApp customer support, loyalty rewards, and a standalone admin operations console.
+[![Live Site](https://img.shields.io/badge/Live%20Demo-alphamart--store.onrender.com-14532D?style=for-the-badge)](https://alphamart-store.onrender.com/)
+[![Database](https://img.shields.io/badge/PostgreSQL-Neon%20Serverless-00E599?style=for-the-badge)](https://neon.tech/)
+[![Hosted On](https://img.shields.io/badge/Hosted%20On-Render-0F172A?style=for-the-badge)](https://render.com/)
+
+A full-stack e-commerce platform built with **Django**, **Django REST Framework**, **PostgreSQL (Neon)**, **Tailwind CSS**, **GSAP**, **Chart.js**, and **scikit-learn**, featuring real-world product photography, transactional order & inventory locking, Razorpay/Stripe/COD checkout, Python ML recommendations, a DB-grounded AI shopping assistant, WhatsApp customer support, loyalty rewards, and a standalone admin operations console.
+
+---
+
+## 🌐 Live Project
+
+- **Live Website:** [https://alphamart-store.onrender.com/](https://alphamart-store.onrender.com/)
+- **Customer Sign In:** [https://alphamart-store.onrender.com/login.html](https://alphamart-store.onrender.com/login.html)
+- **Customer Register:** [https://alphamart-store.onrender.com/register.html](https://alphamart-store.onrender.com/register.html)
+- **Contact Support:** [https://alphamart-store.onrender.com/contact/](https://alphamart-store.onrender.com/contact/)
+- **Hosting & Database:** Deployed on **Render** (`render.yaml` + `build.sh`) with **Neon Serverless PostgreSQL**
+
+> *Note: Hosted on Render's Free Tier — the very first request after an idle period may take ~30–50 seconds while the server wakes up.*
 
 ---
 
