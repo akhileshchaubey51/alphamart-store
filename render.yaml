@@ -1,9 +1,3 @@
-databases:
-  - name: alphamart-db
-    plan: free
-    databaseName: alphamart
-    user: alphamart_user
-
 services:
   - type: web
     name: alphamart-store
@@ -13,9 +7,7 @@ services:
     startCommand: "gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120"
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: alphamart-db
-          property: connectionString
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: DEBUG
